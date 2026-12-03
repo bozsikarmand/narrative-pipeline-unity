@@ -96,10 +96,15 @@ Minden lépés végén: zöld CI és egy commit. A ✋ a felhasználó saját te
 7. Amikor kijön a 6.7 LTS: `unity install`, projektfrissítés, `ProjectVersion.txt` és CI-image-verzió átírása egy commitban.
 
 ### 2. Ink-futtató és stabil kulcsok
-1. Kulcsséma: minden sor és választás `#id:<jelenet>_<nnn>` taggel; beszélő `#speaker:`, jelenet `#scene:`.
-2. `InkLineTagger`: hiányzó ID-k beírása, duplikátum- és árvakulcs-jelzés; `--check` mód a CI-hez (nem ír, csak hibakóddal kilép).
-3. `DialogueRunner`: Continue/Choose, események (`OnLine`, `OnChoices`, `OnEnd`), mentés/betöltés a `state.ToJson()`-nal.
-4. Tesztek egy kis fixture-sztorival (nem a demó szövege).
+1. ✅ Kulcsséma: minden sor és választás `#id:<knot>_<nnn>` taggel; beszélő `#speaker:`, jelenet = a kulcs előtagja.
+   A tagek elhelyezését az Ink-fordítóval kimértük (divert előtt; `* [..]` zárójelen belül; vegyes választás: két kulcs).
+2. ✅ `InkLineTagger`: hiányzó kulcsok beírása, duplikátum (több fájlon át), figyelmeztetés mid-line divertre és
+   inline alternatívára; menüpont + `-executeMethod ...InkLineTaggerCommands.RunFromCommandLine [-inkRoot] [-check]`.
+3. ✅ `DialogueSession` (motorfüggetlen: Continue/ContinueToText/Choose/ChooseByKey, Save/LoadState, `KeyIssue`)
+   és `DialogueRunner` MonoBehaviour (`LineShown`, `ChoicesShown`, `Ended`).
+4. ✅ Tesztek: tagger-szabályok, session, runner (PlayMode), és integrációs teszt: a tagelt fixture lefordul, és
+   minden ág minden sora és választása pontosan egy ismert kulcsot visz.
+5. A `-check` CI-jobba kötése a 4. lépés `loc-check` jobjával együtt, amikor már van `.ink` a projektben.
 
 ### 3. Lokalizációs pipeline: kinyerés és visszatöltés
 1. `PoExporter`: `en.pot` – `msgctxt` = kulcs; `#.` komment: beszélő, jelenet, előző sor, karakterkorlát.

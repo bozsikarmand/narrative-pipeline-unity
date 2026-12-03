@@ -1,7 +1,12 @@
 {
   "name": "NarrativePipeline.Editor",
   "rootNamespace": "NarrativePipeline.Editor",
-  "references": ["NarrativePipeline.Runtime"],
-  "includePlatforms": ["Editor"],
+  "references": [
+    "NarrativePipeline.Runtime",
+    "Ink-Libraries"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
   "autoReferenced": true
 }
