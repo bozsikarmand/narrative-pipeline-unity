@@ -128,5 +128,25 @@ Hello, {name}. #speaker:anna
             var comment = en.SharedData.GetEntry("a_002").Metadata.GetMetadata<UnityEngine.Localization.Metadata.Comment>();
             Assert.AreEqual("speaker: anna; scene: a", comment.CommentText);
         }
+
+        [Test]
+        public void RemovedKeysLeaveNoValuesBehindInAnyTable()
+        {
+            var (en, hu) = NewTables();
+            StringTableSync.ApplySource(InkStringExtractor.Extract(new[] { new InkSourceFile("s.ink", "== a ==\nOld. #id:a_001\nKeep. #id:a_002\n-> END") }).Strings, en);
+            var po = PoDocument.CreateEmpty("hu");
+            po.Entries.Add(new PoEntry { Context = "a_001", Id = "Old.", Str = "Régi." });
+            po.Entries.Add(new PoEntry { Context = "a_002", Id = "Keep.", Str = "Marad." });
+            StringTableSync.ApplyTranslations(po, hu);
+
+            StringTableSync.ApplySource(InkStringExtractor.Extract(new[] { new InkSourceFile("s.ink", "== a ==\nKeep. #id:a_002\n-> END") }).Strings, en);
+            po.Entries.RemoveAt(0); // what Export does: the removed key becomes obsolete
+            var report = StringTableSync.ApplyTranslations(po, hu);
+
+            Assert.AreEqual(1, en.Count, "source table");
+            Assert.AreEqual(1, hu.Count, "translation table");
+            Assert.AreEqual(1, report.Removed.Count);
+            Assert.AreEqual("Marad.", hu.GetEntry("a_002").Value);
+        }
     }
 }

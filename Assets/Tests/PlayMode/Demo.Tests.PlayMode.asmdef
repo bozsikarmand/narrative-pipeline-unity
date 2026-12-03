@@ -1,0 +1,9 @@
+{
+  "name": "Demo.Tests.PlayMode",
+  "rootNamespace": "NarrativePipelineDemo.Tests",
+  "references": ["NarrativePipeline.Runtime", "Ink-Libraries", "Unity.InputSystem", "Unity.InputSystem.TestFramework", "Unity.Localization", "Unity.ResourceManager", "Unity.TextMeshPro", "UnityEngine.UI", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll"],
+  "autoReferenced": false,
+  "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

@@ -4,7 +4,8 @@ Text pipeline for a narrative Unity game, from script to localized, tested build
 Ink dialogue with stable line keys, PO/XLIFF localization round-trip, TextMeshPro render validation,
 automated branch-coverage playthrough tests, and an offline AI translation QA tool.
 
-**Status:** early skeleton. See [docs/PLAN.md](docs/PLAN.md) (Hungarian) for the roadmap.
+**Status:** pipeline ready, story in progress. See [docs/PLAN.md](docs/PLAN.md) for the roadmap and
+[docs/WRITING.md](docs/WRITING.md) for the write → translate → check workflow.
 
 ## Layout
 

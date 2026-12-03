@@ -58,6 +58,7 @@ namespace NarrativePipeline.Editor
                 shared.RemoveKey(entry.Key);
                 report.Removed.Add(entry.Key);
             }
+            PurgeOrphans(sourceTable);
             MarkDirty(sourceTable);
             return report;
         }
@@ -76,8 +77,22 @@ namespace NarrativePipeline.Editor
                 SetValue(table, e.Context, e.Str);
                 report.Written++;
             }
+            report.Removed.AddRange(PurgeOrphans(table));
             MarkDirty(table);
             return report;
+        }
+
+        /// <summary>Removes values whose key is no longer in the shared key list (left behind when a key is deleted).</summary>
+        public static List<string> PurgeOrphans(StringTable table)
+        {
+            var removed = new List<string>();
+            foreach (var entry in table.Values.ToList())
+            {
+                if (table.SharedData.GetEntry(entry.KeyId) != null) continue;
+                removed.Add(entry.KeyId.ToString(System.Globalization.CultureInfo.InvariantCulture));
+                table.Remove(entry.KeyId);
+            }
+            return removed;
         }
 
         static void SetValue(StringTable table, string key, string value)
@@ -101,6 +116,7 @@ namespace NarrativePipeline.Editor
             if (!string.IsNullOrEmpty(s.Scene)) parts.Add("scene: " + s.Scene);
             if (!string.IsNullOrEmpty(s.Previous)) parts.Add("previous: " + s.Previous);
             if (s.MaxLength > 0) parts.Add("max length: " + s.MaxLength);
+            if (!string.IsNullOrEmpty(s.Note)) parts.Add(s.Note);
             return string.Join("; ", parts);
         }
 

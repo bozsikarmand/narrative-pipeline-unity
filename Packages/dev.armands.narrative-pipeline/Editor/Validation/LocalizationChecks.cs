@@ -30,6 +30,9 @@ namespace NarrativePipeline.Editor
             var tags = InkLineTagger.Run(ink, apply: false);
             foreach (var d in tags.Diagnostics) (d.Severity == TagSeverity.Error ? report.Errors : report.Warnings).Add(d.ToString());
 
+            // 1b. The compiled JSON the game plays matches the .ink.
+            foreach (var l in InkStoryCompiler.CompileAll(o.InkRoot, checkOnly: true).Lines.Where(l => l.Contains(": error:"))) report.Errors.Add(l);
+
             // 2. Extraction and template/catalog freshness.
             var extract = InkStringExtractor.Extract(ink);
             foreach (var d in extract.Diagnostics) if (!report.Errors.Contains(d.ToString())) (d.Severity == TagSeverity.Error ? report.Errors : report.Warnings).Add(d.ToString());
@@ -37,20 +40,23 @@ namespace NarrativePipeline.Editor
             var export = LocalizationCommands.Export(o, checkOnly: true);
             foreach (var l in export.Lines.Where(l => l.Contains(": error:"))) report.Errors.Add(l);
 
-            // 3. Translations.
+            // 3. Translations: every catalog (story, UI). Only story strings are render-checked in the dialogue box.
             var items = extract.Strings.Select(s => new RenderItem(o.SourceLocale, s.Key, s.Text, s.IsChoice)).ToList();
             report.Locales.Add(o.SourceLocale);
-            if (Directory.Exists(o.PoDirectory))
+            foreach (var c in LocalizationCommands.Catalogs(o, extract.Strings))
             {
-                foreach (var poPath in Directory.GetFiles(o.PoDirectory, "*.po").OrderBy(p => p, StringComparer.Ordinal))
+                if (!Directory.Exists(c.PoDirectory)) continue;
+                bool story = c.Collection == o.Collection;
+                foreach (var poPath in Directory.GetFiles(c.PoDirectory, "*.po").OrderBy(p => p, StringComparer.Ordinal))
                 {
                     string lang = Path.GetFileNameWithoutExtension(poPath);
                     var po = PoDocument.Parse(File.ReadAllText(poPath));
-                    report.Locales.Add(lang);
-                    foreach (var i in TranslationChecks.CheckCatalog(lang, extract.Strings, po))
-                        (i.Severity == CheckSeverity.Error ? report.Errors : report.Warnings).Add(i.ToString());
+                    if (!report.Locales.Contains(lang)) report.Locales.Add(lang);
+                    foreach (var i in TranslationChecks.CheckCatalog(lang, c.Strings, po))
+                        (i.Severity == CheckSeverity.Error ? report.Errors : report.Warnings).Add($"{c.Collection}: {i}");
+                    if (!story) continue;
                     // What the player sees: the translation, or the source text where there is none.
-                    foreach (var s in extract.Strings)
+                    foreach (var s in c.Strings)
                     {
                         var e = po.Find(s.Key);
                         bool usable = e != null && e.IsTranslated && !e.IsFuzzy;

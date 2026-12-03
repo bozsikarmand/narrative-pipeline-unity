@@ -21,6 +21,11 @@ namespace NarrativePipeline.Editor
 
         public string TemplatePath => Path.Combine(PoDirectory, Collection.ToLowerInvariant() + ".pot").Replace('\\', '/');
 
+        /// <summary>Collection for menu texts and speaker names; empty to skip the UI catalog.</summary>
+        public string UiCollection = "UI";
+        public string UiPoDirectory => Path.Combine(PoDirectory, UiCollection.ToLowerInvariant()).Replace('\\', '/');
+        public string UiTemplatePath => Path.Combine(UiPoDirectory, UiCollection.ToLowerInvariant() + ".pot").Replace('\\', '/');
+
         public static LocalizationOptions FromCommandLine()
         {
             var a = Environment.GetCommandLineArgs();
@@ -64,6 +69,27 @@ namespace NarrativePipeline.Editor
             RunBatch(() => Export(LocalizationOptions.FromCommandLine(), check));
         }
 
+        /// <summary>A set of strings with its own .pot, .po directory and String Table collection.</summary>
+        public sealed class Catalog
+        {
+            public string Collection;
+            public string TemplatePath;
+            public string PoDirectory;
+            public List<SourceString> Strings;
+        }
+
+        /// <summary>The story catalog, and the UI catalog (menu texts, speaker names) unless disabled.</summary>
+        public static List<Catalog> Catalogs(LocalizationOptions o, List<SourceString> storyStrings)
+        {
+            var list = new List<Catalog>
+            {
+                new Catalog { Collection = o.Collection, TemplatePath = o.TemplatePath, PoDirectory = o.PoDirectory, Strings = storyStrings },
+            };
+            if (!string.IsNullOrEmpty(o.UiCollection))
+                list.Add(new Catalog { Collection = o.UiCollection, TemplatePath = o.UiTemplatePath, PoDirectory = o.UiPoDirectory, Strings = UiStringCatalog.Build(storyStrings) });
+            return list;
+        }
+
         public static CommandResult Export(LocalizationOptions o, bool checkOnly)
         {
             var r = new CommandResult();
@@ -71,13 +97,13 @@ namespace NarrativePipeline.Editor
             r.Lines.AddRange(extract.Diagnostics.Select(d => d.ToString()));
             if (extract.HasErrors) { r.Failed = true; r.Lines.Add("Source has errors; nothing exported."); return r; }
 
-            var template = PoCatalog.BuildTemplate(extract.Strings);
-            r.Lines.Add($"{extract.Strings.Count} string(s) in {o.TemplatePath}");
-            WriteIfChanged(o.TemplatePath, template.Write(), checkOnly, r);
-
-            if (Directory.Exists(o.PoDirectory))
+            foreach (var c in Catalogs(o, extract.Strings))
             {
-                foreach (var poPath in Directory.GetFiles(o.PoDirectory, "*.po").OrderBy(p => p, StringComparer.Ordinal))
+                var template = PoCatalog.BuildTemplate(c.Strings);
+                r.Lines.Add($"{c.Strings.Count} string(s) in {c.TemplatePath}");
+                WriteIfChanged(c.TemplatePath, template.Write(), checkOnly, r);
+                if (!Directory.Exists(c.PoDirectory)) continue;
+                foreach (var poPath in Directory.GetFiles(c.PoDirectory, "*.po").OrderBy(p => p, StringComparer.Ordinal))
                 {
                     string lang = Path.GetFileNameWithoutExtension(poPath);
                     var existing = PoDocument.Parse(File.ReadAllText(poPath));
@@ -86,6 +112,37 @@ namespace NarrativePipeline.Editor
                     WriteIfChanged(poPath.Replace('\\', '/'), merged.Write(), checkOnly, r);
                 }
             }
+            return r;
+        }
+
+        /// <summary>
+        /// <c>-executeMethod NarrativePipeline.Editor.LocalizationCommands.AddLanguageFromCommandLine -lang hu</c>:
+        /// exports, then creates an empty <c>&lt;lang&gt;.po</c> for every catalog that does not have one yet.
+        /// </summary>
+        public static void AddLanguageFromCommandLine()
+        {
+            var args = Environment.GetCommandLineArgs();
+            int i = Array.IndexOf(args, "-lang");
+            string lang = i >= 0 && i + 1 < args.Length ? args[i + 1] : null;
+            RunBatch(() => AddLanguage(LocalizationOptions.FromCommandLine(), lang));
+        }
+
+        public static CommandResult AddLanguage(LocalizationOptions o, string lang)
+        {
+            var r = new CommandResult();
+            if (string.IsNullOrWhiteSpace(lang)) { r.Failed = true; r.Lines.Add("error: give a language code, e.g. -lang hu"); return r; }
+            var extract = InkStringExtractor.Extract(ReadInk(o.InkRoot));
+            if (extract.HasErrors) { r.Failed = true; r.Lines.AddRange(extract.Diagnostics.Select(d => d.ToString())); return r; }
+            foreach (var c in Catalogs(o, extract.Strings))
+            {
+                string path = Path.Combine(c.PoDirectory, lang + ".po").Replace('\\', '/');
+                if (File.Exists(path)) { r.Lines.Add($"{path} exists"); continue; }
+                Directory.CreateDirectory(c.PoDirectory);
+                var po = PoCatalog.Merge(null, PoCatalog.BuildTemplate(c.Strings), lang, out _);
+                File.WriteAllText(path, po.Write(), Utf8);
+                r.Lines.Add($"{path} created ({c.Strings.Count} string(s) to translate)");
+            }
+            r.Lines.AddRange(Export(o, checkOnly: false).Lines);
             return r;
         }
 
@@ -109,20 +166,20 @@ namespace NarrativePipeline.Editor
 
             LocalizationProject.EnsureSettings(o.TablesDirectory);
             var sourceLocale = LocalizationProject.EnsureLocale(o.SourceLocale, o.TablesDirectory + "/Locales");
-            var collection = LocalizationProject.EnsureCollection(o.Collection, o.TablesDirectory + "/Tables");
-            var sourceTable = LocalizationProject.EnsureTable(collection, sourceLocale);
-            r.Lines.Add($"{o.SourceLocale} (source): {StringTableSync.ApplySource(extract.Strings, sourceTable)}");
-
-            if (Directory.Exists(o.PoDirectory))
+            foreach (var c in Catalogs(o, extract.Strings))
             {
-                foreach (var poPath in Directory.GetFiles(o.PoDirectory, "*.po").OrderBy(p => p, StringComparer.Ordinal))
+                var collection = LocalizationProject.EnsureCollection(c.Collection, o.TablesDirectory + "/Tables");
+                var sourceTable = LocalizationProject.EnsureTable(collection, sourceLocale);
+                r.Lines.Add($"{c.Collection}/{o.SourceLocale} (source): {StringTableSync.ApplySource(c.Strings, sourceTable)}");
+                if (!Directory.Exists(c.PoDirectory)) continue;
+                foreach (var poPath in Directory.GetFiles(c.PoDirectory, "*.po").OrderBy(p => p, StringComparer.Ordinal))
                 {
                     string lang = Path.GetFileNameWithoutExtension(poPath);
                     if (lang == o.SourceLocale) continue;
                     var locale = LocalizationProject.EnsureLocale(lang, o.TablesDirectory + "/Locales");
                     var table = LocalizationProject.EnsureTable(collection, locale);
                     var report = StringTableSync.ApplyTranslations(PoDocument.Parse(File.ReadAllText(poPath)), table);
-                    r.Lines.Add($"{lang}: {report}");
+                    r.Lines.Add($"{c.Collection}/{lang}: {report}");
                     foreach (var k in report.SkippedFuzzy) r.Lines.Add($"{poPath}: warning: '{k}' is fuzzy (source text changed); the source text is shown until it is reviewed.");
                     foreach (var k in report.Unknown) r.Lines.Add($"{poPath}: warning: '{k}' is not in the source; run Export to update the .po.");
                 }

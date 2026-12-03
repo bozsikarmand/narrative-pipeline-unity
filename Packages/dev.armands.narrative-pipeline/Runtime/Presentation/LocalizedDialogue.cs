@@ -3,12 +3,14 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
+using UnityEngine.Localization.Tables;
 
 namespace NarrativePipeline
 {
     /// <summary>
     /// Connects a <see cref="DialoguePresenter"/> to Unity Localization: offers the available locales in the settings
-    /// menu, applies the reader's saved language, and loads the dialogue String Table asynchronously (WebGL-safe).
+    /// menu, applies the reader's saved language, and follows the dialogue and UI String Tables through
+    /// <see cref="LocalizedStringTable"/> (loaded asynchronously, WebGL-safe, reloaded on every locale change).
     /// Without Localization settings in the project, the presenter shows the Ink source text.
     /// </summary>
     [AddComponentMenu("Narrative Pipeline/Localized Dialogue")]
@@ -16,10 +18,11 @@ namespace NarrativePipeline
     {
         [SerializeField] DialoguePresenter presenter;
         [SerializeField] string tableCollection = "Dialogue";
-        [Tooltip("Optional String Table collection for menu texts (keys such as settings.title).")]
+        [Tooltip("Optional String Table collection for menu texts and speaker names (keys such as settings.title).")]
         [SerializeField] string uiTableCollection = "UI";
 
-        UnityEngine.Localization.Tables.StringTable uiTable;
+        LocalizedStringTable dialogueTable, uiStrings;
+        StringTable uiTable;
 
         public void Configure(DialoguePresenter dialoguePresenter, string dialogueTable, string uiTable)
         {
@@ -33,20 +36,27 @@ namespace NarrativePipeline
 
             presenter.Locales = LocalizationSettings.AvailableLocales.Locales
                 .Select(l => new LocaleOption(l.Identifier.Code, NativeName(l))).ToList();
-            string wanted = presenter.Settings.locale;
-            var saved = LocalizationSettings.AvailableLocales.Locales.FirstOrDefault(l => l.Identifier.Code == wanted);
+            var saved = LocalizationSettings.AvailableLocales.Locales.FirstOrDefault(l => l.Identifier.Code == presenter.Settings.locale);
             if (saved != null && saved != LocalizationSettings.SelectedLocale) LocalizationSettings.SelectedLocale = saved;
+            presenter.Settings.locale = LocalizationSettings.SelectedLocale ? LocalizationSettings.SelectedLocale.Identifier.Code : presenter.Settings.locale;
 
             presenter.LocaleRequested += OnLocaleRequested;
-            LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
             if (presenter.SettingsMenu) presenter.SettingsMenu.UiText = UiText;
-            yield return Load();
+
+            if (!string.IsNullOrEmpty(uiTableCollection))
+            {
+                uiStrings = new LocalizedStringTable(uiTableCollection);
+                uiStrings.TableChanged += OnUiTableChanged;
+            }
+            dialogueTable = new LocalizedStringTable(tableCollection);
+            dialogueTable.TableChanged += OnDialogueTableChanged;
         }
 
         void OnDestroy()
         {
             if (presenter) presenter.LocaleRequested -= OnLocaleRequested;
-            LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+            if (dialogueTable != null) dialogueTable.TableChanged -= OnDialogueTableChanged;
+            if (uiStrings != null) uiStrings.TableChanged -= OnUiTableChanged;
         }
 
         void OnLocaleRequested(string code)
@@ -55,29 +65,27 @@ namespace NarrativePipeline
             if (locale != null) LocalizationSettings.SelectedLocale = locale;
         }
 
-        void OnLocaleChanged(Locale _)
+        void OnDialogueTableChanged(StringTable table)
         {
-            if (isActiveAndEnabled) StartCoroutine(Load());
+            if (table == null)
+            {
+                Debug.LogWarning($"[NarrativePipeline] String table '{tableCollection}' is missing for '{LocalizationSettings.SelectedLocale?.Identifier.Code}'; showing the source text.");
+                presenter.Localizer = SourceTextLocalizer.Instance;
+                return;
+            }
+            var runner = presenter.Runner;
+            presenter.Localizer = new StringTableLineLocalizer(table,
+                new System.Func<Ink.Runtime.Story>(() => runner != null && runner.Session != null ? runner.Session.Story : null));
+            presenter.Settings.locale = table.LocaleIdentifier.Code;
         }
 
-        IEnumerator Load()
+        void OnUiTableChanged(StringTable table)
         {
-            if (!string.IsNullOrEmpty(uiTableCollection))
-            {
-                var ui = LocalizationSettings.StringDatabase.GetTableAsync(uiTableCollection);
-                yield return ui;
-                uiTable = ui.Result;
-            }
-            var op = LocalizationSettings.StringDatabase.GetTableAsync(tableCollection);
-            yield return op;
-            var runner = presenter.Runner;
-            presenter.Localizer = op.Result != null
-                ? new StringTableLineLocalizer(op.Result, new System.Func<Ink.Runtime.Story>(() => runner != null && runner.Session != null ? runner.Session.Story : null))
-                : (ILineLocalizer)SourceTextLocalizer.Instance;
-            presenter.Settings.locale = LocalizationSettings.SelectedLocale ? LocalizationSettings.SelectedLocale.Identifier.Code : presenter.Settings.locale;
+            uiTable = table;
             if (presenter.SettingsMenu) presenter.SettingsMenu.Refresh();
+            presenter.UiText = UiText; // redraws speaker names and the end screen
             var menuLabel = presenter.MenuButtonLabel;
-            if (menuLabel) menuLabel.text = UiText("menu.settings", "Settings");
+            if (menuLabel) menuLabel.text = UiText("menu.settings", NarrativePipeline.UiText.Default("menu.settings"));
         }
 
         string UiText(string key, string fallback)

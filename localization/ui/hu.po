@@ -1,0 +1,97 @@
+msgid ""
+msgstr ""
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: narrative-pipeline-unity\n"
+
+#. scene: ui
+#. Button that opens the settings menu.
+msgctxt "menu.settings"
+msgid "Settings"
+msgstr ""
+
+#. scene: ui
+#. Title of the settings menu.
+msgctxt "settings.title"
+msgid "Settings"
+msgstr ""
+
+#. scene: ui
+#. Setting: how fast the text is typed out.
+msgctxt "settings.speed"
+msgid "Text speed"
+msgstr ""
+
+#. scene: ui
+#. Text speed value.
+msgctxt "settings.speed.slow"
+msgid "Slow"
+msgstr ""
+
+#. scene: ui
+#. Text speed value.
+msgctxt "settings.speed.normal"
+msgid "Normal"
+msgstr ""
+
+#. scene: ui
+#. Text speed value.
+msgctxt "settings.speed.fast"
+msgid "Fast"
+msgstr ""
+
+#. scene: ui
+#. Text speed value: the whole line appears at once.
+msgctxt "settings.speed.instant"
+msgid "Instant"
+msgstr ""
+
+#. scene: ui
+#. Setting: text size (values are percentages).
+msgctxt "settings.size"
+msgid "Text size"
+msgstr ""
+
+#. scene: ui
+#. Setting: black and white colours.
+msgctxt "settings.contrast"
+msgid "High contrast"
+msgstr ""
+
+#. scene: ui
+#. Value of an on/off setting.
+msgctxt "settings.off"
+msgid "Off"
+msgstr ""
+
+#. scene: ui
+#. Value of an on/off setting.
+msgctxt "settings.on"
+msgid "On"
+msgstr ""
+
+#. scene: ui
+#. Setting: language (values are the language names in their own language).
+msgctxt "settings.language"
+msgid "Language"
+msgstr ""
+
+#. scene: ui
+#. Button that closes the settings menu.
+msgctxt "settings.close"
+msgid "Close"
+msgstr ""
+
+#. scene: ui
+#. Shown when the story is over.
+msgctxt "story.end"
+msgid "The End"
+msgstr ""
+
+#. scene: ui
+#. Button shown at the end: starts the story from the beginning.
+msgctxt "story.restart"
+msgid "Play again"
+msgstr ""

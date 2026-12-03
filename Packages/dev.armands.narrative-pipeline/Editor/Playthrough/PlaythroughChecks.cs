@@ -62,6 +62,18 @@ namespace NarrativePipeline.Editor
             report.Locales.Add(lo.SourceLocale);
             report.Locales.AddRange(tables.Select(t => t.LocaleIdentifier.Code));
 
+            // Speaker names for screenshots come from the UI collection, as in the game.
+            var uiTables = new Dictionary<string, StringTable>(StringComparer.Ordinal);
+            var uiCollection = string.IsNullOrEmpty(lo.UiCollection) ? null : LocalizationEditorSettings.GetStringTableCollection(lo.UiCollection);
+            if (uiCollection != null) foreach (var t in uiCollection.StringTables) uiTables[t.LocaleIdentifier.Code] = t;
+            string SpeakerName(string locale, string id)
+            {
+                string fallback = UiText.DefaultSpeakerName(id);
+                if (fallback == null) return null;
+                var value = uiTables.TryGetValue(locale, out var t) ? t.GetEntry(UiText.SpeakerKey(id))?.Value : null;
+                return string.IsNullOrEmpty(value) ? fallback : value;
+            }
+
             var items = new List<RenderItem>();
             var seenItems = new HashSet<(string, string, string)>();
             var shots = new List<Shot>();
@@ -88,12 +100,12 @@ namespace NarrativePipeline.Editor
                     {
                         AddItem(lo.SourceLocale, line.Key, line.Text, false);
                         bool shot = line.Tags.Has(ScreenshotTag);
-                        if (shot) shots.Add(new Shot(lo.SourceLocale, line.Key, line.Speaker, line.Text));
+                        if (shot) shots.Add(new Shot(lo.SourceLocale, line.Key, SpeakerName(lo.SourceLocale, line.Speaker), line.Text));
                         foreach (var (code, l) in localizers)
                         {
                             string text = l.Localize(line);
                             AddItem(code, line.Key, text, false);
-                            if (shot) shots.Add(new Shot(code, line.Key, line.Speaker, text));
+                            if (shot) shots.Add(new Shot(code, line.Key, SpeakerName(code, line.Speaker), text));
                         }
                         exploration.OnLine?.Invoke(line, ctx);
                     },

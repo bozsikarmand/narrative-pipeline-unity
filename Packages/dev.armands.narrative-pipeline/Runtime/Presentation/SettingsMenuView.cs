@@ -41,6 +41,8 @@ namespace NarrativePipeline
         /// <summary>UI text lookup (key, English fallback). Replace it to localize the menu.</summary>
         public Func<string, string, string> UiText = (key, fallback) => fallback;
 
+        string T(string key) => UiText(key, NarrativePipeline.UiText.Default(key));
+
         public bool IsOpen => panel != null && panel.activeSelf;
         public OptionStepper Speed => speed;
         public OptionStepper Size => size;
@@ -104,26 +106,26 @@ namespace NarrativePipeline
         public void Refresh()
         {
             if (settings == null) return;
-            if (title) title.text = UiText("settings.title", "Settings");
-            speed?.SetOptions(UiText("settings.speed", "Text speed"), new[]
+            if (title) title.text = T("settings.title");
+            speed?.SetOptions(T("settings.speed"), new[]
             {
-                UiText("settings.speed.slow", "Slow"), UiText("settings.speed.normal", "Normal"),
-                UiText("settings.speed.fast", "Fast"), UiText("settings.speed.instant", "Instant"),
+                T("settings.speed.slow"), T("settings.speed.normal"),
+                T("settings.speed.fast"), T("settings.speed.instant"),
             }, settings.textSpeedIndex);
-            size?.SetOptions(UiText("settings.size", "Text size"),
+            size?.SetOptions(T("settings.size"),
                 scales.Select(s => (s * 100f).ToString("0", CultureInfo.InvariantCulture) + "%").ToArray(), settings.textScaleIndex);
-            contrast?.SetOptions(UiText("settings.contrast", "High contrast"),
-                new[] { UiText("settings.off", "Off"), UiText("settings.on", "On") }, settings.highContrast ? 1 : 0);
+            contrast?.SetOptions(T("settings.contrast"),
+                new[] { T("settings.off"), T("settings.on") }, settings.highContrast ? 1 : 0);
             if (language)
             {
                 language.gameObject.SetActive(locales.Count > 1);
                 int current = Math.Max(0, locales.ToList().FindIndex(l => l.Code == settings.locale));
-                language.SetOptions(UiText("settings.language", "Language"), locales.Select(l => l.Name).ToArray(), current);
+                language.SetOptions(T("settings.language"), locales.Select(l => l.Name).ToArray(), current);
             }
             if (closeButton)
             {
                 var label = closeButton.GetComponentInChildren<TMP_Text>(true);
-                if (label) label.text = UiText("settings.close", "Close");
+                if (label) label.text = T("settings.close");
             }
         }
 

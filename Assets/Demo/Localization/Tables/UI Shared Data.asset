@@ -1,0 +1,163 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UI Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: UI
+  m_TableCollectionNameGuidString: e1ae3a766a1f45515a2175f00d106a19
+  m_Entries:
+  - m_Id: 91803648
+    m_Key: menu.settings
+    m_Metadata:
+      m_Items:
+      - rid: 4388005853705797658
+  - m_Id: 116969472
+    m_Key: settings.title
+    m_Metadata:
+      m_Items:
+      - rid: 4388005853705797659
+  - m_Id: 121163776
+    m_Key: settings.speed
+    m_Metadata:
+      m_Items:
+      - rid: 4388005853705797660
+  - m_Id: 121163777
+    m_Key: settings.speed.slow
+    m_Metadata:
+      m_Items:
+      - rid: 4388005853705797661
+  - m_Id: 121163778
+    m_Key: settings.speed.normal
+    m_Metadata:
+      m_Items:
+      - rid: 4388005853705797662
+  - m_Id: 121163779
+    m_Key: settings.speed.fast
+    m_Metadata:
+      m_Items:
+      - rid: 4388005853705797663
+  - m_Id: 121163780
+    m_Key: settings.speed.instant
+    m_Metadata:
+      m_Items:
+      - rid: 4388005853705797664
+  - m_Id: 121163781
+    m_Key: settings.size
+    m_Metadata:
+      m_Items:
+      - rid: 4388005853705797665
+  - m_Id: 121163782
+    m_Key: settings.contrast
+    m_Metadata:
+      m_Items:
+      - rid: 4388005853705797666
+  - m_Id: 121163783
+    m_Key: settings.off
+    m_Metadata:
+      m_Items:
+      - rid: 4388005853705797667
+  - m_Id: 121163784
+    m_Key: settings.on
+    m_Metadata:
+      m_Items:
+      - rid: 4388005853705797668
+  - m_Id: 121163785
+    m_Key: settings.language
+    m_Metadata:
+      m_Items:
+      - rid: 4388005853705797669
+  - m_Id: 121163786
+    m_Key: settings.close
+    m_Metadata:
+      m_Items:
+      - rid: 4388005853705797670
+  - m_Id: 121163787
+    m_Key: story.end
+    m_Metadata:
+      m_Items:
+      - rid: 4388005853705797671
+  - m_Id: 121163788
+    m_Key: story.restart
+    m_Metadata:
+      m_Items:
+      - rid: 4388005853705797672
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 4388005853705797657
+  references:
+    version: 2
+    RefIds:
+    - rid: 4388005853705797657
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796312607266
+    - rid: 4388005853705797658
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'scene: ui; Button that opens the settings menu.'
+    - rid: 4388005853705797659
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'scene: ui; Title of the settings menu.'
+    - rid: 4388005853705797660
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'scene: ui; Setting: how fast the text is typed out.'
+    - rid: 4388005853705797661
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'scene: ui; Text speed value.'
+    - rid: 4388005853705797662
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'scene: ui; Text speed value.'
+    - rid: 4388005853705797663
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'scene: ui; Text speed value.'
+    - rid: 4388005853705797664
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'scene: ui; Text speed value: the whole line appears at once.'
+    - rid: 4388005853705797665
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'scene: ui; Setting: text size (values are percentages).'
+    - rid: 4388005853705797666
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'scene: ui; Setting: black and white colours.'
+    - rid: 4388005853705797667
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'scene: ui; Value of an on/off setting.'
+    - rid: 4388005853705797668
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'scene: ui; Value of an on/off setting.'
+    - rid: 4388005853705797669
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'scene: ui; Setting: language (values are the language names in their own language).'
+    - rid: 4388005853705797670
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'scene: ui; Button that closes the settings menu.'
+    - rid: 4388005853705797671
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'scene: ui; Shown when the story is over.'
+    - rid: 4388005853705797672
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'scene: ui; Button shown at the end: starts the story from the beginning.'

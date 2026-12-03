@@ -21,6 +21,8 @@ namespace NarrativePipeline.Editor
         public bool IsChoice { get; internal set; }
         public string SourceFile { get; internal set; }
         public int SourceLine { get; internal set; }
+        /// <summary>Extra note for translators (used by the UI catalog).</summary>
+        public string Note { get; internal set; }
     }
 
     public sealed class ExtractResult

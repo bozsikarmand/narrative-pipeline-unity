@@ -113,6 +113,12 @@ Nobody minds. #id:sleep_002
             yield return Tap(keyboard.spaceKey);
             yield return Tap(keyboard.spaceKey);
             Assert.IsTrue(presenter.HasEnded);
+            Assert.AreEqual(UiText.Default("story.end"), ui.Box.BodyText.text);
+            Assert.AreEqual(ui.Box.ChoiceButtons[0].gameObject, Selected, $"the end screen's Play again button has focus (buttons {ui.Box.ChoiceButtons.Count}: {string.Join(",", System.Linq.Enumerable.Select(ui.Box.ChoiceButtons, b => b.gameObject.GetHashCode() + ":" + b.GetComponentInChildren<TMPro.TMP_Text>().text))}; selected {(Selected ? Selected.GetHashCode() + ":" + Selected.GetComponentInChildren<TMPro.TMP_Text>().text + " active " + Selected.activeInHierarchy : "none")})");
+
+            yield return Tap(keyboard.enterKey);
+            Assert.IsFalse(presenter.HasEnded);
+            Assert.AreEqual("intro_001", presenter.CurrentLine.Key, "Play again starts from the beginning");
         }
 
         [UnityTest]

@@ -42,6 +42,17 @@ namespace NarrativePipeline
         public void StartStory(string compiledJson)
         {
             Session = DialogueSession.FromCompiledJson(compiledJson);
+            startedJson = compiledJson;
+        }
+
+        string startedJson;
+
+        /// <summary>Starts the current story again from the beginning and shows its first line.</summary>
+        public void Restart()
+        {
+            if (startedJson == null) throw new InvalidOperationException("StartStory has not been called.");
+            StartStory(startedJson);
+            Advance();
         }
 
         /// <summary>Shows the next line with text, or the choices, or ends.</summary>

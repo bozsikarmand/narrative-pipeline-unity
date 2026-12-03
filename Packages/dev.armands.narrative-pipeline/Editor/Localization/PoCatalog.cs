@@ -33,7 +33,8 @@ namespace NarrativePipeline.Editor
                 if (!string.IsNullOrEmpty(s.Scene)) e.ExtractedComments.Add("scene: " + s.Scene);
                 if (!string.IsNullOrEmpty(s.Previous)) e.ExtractedComments.Add("previous: " + s.Previous);
                 if (s.MaxLength > 0) e.ExtractedComments.Add("max length: " + s.MaxLength.ToString(CultureInfo.InvariantCulture));
-                e.References.Add(s.SourceFile + ":" + s.SourceLine.ToString(CultureInfo.InvariantCulture));
+                if (!string.IsNullOrEmpty(s.Note)) e.ExtractedComments.Add(s.Note);
+                if (s.SourceFile != null) e.References.Add(s.SourceFile + ":" + s.SourceLine.ToString(CultureInfo.InvariantCulture));
                 doc.Entries.Add(e);
             }
             return doc;

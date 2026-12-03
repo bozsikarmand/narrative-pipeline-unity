@@ -50,6 +50,48 @@ namespace NarrativePipeline.Editor
             return result;
         }
 
+        /// <summary>Where the compiled JSON of a master file goes: next to it, as the Ink Unity integration does.</summary>
+        public static string JsonPathFor(string masterPath) => System.IO.Path.ChangeExtension(masterPath, ".json").Replace('\\', '/');
+
+        /// <summary>
+        /// Compiles every master .ink under <paramref name="root"/> to JSON. With <paramref name="checkOnly"/> nothing is
+        /// written and stale or missing JSON is an error (for CI: the game plays the JSON, not the .ink).
+        /// </summary>
+        public static LocalizationCommands.CommandResult CompileAll(string root, bool checkOnly)
+        {
+            var r = new LocalizationCommands.CommandResult();
+            foreach (var master in FindMasterFiles(root))
+            {
+                var c = Compile(master);
+                foreach (var e in c.Errors) { r.Failed = true; r.Lines.Add($"{master}: error: {e}"); }
+                foreach (var w in c.Warnings) r.Lines.Add($"{master}: warning: {w}");
+                if (c.Story == null) continue;
+                string json = c.Story.ToJson(), target = JsonPathFor(master);
+                string current = File.Exists(target) ? File.ReadAllText(target) : null;
+                if (current == json) { r.Lines.Add($"{target}: up to date"); continue; }
+                if (checkOnly) { r.Failed = true; r.Lines.Add($"{target}: error: {(current == null ? "missing" : "out of date")}. Run 'Compile Ink Stories' and commit the result."); continue; }
+                File.WriteAllText(target, json, new System.Text.UTF8Encoding(false));
+                r.Lines.Add($"{target}: written");
+            }
+            if (!checkOnly) UnityEditor.AssetDatabase.Refresh();
+            return r;
+        }
+
+        [UnityEditor.MenuItem("Tools/Narrative Pipeline/Compile Ink Stories")]
+        static void CompileMenu()
+        {
+            foreach (var l in CompileAll(new LocalizationOptions().InkRoot, checkOnly: false).Lines) UnityEngine.Debug.Log("[NarrativePipeline] " + l);
+        }
+
+        /// <summary><c>-executeMethod NarrativePipeline.Editor.InkStoryCompiler.CompileAllFromCommandLine [-check] [-inkRoot Assets]</c></summary>
+        public static void CompileAllFromCommandLine()
+        {
+            bool check = Environment.GetCommandLineArgs().Contains("-check");
+            var r = CompileAll(LocalizationOptions.FromCommandLine().InkRoot, check);
+            foreach (var l in r.Lines) Console.WriteLine("[NarrativePipeline] " + l);
+            UnityEditor.EditorApplication.Exit(r.Failed ? 1 : 0);
+        }
+
         /// <summary>Resolves INCLUDEs relative to the master file, as the Ink Unity integration does.</summary>
         sealed class RelativeFileHandler : Ink.IFileHandler
         {

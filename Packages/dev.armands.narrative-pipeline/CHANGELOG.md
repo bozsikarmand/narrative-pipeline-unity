@@ -7,3 +7,4 @@
 - Checks: placeholders/tags/length (`TranslationChecks`), TextMeshPro render check (`RenderCheck`), `LocalizationChecks` CLI; `DialogueBoxView`.
 - Playthrough: `StoryExplorer` (dead ends, loops without exit, unreachable content, endings), `PlaythroughChecks` CLI with per-locale render check and screenshots, `ViewCapture`, `DialogueBoxView.Show`. `RenderCheck` moved to the runtime assembly.
 - UI: `DefaultDialogueUI`, `DialoguePresenter` (typewriter, keyboard/controller/mouse), `SettingsMenuView` with `OptionStepper` rows, `ReaderSettings`, high-contrast `DialogueTheme`, `SelectionOutline`, `LocalizedDialogue`; `ILineLocalizer`.
+- Story workflow: `UiText` and a UI string catalog (menu, end screen, speaker names), `AddLanguage`, `InkStoryCompiler` (Compile Ink Stories, stale-JSON check), end screen with Play again, orphan values purged on import.

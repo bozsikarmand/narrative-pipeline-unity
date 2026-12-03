@@ -50,6 +50,10 @@ Unity String Table Collection "Dialogue" ◀──────────Import
   a translator reviews them. Translator context is stored as a `Comment` on each key.
 - **XLIFF 1.2** (*Export XLIFF 1.2*, or `...ExportXliffFromCommandLine`): the Localization package's exporter,
   with the context comments as `<note>`; for tools that prefer XLIFF over PO.
+- **UI catalog:** a second catalog, `localization/ui/ui.pot` → `localization/ui/<lang>.po` → collection `UI`, holds the
+  settings menu, the end screen and one `speaker.<id>` name per `#speaker:` id in the story (the narrator has none).
+  Export and Import handle both catalogs. Keys that leave the source are removed from every locale table on import.
+- **Add a language** (`...AddLanguageFromCommandLine -lang hu`): creates the locale, its tables and both empty `.po` files.
 - Options: `-inkRoot Assets -poDir localization -collection Dialogue -tablesDir Assets/Demo/Localization -sourceLocale en`.
 
 At runtime, `StringTableLineLocalizer` looks up a line or choice by key in a loaded `StringTable` and fills
@@ -63,6 +67,8 @@ exit code 1 on errors) runs everything a translation can break:
 
 - **Keys:** every line and choice has exactly one unique key (the tagger in check mode).
 - **Files:** the `.pot` and every `.po` are up to date with the `.ink` (`Export -check`).
+- **Compiled story:** every `.json` next to a master `.ink` is up to date (*Compile Ink Stories*, or
+  `...InkStoryCompiler.CompileAllFromCommandLine [-check]`; the Ink package does not compile in batch mode).
 - **Translations** (`TranslationChecks`): the same `{placeholders}` and rich-text tags as the source, properly nested,
   within `#maxlen:` (visible characters only); leading/trailing whitespace differences are warnings, untranslated and
   fuzzy counts are reported per locale.
@@ -126,4 +132,6 @@ never disagree.
 
 - lists the locales in the menu and applies the saved one;
 - loads the `Dialogue` String Table asynchronously, which is safe on WebGL;
-- takes the menu texts from an optional `UI` table (keys `settings.*`, `menu.settings`).
+- takes the menu texts, the end screen and the speakers' names from the `UI` table (`UiText` holds the English defaults).
+
+When the story ends, the box shows `story.end` and a *Play again* button (`story.restart`) that restarts the story.

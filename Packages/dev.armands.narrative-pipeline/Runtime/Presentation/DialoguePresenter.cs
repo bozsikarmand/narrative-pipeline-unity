@@ -47,6 +47,25 @@ namespace NarrativePipeline
         public bool HasEnded { get; private set; }
         public bool IsMenuOpen => settingsMenu != null && settingsMenu.IsOpen;
         public DialogueLine CurrentLine => line;
+        /// <summary>The choices on screen, in display order (empty when none are shown).</summary>
+        public IReadOnlyList<DialogueChoice> VisibleChoices => IsShowingChoices ? choices : (IReadOnlyList<DialogueChoice>)Array.Empty<DialogueChoice>();
+
+        /// <summary>UI text lookup (key, English fallback): menu texts, speaker names, the end screen.</summary>
+        public Func<string, string, string> UiText
+        {
+            get => uiText;
+            set { uiText = value ?? ((k, f) => f); Render(animate: false); }
+        }
+        Func<string, string, string> uiText = (key, fallback) => fallback;
+
+        string Ui(string key) => uiText(key, NarrativePipeline.UiText.Default(key));
+
+        /// <summary>Display name for a <c>#speaker:</c> id, or null for the narrator.</summary>
+        public string SpeakerName(string speakerId)
+        {
+            string fallback = NarrativePipeline.UiText.DefaultSpeakerName(speakerId);
+            return fallback == null ? null : uiText(NarrativePipeline.UiText.SpeakerKey(speakerId), fallback);
+        }
 
         /// <summary>Raised when the reader picks another language in the settings menu.</summary>
         public event Action<string> LocaleRequested;
@@ -238,7 +257,22 @@ namespace NarrativePipeline
         void OnEnded()
         {
             HasEnded = true;
+            line = null;
+            choices = null;
+            choicesVisible = false;
+            waitForRelease = advanceAction != null && advanceAction.IsPressed();
+            Render(animate: false);
             StoryEnded?.Invoke();
+        }
+
+        /// <summary>Starts the story again (the end screen's button).</summary>
+        public void Restart()
+        {
+            if (IsMenuOpen || waitForRelease || runner == null || runner.Session == null) return;
+            blockedFrame = Time.frameCount;
+            HasEnded = false;
+            if (EventSystem.current) EventSystem.current.SetSelectedGameObject(null);
+            runner.Restart();
         }
 
         void ShowChoices()
@@ -251,9 +285,19 @@ namespace NarrativePipeline
         void Render(bool animate)
         {
             if (view == null) return;
+            if (HasEnded)
+            {
+                var end = view.Show(null, Ui("story.end"), new[] { Ui("story.restart") });
+                if (end.Count > 0)
+                {
+                    end[0].onClick.AddListener(Restart);
+                    if (EventSystem.current && !IsMenuOpen) EventSystem.current.SetSelectedGameObject(end[0].gameObject);
+                }
+                return;
+            }
             string body = line != null ? localizer.Localize(line) : string.Empty;
             var choiceTexts = choicesVisible && choices != null ? choices.Select(c => localizer.Localize(c)).ToList() : null;
-            var buttons = view.Show(line?.Speaker, body, choiceTexts);
+            var buttons = view.Show(SpeakerName(line?.Speaker), body, choiceTexts);
             if (animate) reveal.Begin(view.BodyText, Settings.CharactersPerSecond);
             else if (!reveal.IsRevealing && view.BodyText) view.BodyText.maxVisibleCharacters = int.MaxValue;
             if (choiceTexts == null) return;
