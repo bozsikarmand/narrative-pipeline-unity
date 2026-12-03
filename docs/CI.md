@@ -1,24 +1,23 @@
 # CI setup (GitHub Actions + GitLab CI)
 
 Both pipelines run the Unity tests in GameCI Docker images (`unityci/editor:ubuntu-<version>-base-4`).
-Unity Personal has no token-based activation, so the pipelines sign in with a **dedicated CI-only Unity
-account**. It holds nothing else, so a leak costs nothing beyond that account, and the password can be rotated at any time.
+Unity Personal has no token-based activation, so the pipelines sign in with the maintainer's own Unity
+account (decision 2026-12-03). The credentials live only in masked CI secrets/variables.
 
-## 1. Create the CI account (once)
+## 1. Get the license file (once)
 
-1. New Unity ID with an email used only for this; unique, generated password. 2FA must stay off on this
-   account (non-interactive sign-in cannot answer it).
-2. Sign in with it in Unity Hub (on any machine) → Preferences → Licenses → **Add** → *Get a free personal license*.
-3. Copy `~/.local/share/unity3d/Unity/Unity_lic.ulf` somewhere private, then sign out of the Hub
-   (this returns the seat). Sign back in with your own account.
+1. Unity Hub → Preferences → Licenses → **Add** → *Get a free personal license*. This writes
+   `~/.local/share/unity3d/Unity/Unity_lic.ulf`. (A Hub sign-in alone only creates the newer
+   `~/.config/unity3d/Unity/licenses/UnityEntitlementLicense.xml`, which GameCI does not use.)
+2. 2FA must be off on the account: a non-interactive sign-in cannot answer it.
 
 ## 2. GitHub (Settings → Secrets and variables → Actions)
 
 | Secret | Value |
 |---|---|
-| `UNITY_LICENSE` | full contents of the CI account's `.ulf` |
-| `UNITY_EMAIL` | CI account email |
-| `UNITY_PASSWORD` | CI account password |
+| `UNITY_LICENSE` | full contents of `Unity_lic.ulf` |
+| `UNITY_EMAIL` | Unity account email |
+| `UNITY_PASSWORD` | Unity account password |
 
 Secrets are not passed to pull requests from forks; the job is skipped there.
 
@@ -27,23 +26,28 @@ Secrets are not passed to pull requests from forks; the job is skipped there.
 | Variable | Value |
 |---|---|
 | `UNITY_SERIAL` | serial extracted from the `.ulf` (command below) |
-| `UNITY_EMAIL` | CI account email |
-| `UNITY_PASSWORD` | CI account password |
+| `UNITY_EMAIL` | Unity account email |
+| `UNITY_PASSWORD` | Unity account password |
 
 ```bash
-grep DeveloperData Unity_lic.ulf | sed -E 's/.*Value="([^"]+)".*/\1/' | base64 --decode
+grep DeveloperData ~/.local/share/unity3d/Unity/Unity_lic.ulf | sed -E 's/.*Value="([^"]+)".*/\1/' | base64 --decode
 ```
 
-Protected variables reach only protected branches and tags, so the Unity job runs on `main`, tags and
-manually started pipelines, never on merge requests.
+Protected variables reach only protected branches and tags, so the Unity job runs only there
+(`main`, tags, or a manual pipeline started on them), never on merge requests.
+
+GitLab can mask a value only if it is a single line of at least 8 characters from a limited character
+set. If the password is refused as *masked*, change it to one that fits rather than leaving it unmasked.
 
 ## Rotation
 
-Change the CI account password → update `UNITY_PASSWORD` on both platforms. If the `.ulf`/serial is
-compromised: sign out everywhere, re-activate (step 1.2–1.3) and update `UNITY_LICENSE` / `UNITY_SERIAL`.
+After changing the Unity password, update `UNITY_PASSWORD` on both platforms. If the `.ulf` or serial
+leaks: sign out of Unity Hub everywhere, re-add the license (step 1.1), and update `UNITY_LICENSE` /
+`UNITY_SERIAL`.
 
 ## Seats
 
-A Personal license allows a small number of concurrent activations. Each pipeline activates once
-(GitHub: `concurrency: unity-license`; GitLab: one job with `resource_group: unity-license`) and
-returns the seat at the end.
+A Personal license allows only a few concurrent activations, shared between your machines and CI.
+Each pipeline activates once (GitHub: `concurrency: unity-license`; GitLab: one job with
+`resource_group: unity-license`) and returns the seat at the end. If CI reports *no seats available*,
+sign out of Unity Hub on a machine you are not using.
