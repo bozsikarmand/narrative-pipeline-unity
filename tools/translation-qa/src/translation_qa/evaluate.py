@@ -48,12 +48,30 @@ def load_golden(path: str | Path) -> list[GoldenItem]:
     return items
 
 
+def _rounds(entries: list[PoEntry]) -> list[list[PoEntry]]:
+    """Splits the set so that no request holds two variants of the same source line.
+
+    A golden set has a correct line and its broken variants side by side; in one batch a model compares them
+    with each other instead of with the source. Round n holds the n-th variant of every source line.
+    """
+    rounds: list[list[PoEntry]] = []
+    seen: dict[str, int] = {}
+    for e in entries:
+        n = seen.get(e.source, 0)
+        seen[e.source] = n + 1
+        if n == len(rounds):
+            rounds.append([])
+        rounds[n].append(e)
+    return rounds
+
+
 def evaluate(items: list[GoldenItem], config: QaConfig, client: ChatClient | None = None) -> dict:
     entries = sorted((i.entry for i in items), key=lambda e: e.scene)  # model checks batch by scene
     found = run_deterministic(entries, config)
     categories = list(f.DETERMINISTIC)
     if client is not None:
-        found += run_model(entries, config, client)
+        for round_ in _rounds(entries):
+            found += run_model(round_, config, client)
         categories += f.MODEL
     predicted: dict[str, set[str]] = {}
     for x in found:

@@ -32,28 +32,36 @@ class LlmError(RuntimeError):
 
 class OpenAICompatibleClient:
     def __init__(self, base_url: str, model: str, api_key: str = "", cache_dir: str | Path | None = None,
-                 timeout: float = 120.0, retries: int = 3):
+                 timeout: float = 300.0, retries: int = 3, reasoning_effort: str | None = None):
         self.base_url = base_url.rstrip("/")
         self.model = model
         self.api_key = api_key
         self.cache_dir = Path(cache_dir) if cache_dir else None
         self.timeout = timeout
         self.retries = retries
+        # "none" turns thinking off on reasoning models (Qwen3, DeepSeek-R1, ...): much faster, same labels.
+        self.reasoning_effort = reasoning_effort
 
     @classmethod
-    def from_preset(cls, preset: str, model: str, cache_dir: str | Path | None = None) -> "OpenAICompatibleClient":
+    def from_preset(cls, preset: str, model: str, cache_dir: str | Path | None = None,
+                    **options) -> "OpenAICompatibleClient":
         if preset not in PRESETS:
             raise ValueError(f"unknown preset {preset!r}; use one of {sorted(PRESETS)} or --base-url")
         p = PRESETS[preset]
         key = os.environ.get(p["key_env"], "") if p["key_env"] else ""
         if p["key_env"] and not key:
             raise LlmError(f"{p['key_env']} is not set")
-        return cls(p["base_url"], model, key, cache_dir)
+        base_url = p["base_url"]
+        if preset == "ollama" and os.environ.get("OLLAMA_HOST"):  # same variable the ollama CLI reads
+            host = os.environ["OLLAMA_HOST"]
+            base_url = (host if "://" in host else f"http://{host}").rstrip("/") + "/v1"
+        return cls(base_url, model, key, cache_dir, **options)
 
     def _cache_path(self, messages: list[dict[str, str]]) -> Path | None:
         if not self.cache_dir:
             return None
-        digest = hashlib.sha256(json.dumps([self.model, messages], ensure_ascii=False).encode()).hexdigest()
+        key = [self.model, messages] + ([self.reasoning_effort] if self.reasoning_effort else [])
+        digest = hashlib.sha256(json.dumps(key, ensure_ascii=False).encode()).hexdigest()
         return self.cache_dir / f"{digest}.json"
 
     def complete(self, messages: list[dict[str, str]]) -> str:
@@ -68,7 +76,10 @@ class OpenAICompatibleClient:
         return content
 
     def _post(self, messages: list[dict[str, str]]) -> str:
-        body = json.dumps({"model": self.model, "messages": messages, "temperature": 0}).encode()
+        payload = {"model": self.model, "messages": messages, "temperature": 0}
+        if self.reasoning_effort:
+            payload["reasoning_effort"] = self.reasoning_effort
+        body = json.dumps(payload).encode()
         headers = {"Content-Type": "application/json"}
         if self.api_key:
             headers["Authorization"] = f"Bearer {self.api_key}"
@@ -85,7 +96,11 @@ class OpenAICompatibleClient:
                     continue
                 raise LlmError(f"HTTP {e.code} from {self.base_url}: {e.read()[:300]!r}") from e
             except urllib.error.URLError as e:
+                if isinstance(e.reason, TimeoutError):
+                    raise LlmError(f"no answer from {self.base_url} within {self.timeout:g} s (see --timeout)") from e
                 raise LlmError(f"cannot reach {self.base_url}: {e.reason}") from e
+            except TimeoutError as e:
+                raise LlmError(f"no answer from {self.base_url} within {self.timeout:g} s (see --timeout)") from e
         raise LlmError("unreachable")
 
 

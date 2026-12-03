@@ -27,6 +27,9 @@ def _add_common(p: argparse.ArgumentParser) -> None:
     p.add_argument("--model", help="model name (required with --llm)")
     p.add_argument("--base-url", help="OpenAI-compatible endpoint, e.g. http://localhost:1234/v1")
     p.add_argument("--api-key-env", default="", help="environment variable holding the API key (with --base-url)")
+    p.add_argument("--timeout", type=float, default=300.0, help="seconds to wait for one answer (default 300)")
+    p.add_argument("--reasoning-effort", choices=("none", "low", "medium", "high"),
+                   help="for reasoning models; 'none' turns thinking off (faster)")
     p.add_argument("--cache", default=str(DEFAULT_CACHE), help=f"response cache directory (default {DEFAULT_CACHE})")
     p.add_argument("--json", dest="json_out", help="write the result as JSON")
     p.add_argument("--markdown", help="write the result as Markdown")
@@ -41,8 +44,10 @@ def _client(args) -> OpenAICompatibleClient | None:
         if not args.base_url:
             raise SystemExit("--base-url is required with --llm openai")
         key = os.environ.get(args.api_key_env, "") if args.api_key_env else ""
-        return OpenAICompatibleClient(args.base_url, args.model, key, args.cache)
-    return OpenAICompatibleClient.from_preset(args.llm, args.model, args.cache)
+        return OpenAICompatibleClient(args.base_url, args.model, key, args.cache,
+                                      timeout=args.timeout, reasoning_effort=args.reasoning_effort)
+    return OpenAICompatibleClient.from_preset(args.llm, args.model, args.cache,
+                                              timeout=args.timeout, reasoning_effort=args.reasoning_effort)
 
 
 def _write(path: str | None, text: str) -> None:

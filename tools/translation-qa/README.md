@@ -40,13 +40,19 @@ Empty and fuzzy entries are counted, not checked: the game shows the source text
 Any OpenAI-compatible endpoint works:
 
 ```bash
-uv run translation-qa check hu.po --llm ollama --model <model>                 # local Ollama
-GROQ_API_KEY=... uv run translation-qa check hu.po --llm groq --model <model>  # Groq free tier
+uv run translation-qa check hu.po --llm ollama --model qwen3:8b --reasoning-effort none   # local Ollama
+GROQ_API_KEY=... uv run translation-qa check hu.po --llm groq --model <model>            # Groq free tier
 uv run translation-qa check hu.po --llm openai --base-url http://localhost:1234/v1 --model <model>
 ```
 
-Requests use temperature 0, and every answer is cached on disk by a hash of the model and the prompt
-(`--cache`, default `~/.cache/translation-qa`). A repeated run gives the same answers and makes no requests.
+- `--llm ollama` follows `OLLAMA_HOST` (as the `ollama` CLI does), so a server on another port needs no `--base-url`.
+- `--reasoning-effort none` turns thinking off on reasoning models. On the test set `qwen3:8b` labelled
+  everything the same with and without thinking, in 8 s instead of 64 s (Radeon RX 5500 XT, 8 GB, Vulkan).
+- `--timeout` (default 300 s) is per request; raise it for large models on a CPU.
+
+Requests use temperature 0, and every answer is cached on disk by a hash of the model, the prompt and the
+reasoning setting (`--cache`, default `~/.cache/translation-qa`). A repeated run gives the same answers and makes
+no requests.
 
 ## Configuration
 
@@ -75,8 +81,12 @@ reports precision and recall per category. Each line of the set is one translati
 {"id": "call_003#tv", "source": "...", "translation": "...", "speaker": "caller", "scene": "call", "labels": ["address"]}
 ```
 
-`labels` lists the problems put in on purpose; an empty list marks a correct translation, which measures false
+`labels` lists every problem the line has; an empty list marks a correct translation, which measures false
 alarms. Optional fields: `type` (`"choice"`), `max_length`.
+
+The model checks see up to 12 lines of a scene per request. A golden set holds a correct line and its broken
+variants side by side, and in one request a model would compare them with each other instead of with the source,
+so `eval` sends the n-th variant of every line in the n-th round.
 
 ## Tests
 

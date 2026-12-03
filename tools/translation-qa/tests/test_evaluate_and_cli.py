@@ -80,3 +80,10 @@ def test_cli_needs_a_model_name_for_llm():
 def test_cli_reports_errors_without_a_traceback(capsys):
     assert main(["check", "missing.po"]) == 2
     assert "translation-qa:" in capsys.readouterr().err
+
+
+def test_variants_of_one_line_never_share_a_model_request():
+    from translation_qa.evaluate import _rounds
+    from translation_qa.po import PoEntry
+    es = [PoEntry("a", "S1", "x"), PoEntry("a#1", "S1", "y"), PoEntry("b", "S2", "z"), PoEntry("a#2", "S1", "w")]
+    assert [[e.key for e in r] for r in _rounds(es)] == [["a", "b"], ["a#1"], ["a#2"]]

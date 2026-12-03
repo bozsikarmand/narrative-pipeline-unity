@@ -118,3 +118,24 @@ def test_groq_preset_needs_a_key(monkeypatch):
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
     with pytest.raises(LlmError, match="GROQ_API_KEY"):
         OpenAICompatibleClient.from_preset("groq", "m")
+
+
+def test_client_sends_reasoning_effort_and_reports_timeouts(monkeypatch):
+    bodies = []
+
+    def slow(request, timeout):
+        bodies.append(json.loads(request.data))
+        raise urllib.error.URLError(TimeoutError("timed out"))
+
+    monkeypatch.setattr("urllib.request.urlopen", slow)
+    client = OpenAICompatibleClient("http://llm/v1", "m", timeout=5, reasoning_effort="none")
+    with pytest.raises(LlmError, match="within 5 s"):
+        client.complete([])
+    assert bodies[0]["reasoning_effort"] == "none"
+
+
+def test_ollama_preset_follows_ollama_host(monkeypatch):
+    monkeypatch.setenv("OLLAMA_HOST", "127.0.0.1:11435")
+    assert OpenAICompatibleClient.from_preset("ollama", "m").base_url == "http://127.0.0.1:11435/v1"
+    monkeypatch.delenv("OLLAMA_HOST")
+    assert OpenAICompatibleClient.from_preset("ollama", "m").base_url == "http://localhost:11434/v1"

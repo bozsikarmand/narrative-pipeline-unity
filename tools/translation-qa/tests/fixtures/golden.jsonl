@@ -3,7 +3,7 @@
 {"id": "p2", "source": "Vera bought two tickets.", "translation": "Vera két jegyet vett.", "speaker": "guard", "scene": "platform", "labels": []}
 {"id": "p2#name", "source": "Vera bought two tickets.", "translation": "Véra két jegyet vett.", "speaker": "guard", "scene": "platform", "labels": ["name"]}
 {"id": "p3", "source": "It leaves at 9.", "translation": "9-kor indul.", "speaker": "guard", "scene": "platform", "labels": []}
-{"id": "p3#number", "source": "It leaves at 9.", "translation": "8-kor indul.", "speaker": "guard", "scene": "platform", "labels": ["number"]}
+{"id": "p3#number", "source": "It leaves at 9.", "translation": "8-kor indul.", "speaker": "guard", "scene": "platform", "labels": ["number", "mistranslation"]}
 {"id": "p4#question", "source": "Are you coming?", "translation": "Jössz.", "speaker": "guard", "scene": "platform", "labels": ["punctuation"]}
 {"id": "p5#tv", "source": "Are you coming?", "translation": "Ön is jön?", "speaker": "guard", "scene": "platform", "labels": ["address"]}
-{"id": "c1#long", "source": "Run", "translation": "Rohansz, ahogy csak bírsz", "type": "choice", "max_length": 10, "scene": "platform", "labels": ["length"]}
+{"id": "c1#long", "source": "Run", "translation": "Rohansz, ahogy csak bírsz", "type": "choice", "max_length": 10, "scene": "platform", "labels": ["length", "addition"]}

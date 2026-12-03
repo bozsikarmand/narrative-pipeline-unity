@@ -19,12 +19,16 @@ from .po import PoEntry
 
 BATCH = 12
 
-ADDRESS_SYSTEM = """You label Hungarian dialogue lines by how the speaker addresses the listener.
+ADDRESS_SYSTEM = """You label Hungarian dialogue lines by how the speaker addresses the listener (the person spoken to).
 Labels:
-- "informal": tegezés (te, téged, neked, veled, nálad; 2nd person singular verbs and possessives such as "vagy", "hallod", "a lakásod").
-- "formal": magázás (ön, önt, maga, magát, magának; polite 3rd person verbs used for the listener, "hallja", "a lakása" said to the listener).
-- "none": the line does not address the listener (narration in 3rd person, statements about others).
-Judge only the Hungarian text. Reply with a JSON array only: [{"id": <number>, "address": "informal" | "formal" | "none"}]."""
+- "informal": tegezés. Second person singular: te, téged, neked, veled, nálad; verbs such as "vagy", "hallod",
+  "jössz", "várj", "gyere"; possessives such as "a lakásod".
+- "formal": magázás. The listener is addressed with ön, önt, önnek, maga, magát, magának, or with a polite
+  third person verb whose subject is the listener ("Ön is jön?", "Hallja?", "Jöjjön!", "a lakása" said to the listener).
+- "none": the line does not address the listener. Third person verbs about someone or something else are "none"
+  ("A vonat 9-kor indul.", "Vera két jegyet vett."), and so is narration.
+Judge only the Hungarian text. When unsure, answer "none".
+Reply with a JSON array only, one item per line: [{"id": <number>, "address": "informal" | "formal" | "none"}]."""
 
 MEANING_SYSTEM = """You review a Hungarian translation of an English interactive story, scene by scene.
 Report only real problems, in these categories:
