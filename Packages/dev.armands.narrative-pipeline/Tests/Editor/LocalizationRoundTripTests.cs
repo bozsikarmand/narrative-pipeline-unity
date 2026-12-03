@@ -15,7 +15,7 @@ namespace NarrativePipeline.Tests.Editor
         [TearDown]
         public void Cleanup()
         {
-            foreach (var o in created) Object.DestroyImmediate(o);
+            foreach (var o in created) if (o) Object.DestroyImmediate(o);
             created.Clear();
         }
 
@@ -114,6 +114,24 @@ Hello, {name}. #speaker:anna
             loc.MissingEntry += missing.Add;
             Assert.AreEqual("One.", loc.Localize("a_001", "One."));
             CollectionAssert.AreEqual(new[] { "a_001" }, missing);
+        }
+
+        [Test]
+        public void AnUnloadedTableFallsBackToTheSourceTextInsteadOfThrowing()
+        {
+            // A locale change releases the previous table; in a player build it is unloaded before the new one arrives.
+            var (en, hu) = NewTables();
+            StringTableSync.ApplySource(InkStringExtractor.Extract(new[] { new InkSourceFile("Assets/s.ink", "== a ==\nOne. #id:a_001\n-> END") }).Strings, en);
+            var po = PoDocument.CreateEmpty("hu");
+            po.Entries.Add(new PoEntry { Context = "a_001", Id = "One.", Str = "Egy." });
+            StringTableSync.ApplyTranslations(po, hu);
+            var loc = new StringTableLineLocalizer(hu);
+            Assert.AreEqual("Egy.", loc.Localize("a_001", "One."));
+
+            Object.DestroyImmediate(hu);
+
+            Assert.IsFalse(loc.IsAlive);
+            Assert.AreEqual("One.", loc.Localize("a_001", "One."));
         }
 
         [Test]

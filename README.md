@@ -27,6 +27,19 @@ unity test . --mode EditMode -o artifacts/EditMode.xml
 unity test . --mode PlayMode -o artifacts/PlayMode.xml
 ```
 
+## Building the demo
+
+```bash
+Unity -batchmode -nographics -projectPath . -buildTarget WebGL \
+  -executeMethod NarrativePipelineDemo.Editor.DemoBuild.BuildFromCommandLine -customBuildTarget WebGL
+```
+
+Linux: `-buildTarget Linux64 ... -customBuildTarget StandaloneLinux64`; Windows: `-buildTarget Win64 ...
+-customBuildTarget StandaloneWindows64`. Unity has to start on the target platform: switching platforms recompiles the
+scripts after the build method returns. Add `-development` for a development build with full stack traces.
+Output goes to `builds/<target>/`. In the editor: *Tools → Narrative Pipeline Demo → Build*. CI builds all three
+targets on demand (`.github/workflows/build.yml`).
+
 ## License
 
 Code: MIT, see [LICENSE](LICENSE). Third-party packages (Ink, Unity packages) keep their own licenses.

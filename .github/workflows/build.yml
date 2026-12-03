@@ -1,0 +1,57 @@
+name: Build
+
+# Player builds take a licence seat and several minutes each, so they run on demand and for version tags,
+# not on every push.
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+# One Unity license activation at a time across the repository (shared with the test workflow).
+concurrency:
+  group: unity-license
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build ${{ matrix.targetPlatform }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        targetPlatform: [WebGL, StandaloneLinux64, StandaloneWindows64]
+    steps:
+      # The editor images with a build module are large; make room on the runner.
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL && df -h /
+
+      - uses: actions/checkout@v7
+
+      - uses: actions/cache@v6
+        with:
+          path: Library
+          key: Library-${{ matrix.targetPlatform }}-${{ hashFiles('Packages/packages-lock.json', 'ProjectSettings/ProjectVersion.txt') }}
+          restore-keys: |
+            Library-${{ matrix.targetPlatform }}-
+            Library-
+
+      - uses: game-ci/unity-builder@v6
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: ${{ matrix.targetPlatform }}
+          buildMethod: NarrativePipelineDemo.Editor.DemoBuild.BuildFromCommandLine
+          buildName: NarrativePipelineDemo
+          versioning: None
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: NarrativePipelineDemo-${{ matrix.targetPlatform }}
+          path: build/${{ matrix.targetPlatform }}
+          if-no-files-found: error

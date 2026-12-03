@@ -23,6 +23,7 @@ namespace NarrativePipeline
 
         LocalizedStringTable dialogueTable, uiStrings;
         StringTable uiTable;
+        bool uiPending;
 
         public void Configure(DialoguePresenter dialoguePresenter, string dialogueTable, string uiTable)
         {
@@ -77,11 +78,23 @@ namespace NarrativePipeline
             presenter.Localizer = new StringTableLineLocalizer(table,
                 new System.Func<Ink.Runtime.Story>(() => runner != null && runner.Session != null ? runner.Session.Story : null));
             presenter.Settings.locale = table.LocaleIdentifier.Code;
+            if (uiPending) ApplyUiTable();
         }
 
         void OnUiTableChanged(StringTable table)
         {
             uiTable = table;
+            // After a locale change the UI table often arrives first. Redrawing now would show the line in the
+            // source language (the old dialogue table is already unloaded), so wait for the dialogue table and
+            // switch both at once.
+            uiPending = table != null && presenter.Localizer is StringTableLineLocalizer current &&
+                        (!current.IsAlive || current.Table.LocaleIdentifier != table.LocaleIdentifier);
+            if (!uiPending) ApplyUiTable();
+        }
+
+        void ApplyUiTable()
+        {
+            uiPending = false;
             if (presenter.SettingsMenu) presenter.SettingsMenu.Refresh();
             presenter.UiText = UiText; // redraws speaker names and the end screen
             var menuLabel = presenter.MenuButtonLabel;

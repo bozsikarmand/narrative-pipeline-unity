@@ -218,9 +218,23 @@ Every step ends with green CI and a commit. ✋ marks the author's own work (wri
    - a run against a real model, and the measured precision/recall table in the README.
 
 ### 9. Builds and demo
-1. `build.yml`: StandaloneWindows64, StandaloneLinux64, WebGL (compression: Gzip or Brotli + itch-compatible settings).
-2. WebGL deployment: itch.io (butler, ✋ `BUTLER_API_KEY`) or armands.dev (static upload).
-3. Manual acceptance: every ending can be played in English and Hungarian, with the keyboard too.
+1. ✅ `DemoBuild` (editor): builds the Addressables content first (the Localization string tables live there) instead
+   of relying on the per-machine "build with player" preference, then the player. WebGL: Gzip with the JavaScript
+   decompression fallback, so it plays on hosts that send no `Content-Encoding` header (itch.io). `-development`
+   gives a development build with full stack traces. Menu items and
+   `-buildTarget <name> -executeMethod NarrativePipelineDemo.Editor.DemoBuild.BuildFromCommandLine -customBuildTarget <target>`.
+   Unity must start on the target platform: a switch inside the same run recompiles the scripts too late, and the
+   Addressables step fails ("Unable to build with the current configuration"); the script now says so instead.
+2. ✅ `build.yml` (GitHub): GameCI `unity-builder` for WebGL, StandaloneLinux64, StandaloneWindows64, one licence seat
+   at a time; on demand and for `v*` tags. GitLab keeps to tests.
+3. ✅ Local WebGL trial with the sample story (not committed): tables load from Addressables, the font renders,
+   mouse and keyboard work. It found a real bug: switching language threw a `NullReferenceException`, because the
+   player unloads the previous locale's tables and the UI table arrived first and redrew the line with the
+   unloaded dialogue table. The editor never unloads tables, so the PlayMode test could not see it. Fixed in
+   `StringTableLineLocalizer` (an unloaded table falls back to the source text) and `LocalizedDialogue` (the UI
+   table waits for the dialogue table, so both switch at once), with a regression test.
+4. WebGL deployment: itch.io (butler, ✋ `BUTLER_API_KEY`) or armands.dev (static upload); with the final story.
+5. Manual acceptance: every ending can be played in English and Hungarian, with the keyboard too.
 
 ### 10. Documentation
 1. README: Mermaid diagram (script → keys → PO → translation → import → render check → playthrough test → build),

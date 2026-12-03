@@ -32,6 +32,13 @@ namespace NarrativePipeline
 
         public StringTable Table => table;
 
+        /// <summary>
+        /// False once the table has been destroyed. Unity Localization releases the previous locale's tables when the
+        /// locale changes, and in a player build (WebGL included) that unloads them; until the new table arrives,
+        /// lines fall back to the source text.
+        /// </summary>
+        public bool IsAlive => table != null;
+
         public string Localize(DialogueLine line) => line == null ? null : Localize(line.Key, line.Text);
 
         public string Localize(DialogueChoice choice) => choice == null ? null : Localize(choice.Key, choice.Text);
@@ -39,7 +46,7 @@ namespace NarrativePipeline
         /// <summary>Localized text for <paramref name="key"/>, or <paramref name="fallback"/> if there is none.</summary>
         public string Localize(string key, string fallback)
         {
-            if (string.IsNullOrEmpty(key)) return fallback;
+            if (string.IsNullOrEmpty(key) || !IsAlive) return fallback;
             var entry = table.GetEntry(key);
             string value = entry?.Value;
             if (string.IsNullOrEmpty(value))
