@@ -5,6 +5,7 @@
     "NarrativePipeline.Runtime",
     "NarrativePipeline.Editor",
     "Ink-Libraries",
+    "Unity.Localization",
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner"
   ],

@@ -107,10 +107,17 @@ Minden lépés végén: zöld CI és egy commit. A ✋ a felhasználó saját te
 5. A `-check` CI-jobba kötése a 4. lépés `loc-check` jobjával együtt, amikor már van `.ink` a projektben.
 
 ### 3. Lokalizációs pipeline: kinyerés és visszatöltés
-1. `PoExporter`: `en.pot` – `msgctxt` = kulcs; `#.` komment: beszélő, jelenet, előző sor, karakterkorlát.
-2. `PoImporter`: `hu.po` → Localization String Table; fuzzy/üres bejegyzések jelzése.
-3. XLIFF: a Localization package beépített XLIFF-exportjára épülő híd (másodlagos formátum).
-4. Round-trip teszt: export → import → azonos tartalom. CLI-belépési pont.
+1. ✅ `InkStringExtractor` + közös `InkLineScanner` (ugyanazokat a sorokat látja, mint a tagger): kulcsonként a látható szöveg
+   (`{változó}` helykitöltő marad), beszélő, jelenet, előző sor, `#maxlen:`, forráshely.
+2. ✅ `PoDocument` (olvasó/író, escape, többsoros string, flag, `#|`, `#~`) és `PoCatalog`: `.pot` építése, msgmerge-szerű
+   összefésülés (változott forrás → fuzzy + előző msgid; törölt kulcs → obsolete).
+3. ✅ `StringTableSync`: forrástábla az .ink-ből (+ kontextus `Comment` metaadatként), fordítás a `.po`-ból; üres és fuzzy kimarad.
+   `LocalizationProject`: settings, locale-ok, gyűjtemény létrehozása. Parancsok: Export (`-check`), Import, XLIFF 1.2.
+4. ✅ Futásidő: `StringTableLineLocalizer` (betöltött táblából, WebGL-kompatibilisen; `{változó}` az Ink-változókból; hiány → Ink-szöveg + esemény).
+5. ✅ Tesztek: PO round-trip, kinyerés, merge, tábla-szinkron, és teljes kör memóriában (forrás → pot → po → tábla → magyar futás).
+   CLI-próbafutás valódi assetekkel (export, tag, import, XLIFF), utána a próbaassetek eltávolítva.
+6. A valódi `Dialogue` gyűjtemény és a `localization/dialogue.pot` a történettel (7. lépés) jön létre; az `Export -check`
+   a 4. lépés `loc-check` CI-jobjába kerül.
 
 ### 4. Ellenőrzések: helykitöltők és render
 1. `PlaceholderCheck`: `{0}`, rich-text tagek, Ink-tagek halmazának egyezése forrás és fordítás között.

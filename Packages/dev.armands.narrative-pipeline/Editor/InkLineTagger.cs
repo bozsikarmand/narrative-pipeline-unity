@@ -75,11 +75,11 @@ namespace NarrativePipeline.Editor
     /// </summary>
     public static class InkLineTagger
     {
-        static readonly Regex IdTagRegex = new Regex(@"#\s*id\s*:\s*([^\s#\]]+)", RegexOptions.Compiled);
-        static readonly Regex KnotRegex = new Regex(@"^={2,}\s*(function\s+)?([A-Za-z_][A-Za-z0-9_]*)", RegexOptions.Compiled);
-        static readonly Regex StitchRegex = new Regex(@"^=\s*[A-Za-z_][A-Za-z0-9_]*", RegexOptions.Compiled);
+        internal static readonly Regex IdTagRegex = new Regex(@"#\s*id\s*:\s*([^\s#\]]+)", RegexOptions.Compiled);
+        internal static readonly Regex KnotRegex = new Regex(@"^={2,}\s*(function\s+)?([A-Za-z_][A-Za-z0-9_]*)", RegexOptions.Compiled);
+        internal static readonly Regex StitchRegex = new Regex(@"^=\s*[A-Za-z_][A-Za-z0-9_]*", RegexOptions.Compiled);
         static readonly Regex KeyNumberRegex = new Regex(@"^(.*)_(\d+)$", RegexOptions.Compiled);
-        static readonly string[] SkipPrefixes = { "~", "VAR ", "CONST ", "LIST ", "INCLUDE ", "EXTERNAL ", "TODO", "->", "<-", "#" };
+        internal static readonly string[] SkipPrefixes = { "~", "VAR ", "CONST ", "LIST ", "INCLUDE ", "EXTERNAL ", "TODO", "->", "<-", "#" };
 
         /// <summary>Tags (or, with <paramref name="apply"/> false, only checks) a set of .ink files that belong together.</summary>
         public static TagRunResult Run(IReadOnlyList<InkSourceFile> files, bool apply)
@@ -131,66 +131,29 @@ namespace NarrativePipeline.Editor
         static TaggedFile ProcessFile(InkSourceFile file, bool apply, KeyRegistry registry, TagRunResult result)
         {
             var lines = SplitLines(file.Text, out string newline);
-            string prefix = Sanitize(System.IO.Path.GetFileNameWithoutExtension(file.Path));
-            if (prefix.Length == 0) prefix = "story";
-            bool inBlockComment = false;
-            int braceDepth = 0;
             int added = 0;
 
-            for (int i = 0; i < lines.Length; i++)
+            foreach (var line in InkLineScanner.Scan(lines, file.Path))
             {
-                string raw = lines[i];
-                int lineNo = i + 1;
-                var ctx = new LineContext(file.Path, lineNo, result.Diagnostics);
-
-                if (inBlockComment)
-                {
-                    if (raw.Contains("*/")) inBlockComment = false;
-                    continue;
-                }
-                string trimmedRaw = raw.Trim();
-                if (trimmedRaw.StartsWith("/*", StringComparison.Ordinal))
-                {
-                    if (!trimmedRaw.Contains("*/")) inBlockComment = true;
-                    continue;
-                }
-
-                string code = StripComment(raw, out string comment);
-                string t = code.Trim();
-                int depthBefore = braceDepth;
-                braceDepth = Math.Max(0, braceDepth + BraceDelta(code));
-
-                if (t.Length == 0) continue;
-
-                var knot = KnotRegex.Match(t);
-                if (knot.Success)
-                {
-                    prefix = Sanitize(knot.Groups[2].Value);
-                    continue;
-                }
-                if (t.StartsWith("=", StringComparison.Ordinal) && StitchRegex.IsMatch(t)) continue;
-                if (StartsWithAny(t, SkipPrefixes)) continue;
-
-                // Multi-line conditional blocks: "{cond:" / "{" open, "}" closes, "- cond:" are branch headers.
-                if (BraceDelta(code) > 0 && t.StartsWith("{", StringComparison.Ordinal)) continue;
-                if (t == "}" || (t.StartsWith("}", StringComparison.Ordinal) && Letters(t.Substring(1)) == 0)) continue;
-                if (depthBefore > 0 && t.StartsWith("-", StringComparison.Ordinal) && !t.StartsWith("->", StringComparison.Ordinal))
-                {
-                    if (Letters(AfterFirstTopLevelColon(t)) > 0)
-                        ctx.Warn("Content on a conditional branch header is not tagged; move it to its own line.");
-                    continue;
-                }
-
+                var ctx = new LineContext(file.Path, line.LineNumber, result.Diagnostics);
+                string code = line.Code;
                 string newCode;
-                if (t[0] == '*' || t[0] == '+')
-                    newCode = TagChoice(code, prefix, registry, apply, ctx, ref added);
-                else if (t[0] == '-' && !t.StartsWith("->", StringComparison.Ordinal))
-                    newCode = TagGather(code, prefix, registry, apply, ctx, ref added);
-                else
-                    newCode = TagContent(code, 0, prefix, registry, apply, ctx, ref added);
-
-                if (apply && !ReferenceEquals(newCode, code) && newCode != code)
-                    lines[i] = newCode + comment;
+                switch (line.Kind)
+                {
+                    case InkLineKind.BranchHeaderWithText:
+                        ctx.Warn("Content on a conditional branch header is not tagged; move it to its own line.");
+                        continue;
+                    case InkLineKind.Choice:
+                        newCode = TagChoice(code, line.Prefix, registry, apply, ctx, ref added);
+                        break;
+                    case InkLineKind.Gather:
+                        newCode = TagGather(code, line.Prefix, registry, apply, ctx, ref added);
+                        break;
+                    default:
+                        newCode = TagContent(code, 0, line.Prefix, registry, apply, ctx, ref added);
+                        break;
+                }
+                if (apply && newCode != code) lines[line.Index] = newCode + line.Comment;
             }
 
             var text = string.Join(newline, lines);
@@ -251,7 +214,11 @@ namespace NarrativePipeline.Editor
             return result;
         }
 
-        static string TagGather(string code, string prefix, KeyRegistry reg, bool apply, LineContext ctx, ref int added)
+        static string TagGather(string code, string prefix, KeyRegistry reg, bool apply, LineContext ctx, ref int added) =>
+            TagContent(code, GatherBodyStart(code), prefix, reg, apply, ctx, ref added);
+
+        /// <summary>Index where the text of a gather line starts (after the dashes and an optional label).</summary>
+        internal static int GatherBodyStart(string code)
         {
             int pos = 0;
             while (pos < code.Length && (code[pos] == '-' || char.IsWhiteSpace(code[pos])))
@@ -259,8 +226,7 @@ namespace NarrativePipeline.Editor
                 if (code[pos] == '-' && pos + 1 < code.Length && code[pos + 1] == '>') break;
                 pos++;
             }
-            pos = SkipLabel(code, pos);
-            return TagContent(code, pos, prefix, reg, apply, ctx, ref added);
+            return SkipLabel(code, pos);
         }
 
         static string TagContent(string code, int start, string prefix, KeyRegistry reg, bool apply, LineContext ctx,
@@ -357,7 +323,7 @@ namespace NarrativePipeline.Editor
         }
 
         /// <summary>Splits off a <c>//</c> line comment (returned with its leading whitespace).</summary>
-        static string StripComment(string line, out string comment)
+        internal static string StripComment(string line, out string comment)
         {
             for (int i = 0; i + 1 < line.Length; i++)
             {
@@ -374,7 +340,7 @@ namespace NarrativePipeline.Editor
             return line;
         }
 
-        static int SkipChoicePreamble(string code)
+        internal static int SkipChoicePreamble(string code)
         {
             int pos = 0;
             while (pos < code.Length && (code[pos] == '*' || code[pos] == '+' || char.IsWhiteSpace(code[pos]))) pos++;
@@ -390,7 +356,7 @@ namespace NarrativePipeline.Editor
             return pos;
         }
 
-        static int SkipLabel(string code, int pos)
+        internal static int SkipLabel(string code, int pos)
         {
             while (pos < code.Length && char.IsWhiteSpace(code[pos])) pos++;
             if (pos < code.Length && code[pos] == '(')
@@ -402,7 +368,7 @@ namespace NarrativePipeline.Editor
             return pos;
         }
 
-        static int MatchingBrace(string s, int open)
+        internal static int MatchingBrace(string s, int open)
         {
             int depth = 0;
             for (int i = open; i < s.Length; i++)
@@ -414,7 +380,7 @@ namespace NarrativePipeline.Editor
             return -1;
         }
 
-        static int IndexOfTopLevel(string s, char target, int from, bool stopAtTag = true)
+        internal static int IndexOfTopLevel(string s, char target, int from, bool stopAtTag = true)
         {
             int depth = 0;
             for (int i = from; i < s.Length; i++)
@@ -429,7 +395,7 @@ namespace NarrativePipeline.Editor
             return -1;
         }
 
-        static int IndexOfTopLevelDivert(string s)
+        internal static int IndexOfTopLevelDivert(string s)
         {
             int depth = 0;
             for (int i = 0; i + 1 < s.Length; i++)
@@ -443,13 +409,13 @@ namespace NarrativePipeline.Editor
             return -1;
         }
 
-        static bool IsTerminalDivert(string tail)
+        internal static bool IsTerminalDivert(string tail)
         {
             string t = tail.Trim();
             return t == "-> END" || t == "-> DONE" || t == "->END" || t == "->DONE" || t.StartsWith("->->", StringComparison.Ordinal);
         }
 
-        static int BraceDelta(string code)
+        internal static int BraceDelta(string code)
         {
             int d = 0;
             for (int i = 0; i < code.Length; i++)
@@ -461,21 +427,21 @@ namespace NarrativePipeline.Editor
             return d;
         }
 
-        static string AfterFirstTopLevelColon(string t)
+        internal static string AfterFirstTopLevelColon(string t)
         {
             int i = t.IndexOf(':');
             return i < 0 ? string.Empty : t.Substring(i + 1);
         }
 
-        static bool HasIdTag(string s) => IdTagRegex.IsMatch(s);
+        internal static bool HasIdTag(string s) => IdTagRegex.IsMatch(s);
 
-        static bool HasInterpolation(string s)
+        internal static bool HasInterpolation(string s)
         {
             int open = s.IndexOf('{');
             return open >= 0 && s.IndexOf('}', open) > open;
         }
 
-        static string StripTags(string s)
+        internal static string StripTags(string s)
         {
             int depth = 0;
             for (int i = 0; i < s.Length; i++)
@@ -489,7 +455,7 @@ namespace NarrativePipeline.Editor
         }
 
         /// <summary>Removes tags, diverts, glue and {logic} so that only literal text remains.</summary>
-        static string StripTagsAndLogic(string s)
+        internal static string StripTagsAndLogic(string s)
         {
             s = StripTags(s);
             int divert = IndexOfTopLevelDivert(s);
@@ -507,14 +473,14 @@ namespace NarrativePipeline.Editor
             return sb.Replace("<>", string.Empty).ToString();
         }
 
-        static int Letters(string s)
+        internal static int Letters(string s)
         {
             int n = 0;
             foreach (char c in s) if (char.IsLetterOrDigit(c)) n++;
             return n;
         }
 
-        static bool StartsWithAny(string s, string[] prefixes)
+        internal static bool StartsWithAny(string s, string[] prefixes)
         {
             foreach (var p in prefixes) if (s.StartsWith(p, StringComparison.Ordinal)) return true;
             return false;

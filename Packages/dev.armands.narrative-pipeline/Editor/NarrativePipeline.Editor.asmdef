@@ -3,7 +3,9 @@
   "rootNamespace": "NarrativePipeline.Editor",
   "references": [
     "NarrativePipeline.Runtime",
-    "Ink-Libraries"
+    "Ink-Libraries",
+    "Unity.Localization",
+    "Unity.Localization.Editor"
   ],
   "includePlatforms": [
     "Editor"

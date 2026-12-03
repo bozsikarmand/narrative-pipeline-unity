@@ -30,3 +30,27 @@ Writing conventions the tagger relies on:
 
 At runtime `DialogueSession` exposes each line's `Key`, `Speaker`, `Scene` (key prefix) and a
 `KeyIssue` (`Missing` / `Multiple`), so tests can assert that every reachable line is keyed.
+
+## Localization (PO round-trip)
+
+```
+.ink (keyed) ──Export──▶ localization/dialogue.pot ──merge──▶ localization/<lang>.po ──(translate, e.g. Poedit)
+                                                                       │
+Unity String Table Collection "Dialogue" ◀──────────Import─────────────┘   (source locale filled from the .ink)
+```
+
+- **Export** (*Tools → Narrative Pipeline → Export Strings*, or `-executeMethod NarrativePipeline.Editor.LocalizationCommands.ExportFromCommandLine`):
+  writes the `.pot` (msgctxt = line key; `#.` comments: choice, speaker, scene, previous line, `#maxlen:`;
+  `#:` source file and line) and merges it into every `<lang>.po` like `msgmerge`. A changed source text keeps
+  the old translation but marks it `fuzzy` with the previous source text (`#| msgid`); removed keys become obsolete (`#~`).
+  With `-check` nothing is written and the exit code is 1 if the files are out of date (for CI).
+- **Import** (*Import Translations into String Tables*, or `...ImportFromCommandLine`): creates the Localization
+  settings, locales and the `Dialogue` collection if needed, fills the source table from the `.ink`, and each
+  `<lang>` table from `<lang>.po`. Untranslated and fuzzy entries are left out, so the source text is shown until
+  a translator reviews them. Translator context is stored as a `Comment` on each key.
+- **XLIFF 1.2** (*Export XLIFF 1.2*, or `...ExportXliffFromCommandLine`): the Localization package's exporter,
+  with the context comments as `<note>`; for tools that prefer XLIFF over PO.
+- Options: `-inkRoot Assets -poDir localization -collection Dialogue -tablesDir Assets/Demo/Localization -sourceLocale en`.
+
+At runtime, `StringTableLineLocalizer` looks up a line or choice by key in a loaded `StringTable` and fills
+`{variable}` placeholders from the Ink story's variables; a missing entry falls back to the Ink text and raises `MissingEntry`.

@@ -2,7 +2,8 @@
   "name": "NarrativePipeline.Runtime",
   "rootNamespace": "NarrativePipeline",
   "references": [
-    "Ink-Libraries"
+    "Ink-Libraries",
+    "Unity.Localization"
   ],
   "autoReferenced": true
 }
