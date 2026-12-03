@@ -90,9 +90,9 @@ Minden lépés végén: zöld CI és egy commit. A ✋ a felhasználó saját te
 2. ✅ Csomagok a `manifest.json`-ba: `com.unity.localization`, `com.unity.ugui` (TMP benne van), `com.unity.inputsystem`,
    `com.unity.test-framework`, Ink: `https://github.com/inkle/ink-unity-integration.git#upm`.
 3. ✅ Beágyazott csomag + asmdef-ek, egy triviális EditMode- és PlayMode-teszt.
-4. ✅ `git init` (LFS egyelőre nincs: a git-lfs nincs telepítve, és kevés bináris asset várható), `.gitignore`, `.gitattributes`. ✋ GitHub-repó (a `gh` nincs bejelentkezve: `gh auth login`) létrehozása.
-5. ✋ GameCI licenc a **saját Unity-fiókkal** (döntés 2026-12-03; a külön CI-fiókot elvetettük). GitHub: `UNITY_LICENSE`, `UNITY_EMAIL`, `UNITY_PASSWORD`; GitLab: `UNITY_SERIAL`, `UNITY_EMAIL`, `UNITY_PASSWORD` (masked + protected). Lépések: [CI.md](CI.md). A titok nem kerül a chatbe.
-6. `test.yml` (GitHub) és `.gitlab-ci.yml` (GitLab) zöld (Library-cache-sel). Helyben ugyanez: `unity test`.
+4. ✅ `git init` (LFS egyelőre nincs: a git-lfs nincs telepítve, és kevés bináris asset várható), `.gitignore`, `.gitattributes`. ✅ GitHub- és GitLab-repó, remote: `origin`, `gitlab`.
+5. ✅ GameCI licenc a **saját Unity-fiókkal** (döntés 2026-12-03; a külön CI-fiókot elvetettük). GitHub: `UNITY_LICENSE`, `UNITY_EMAIL`, `UNITY_PASSWORD`; GitLab: `UNITY_SERIAL`, `UNITY_EMAIL`, `UNITY_PASSWORD` (masked + protected). Lépések: [CI.md](CI.md). A titok nem kerül a chatbe.
+6. ✅ `test.yml` (GitHub) és `.gitlab-ci.yml` (GitLab) zöld (2026-12-03, `027b14c`) (Library-cache-sel). Helyben ugyanez: `unity test`.
 7. Amikor kijön a 6.7 LTS: `unity install`, projektfrissítés, `ProjectVersion.txt` és CI-image-verzió átírása egy commitban.
 
 ### 2. Ink-futtató és stabil kulcsok
