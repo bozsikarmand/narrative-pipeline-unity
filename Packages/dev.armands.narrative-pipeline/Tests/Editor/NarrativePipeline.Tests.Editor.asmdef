@@ -1,0 +1,10 @@
+{
+  "name": "NarrativePipeline.Tests.Editor",
+  "rootNamespace": "NarrativePipeline.Tests.Editor",
+  "references": ["NarrativePipeline.Runtime", "NarrativePipeline.Editor", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+  "includePlatforms": ["Editor"],
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll"],
+  "autoReferenced": false,
+  "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

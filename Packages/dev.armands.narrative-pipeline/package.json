@@ -1,0 +1,31 @@
+{
+  "name": "dev.armands.narrative-pipeline",
+  "version": "0.1.0",
+  "displayName": "Narrative Pipeline",
+  "description": "Text pipeline for narrative games: Ink dialogue runner with stable line keys, PO/XLIFF localization round-trip, TextMeshPro render validation and automated branch-coverage playthrough tests.",
+  "unity": "6000.6",
+  "keywords": [
+    "ink",
+    "dialogue",
+    "localization",
+    "testing",
+    "narrative"
+  ],
+  "dependencies": {
+    "com.inkle.ink-unity-integration": "2.0.0",
+    "com.unity.localization": "1.5.14",
+    "com.unity.ugui": "2.6.0"
+  },
+  "samples": [
+    {
+      "displayName": "Minimal",
+      "description": "Smallest working setup: one Ink story, one locale pair, one dialogue box.",
+      "path": "Samples~/Minimal"
+    }
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Armand Viktor Bozsik",
+    "url": "https://armands.dev"
+  }
+}

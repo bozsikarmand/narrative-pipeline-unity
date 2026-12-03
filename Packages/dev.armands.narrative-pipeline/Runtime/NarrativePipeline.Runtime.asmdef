@@ -1,0 +1,6 @@
+{
+  "name": "NarrativePipeline.Runtime",
+  "rootNamespace": "NarrativePipeline",
+  "references": [],
+  "autoReferenced": true
+}

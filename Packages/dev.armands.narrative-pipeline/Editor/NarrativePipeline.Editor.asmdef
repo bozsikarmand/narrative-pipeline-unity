@@ -1,0 +1,7 @@
+{
+  "name": "NarrativePipeline.Editor",
+  "rootNamespace": "NarrativePipeline.Editor",
+  "references": ["NarrativePipeline.Runtime"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

@@ -1,0 +1,46 @@
+# Unity tests on GitLab CI with GameCI images.
+# Credentials (UNITY_EMAIL, UNITY_PASSWORD, UNITY_SERIAL) are masked AND protected
+# CI/CD variables of a CI-only Unity account, so Unity jobs run only on protected refs
+# (main, tags) or manual pipelines – never on merge requests from forks. See docs/CI.md.
+
+variables:
+  UNITY_VERSION: "6000.6.11f1"
+  UNITY_IMAGE: "unityci/editor:ubuntu-${UNITY_VERSION}-base-4"
+  GIT_DEPTH: "10"
+
+stages:
+  - test
+
+.unity:
+  image: $UNITY_IMAGE
+  interruptible: true
+  rules:
+    - if: $CI_COMMIT_REF_PROTECTED == "true"
+    - if: $CI_PIPELINE_SOURCE == "web"
+  cache:
+    key:
+      files:
+        - Packages/packages-lock.json
+        - ProjectSettings/ProjectVersion.txt
+      prefix: library
+    paths:
+      - Library/
+  before_script:
+    - ci/unity-activate.sh
+  after_script:
+    - ci/unity-return.sh
+
+# One job for both platforms: a single license activation per pipeline
+# (a Personal account has a small number of concurrent seats, shared with GitHub CI).
+test:
+  extends: .unity
+  stage: test
+  resource_group: unity-license
+  script:
+    - ci/unity-test.sh EditMode
+    - ci/unity-test.sh PlayMode
+  artifacts:
+    when: always
+    expire_in: 2 weeks
+    paths:
+      - artifacts/

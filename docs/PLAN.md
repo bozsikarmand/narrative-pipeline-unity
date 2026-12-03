@@ -1,0 +1,158 @@
+# narrative-pipeline-unity: megvalósítási terv
+
+Állapot: 2026-12-03. Editor: **Unity 6.6.11f1** (nem LTS); a **6.7 LTS** megjelenésekor frissítünk rá
+(döntés 2026-12-03; a 6.3 LTS lett volna az alternatíva). GameCI-image (`unityci/editor:ubuntu-<ver>-<modul>-4`) mindkettőhöz van.
+
+## Környezet (gépállapot 2026-12-03)
+
+| Elem | Állapot | Teendő |
+|---|---|---|
+| Ubuntu 26.04.1 LTS | Hivatalosan a Unity csak a 22.04/24.04-et támogatja | Ha az Editor nem indul, a fallback egy 24.04-es distrobox |
+| Unity Hub | telepítve (`/usr/bin/unityhub`) | — |
+| Unity CLI 1.2.0 | telepítve (`~/.local/bin/unity`) | build, teszt, projektlétrehozás parancssorból |
+| Unity Editor 6000.6.11f1 | telepítve: Web, Linux IL2CPP, Windows Mono | — |
+| Licenc | Unity Personal, aktív | GameCI-hez külön secretként |
+| GPU: Radeon RX 5500 (Mesa) | rendben | — |
+| .NET SDK | nincs | `dotnet-sdk-8.0` vagy újabb, csak az IDE-hez (VS Code C# Dev Kit) |
+| Python 3.14, git, gh | van | AI-QA-hoz `uv` |
+| Ollama | nincs | csak a 8. lépésnél (vagy Groq free kulcs) |
+
+## Repó váza
+
+A repó gyökere maga a mintaprojekt; a csomag beágyazott UPM-csomag, így git-URL-lel külön is telepíthető
+(`...git?path=Packages/dev.armands.narrative-pipeline`).
+
+```
+narrative-pipeline-unity/
+├─ Assets/
+│  ├─ Demo/
+│  │  ├─ Story/            story.ink (+ fordított .json), a felhasználó szövege
+│  │  ├─ Localization/     String Tables (en, hu), Locale assetek
+│  │  ├─ Fonts/            TMP font assetek (latin-ext: ő, ű), fallback lánc
+│  │  ├─ UI/               szövegközpontú dialógus-prefab, beállítások menü
+│  │  ├─ Scenes/           Boot, Story
+│  │  └─ ThirdParty/       CC0 assetek + LICENSE-ok (ha lesz)
+│  └─ Tests/
+│     ├─ EditMode/         Demo.Tests.EditMode.asmdef
+│     └─ PlayMode/         Demo.Tests.PlayMode.asmdef (végigjátszás, képernyőképek)
+├─ Packages/
+│  ├─ manifest.json
+│  └─ dev.armands.narrative-pipeline/
+│     ├─ package.json
+│     ├─ Runtime/          NarrativePipeline.Runtime.asmdef
+│     │  ├─ DialogueRunner.cs        Ink Story léptetése, eseményekkel
+│     │  ├─ LineKey.cs               #id:-tag feldolgozása, beszélő/jelenet metaadat
+│     │  ├─ LocalizedLineProvider.cs Localization StringTable-lookup + fallback
+│     │  └─ Accessibility/           szövegsebesség, betűméret, kontraszt, azonnali szöveg
+│     ├─ Editor/           NarrativePipeline.Editor.asmdef
+│     │  ├─ InkLineTagger.cs         hiányzó #id: tagek beírása az .ink forrásba
+│     │  ├─ PoExporter.cs / PoImporter.cs
+│     │  ├─ XliffBridge.cs           a Localization beépített XLIFF-jére épít
+│     │  ├─ Validation/
+│     │  │  ├─ PlaceholderCheck.cs   {0}, <i>, Ink-tagek egyezése
+│     │  │  └─ RenderCheck.cs        TMP-render: túlcsordulás, hiányzó glifa, hiányzó kulcs
+│     │  └─ Cli.cs                   -executeMethod belépési pontok a CI-hez
+│     ├─ Tests/
+│     │  ├─ Editor/        egységtesztek (tagger, PO round-trip, placeholder)
+│     │  └─ Runtime/       runner-tesztek kis fixture-sztorival
+│     ├─ Samples~/Minimal/ minimális példa a csomaghoz
+│     ├─ README.md, CHANGELOG.md, LICENSE.md
+├─ tools/translation-qa/   Python (uv): AI-alapú fordítási QA, offline
+│  ├─ pyproject.toml
+│  ├─ src/translation_qa/  po_reader, glossary, checks, llm_client (OpenAI-kompatibilis: Ollama/Groq)
+│  ├─ golden/              szándékosan elrontott fordítások + címkék (JSONL)
+│  ├─ glossary.yaml
+│  └─ tests/
+├─ localization/           a PO-fájlok (en.pot, hu.po) – ez a forrás-igazság a fordításhoz
+├─ .github/workflows/
+│  ├─ test.yml             GameCI unity-test-runner (EditMode + PlayMode), riport artifact
+│  ├─ build.yml            GameCI unity-builder: Win64, Linux64, WebGL
+│  ├─ loc-check.yml        CLI: tagger --check, placeholder, render-check
+│  └─ qa.yml               translation-qa pytest + golden-eval (LLM nélküli részek)
+├─ ProjectSettings/
+├─ docs/                   PLAN.md, architektúra, képernyőképek
+├─ .gitignore (Unity), .gitattributes (LFS: képek, fontok), .editorconfig
+└─ README.md               Mermaid-ábra, saját munka vs. külső asset, AI-asszisztens szerepe
+```
+
+## Lépések
+
+Minden lépés végén: zöld CI és egy commit. A ✋ a felhasználó saját teendője.
+
+### 0. Környezet
+1. ✅ Hub, Unity CLI, Editor 6.6.11f1, Personal licenc.
+2. ✅ Modulok: Web, Linux IL2CPP, Windows Mono. ✅ Füstpróba: projekt batch módban létrejön, Linux build sikeres.
+3. Ha 26.04-en gond van: distrobox Ubuntu 24.04 image, abban Hub + Editor.
+4. `dotnet-sdk`, VS Code C# Dev Kit + Unity bővítmény.
+
+### 1. Váz és CI-gerinc
+1. ✅ Új, üres Built-in projekt a repó helyén (`Unity -batchmode -createProject`, mert a CLI csak URP-sablont kínál), Boot jelenettel a build-listán.
+2. ✅ Csomagok a `manifest.json`-ba: `com.unity.localization`, `com.unity.ugui` (TMP benne van), `com.unity.inputsystem`,
+   `com.unity.test-framework`, Ink: `https://github.com/inkle/ink-unity-integration.git#upm`.
+3. ✅ Beágyazott csomag + asmdef-ek, egy triviális EditMode- és PlayMode-teszt.
+4. ✅ `git init` (LFS egyelőre nincs: a git-lfs nincs telepítve, és kevés bináris asset várható), `.gitignore`, `.gitattributes`. ✋ GitHub-repó (a `gh` nincs bejelentkezve: `gh auth login`) létrehozása.
+5. ✋ GameCI licenc egy **külön, csak CI-re használt Unity-fiókkal** (döntés 2026-12-03). GitHub: `UNITY_LICENSE`, `UNITY_EMAIL`, `UNITY_PASSWORD`; GitLab: `UNITY_SERIAL`, `UNITY_EMAIL`, `UNITY_PASSWORD` (masked + protected). Lépések: [CI.md](CI.md). A titok nem kerül a chatbe.
+6. `test.yml` (GitHub) és `.gitlab-ci.yml` (GitLab) zöld (Library-cache-sel). Helyben ugyanez: `unity test`.
+7. Amikor kijön a 6.7 LTS: `unity install`, projektfrissítés, `ProjectVersion.txt` és CI-image-verzió átírása egy commitban.
+
+### 2. Ink-futtató és stabil kulcsok
+1. Kulcsséma: minden sor és választás `#id:<jelenet>_<nnn>` taggel; beszélő `#speaker:`, jelenet `#scene:`.
+2. `InkLineTagger`: hiányzó ID-k beírása, duplikátum- és árvakulcs-jelzés; `--check` mód a CI-hez (nem ír, csak hibakóddal kilép).
+3. `DialogueRunner`: Continue/Choose, események (`OnLine`, `OnChoices`, `OnEnd`), mentés/betöltés a `state.ToJson()`-nal.
+4. Tesztek egy kis fixture-sztorival (nem a demó szövege).
+
+### 3. Lokalizációs pipeline: kinyerés és visszatöltés
+1. `PoExporter`: `en.pot` – `msgctxt` = kulcs; `#.` komment: beszélő, jelenet, előző sor, karakterkorlát.
+2. `PoImporter`: `hu.po` → Localization String Table; fuzzy/üres bejegyzések jelzése.
+3. XLIFF: a Localization package beépített XLIFF-exportjára épülő híd (másodlagos formátum).
+4. Round-trip teszt: export → import → azonos tartalom. CLI-belépési pont.
+
+### 4. Ellenőrzések: helykitöltők és render
+1. `PlaceholderCheck`: `{0}`, rich-text tagek, Ink-tagek halmazának egyezése forrás és fordítás között.
+2. `RenderCheck` (EditMode, batchmode-ban is fut): a valódi dialógus-prefabot példányosítja, minden nyelvre és
+   betűméret-fokozatra beállítja a szöveget, `ForceMeshUpdate()`, majd: `isTextOverflowing` / sorszám-korlát,
+   `TMP_FontAsset.HasCharacters(..., out missing)` a fallback-lánccal, hiányzó kulcs.
+3. Elfogadási próba: szándékosan túl hosszú magyar sor → piros; javítás → zöld. `loc-check.yml`.
+
+### 5. Automatikus végigjátszás-teszt
+1. PlayMode-teszt: mélységi bejárás minden választási ponton (`state.ToJson()` mentés/visszaállítás), minden nyelven.
+2. Ellenőrzés: nincs zsákutca (nincs választás, de nem END), minden választás elérhető, nincs üres szöveg,
+   nincs túlcsordulás; ciklusvédelem állapot-hash + mélységkorláttal.
+3. Képernyőkép a `#screenshot` taggel jelölt sorokról, kamerából RenderTexture-be (headless CI-ben a `ScreenCapture` fekete lehet – ezt itt kell kipróbálni).
+4. JUnit/NUnit riport + képek artifactként.
+
+### 6. UI és akadálymentesség
+1. Szövegközpontú dialógus-UI (TMP), választásgombok, beállításmenü.
+2. Beállítások: szövegsebesség, azonnali megjelenítés, betűméret-fokozatok (a render-check ezeket használja),
+   magas kontraszt, teljes billentyűzetes és kontrolleres vezérlés (Input System, UI-navigáció, fókuszjelzés).
+3. PlayMode-teszt: a teljes végigjátszás csak billentyűzet-eseményekkel.
+
+### 7. A történet ✋
+1. ✋ A felhasználó megírja angolul (5–8 perc, 2–3 választás, legalább két befejezés), Inkben.
+2. Tagger → `en.pot` → ✋ magyar fordítás (Poedit) → import → render- és végigjátszás-teszt mindkét nyelven.
+3. Grafika csak ha kell: CC0 (Kenney), licenc a `ThirdParty/`-ben és a README-ben.
+
+### 8. AI-alapú fordítási QA (`tools/translation-qa`)
+1. PO-párok beolvasása kontextussal; determinisztikus ellenőrzések előbb (glosszárium-szóegyezés).
+2. LLM-ellenőrzések OpenAI-kompatibilis kliensen át (Ollama helyben vagy Groq free): megszólítás (tegezés/magázás)
+   szereplőnként, hangnemváltás, kimaradt jelentés. Kimenet: JSON-riport, a fordítást nem írja át.
+3. Golden set: a valódi fordításból szándékosan elrontott változatok, kategóriacímkékkel (JSONL).
+4. `eval` parancs: precision/recall kategóriánként → README-táblázat. A CI-ben csak az LLM nélküli tesztek futnak.
+
+### 9. Buildek és demó
+1. `build.yml`: StandaloneWindows64, StandaloneLinux64, WebGL (tömörítés: Gzip vagy Brotli + itch-kompatibilis beállítás).
+2. WebGL-telepítés: itch.io (butler, ✋ `BUTLER_API_KEY`) vagy armands.dev (statikus feltöltés).
+3. Kézi elfogadás: minden befejezés végigjátszható angolul és magyarul, billentyűzettel is.
+
+### 10. Dokumentáció
+1. README: Mermaid-ábra (forgatókönyv → kulcsok → PO → fordítás → visszatöltés → render-ellenőrzés → végigjátszás-teszt → build),
+   telepítés git-URL-lel, CLI-használat, AI-QA-mérés.
+2. „Saját munka és külső elemek” szakasz: rendszer, kód, tesztek, szöveg és fordítás a sajátom; assetek és Ink külső,
+   licenccel; a projekt AI-asszisztenssel épült.
+
+## Nyitott döntések
+- Csomagazonosító: `dev.armands.narrative-pipeline` (a domainből) – megfelel?
+- Licenc: kód MIT; a történet szövege külön (pl. CC BY-NC 4.0)?
+- Elsődleges csereformátum: PO (Poedit-barát) javasolt, XLIFF másodlagos.
+- WebGL-demó helye: itch.io vagy armands.dev.
+- Render pipeline: Built-in (egyszerűbb, kisebb WebGL) javasolt URP helyett.
