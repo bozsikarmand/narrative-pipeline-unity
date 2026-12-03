@@ -7,7 +7,7 @@ using System.Text.RegularExpressions;
 using TMPro;
 using UnityEngine;
 
-namespace NarrativePipeline.Editor
+namespace NarrativePipeline
 {
     public enum RenderIssueKind { Overflow, MissingGlyphs, EmptyText }
 
@@ -59,6 +59,8 @@ namespace NarrativePipeline.Editor
             var issues = new List<RenderIssue>();
             var view = UnityEngine.Object.Instantiate(viewPrefab);
             view.gameObject.hideFlags = HideFlags.HideAndDontSave;
+            using (new DynamicFontGuard(view.SpeakerText ? view.SpeakerText.font : null, view.BodyText ? view.BodyText.font : null,
+                       view.ChoiceLabel ? view.ChoiceLabel.font : null))
             try
             {
                 var scales = view.TextScaleSteps != null && view.TextScaleSteps.Length > 0 ? view.TextScaleSteps : new[] { 1f };
@@ -73,7 +75,7 @@ namespace NarrativePipeline.Editor
                     TMP_Text target = item.IsChoice ? view.ChoiceLabel : view.BodyText;
                     if (target == null) throw new InvalidOperationException($"The dialogue view has no {(item.IsChoice ? "choice label" : "body text")}.");
 
-                    var missing = MissingGlyphs(target.font, TagRegex.Replace(text, string.Empty));
+                    var missing = MissingGlyphsCore(target.font, TagRegex.Replace(text, string.Empty));
                     if (missing.Length > 0)
                         issues.Add(new RenderIssue(item.Locale, item.Key, 1f, RenderIssueKind.MissingGlyphs, $"font '{target.font.name}' cannot draw {missing}"));
 
@@ -99,7 +101,13 @@ namespace NarrativePipeline.Editor
         }
 
         /// <summary>Characters (printable, non-space) that neither the font nor its fallbacks contain.</summary>
+        /// <summary>Characters of <paramref name="text"/> that neither the font nor its fallbacks can draw, or "".</summary>
         public static string MissingGlyphs(TMP_FontAsset font, string text)
+        {
+            using (new DynamicFontGuard(font)) return MissingGlyphsCore(font, text);
+        }
+
+        static string MissingGlyphsCore(TMP_FontAsset font, string text)
         {
             if (font == null) return text;
             font.HasCharacters(text, out uint[] missing, searchFallbacks: true, tryAddCharacter: true);

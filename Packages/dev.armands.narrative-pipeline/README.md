@@ -72,3 +72,29 @@ exit code 1 on errors) runs everything a translation can break:
 
 In this project the checks run as an EditMode test (`Assets/Tests/EditMode/DemoContentTests`), so CI covers them without
 a second licence activation.
+
+## Playthrough tests
+
+`StoryExplorer.Explore(session)` (runtime, engine-independent) plays every branch depth-first, saving and restoring the Ink
+state at each choice point. It reports:
+
+- **dead ends:** the story stops without choices and without `-> END`/`-> DONE`, with the choice path that leads there;
+- **loops with no way out:** choice points from which no ending is reachable;
+- **Ink runtime errors**, empty keyed text, and lines or choices without exactly one key;
+- **unreachable content:** `AddUnreached(lineKeys, choiceKeys)` compares against the keys in the source.
+
+Endings are named by an `#ending:<name>` tag on the path, or else by the last line's key, with a playthrough count and the
+shortest path. Loops are detected by a state key (offered choices + global variables), with depth and state limits.
+
+`PlaythroughChecks.Run` (*Tools → Narrative Pipeline → Run Playthrough Checks*, or
+`-executeMethod NarrativePipeline.Editor.PlaythroughChecks.RunFromCommandLine [-out artifacts]`):
+
+1. Compiles every master `.ink` file (one that no other file `INCLUDE`s) from source.
+2. Explores it.
+3. Localizes every line and choice it reaches into every table of the String Table collection, with the real variable
+   values filled in.
+4. Render-checks all of them.
+5. Writes `artifacts/playthrough.md`, plus `artifacts/screenshots/<locale>/<key>.png` for lines tagged `#screenshot`.
+
+Screenshots need a graphics device: under `-nographics` they are skipped with a warning. Use a virtual display
+(`xvfb-run`) in CI to get them.

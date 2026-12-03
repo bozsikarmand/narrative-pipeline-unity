@@ -134,11 +134,25 @@ Minden lépés végén: zöld CI és egy commit. A ✋ a felhasználó saját te
    Az első valódi futás hibát is fogott: a választógomb 1,5×-nél nem fért el (76 → 96 px).
 
 ### 5. Automatikus végigjátszás-teszt
-1. PlayMode-teszt: mélységi bejárás minden választási ponton (`state.ToJson()` mentés/visszaállítás), minden nyelven.
-2. Ellenőrzés: nincs zsákutca (nincs választás, de nem END), minden választás elérhető, nincs üres szöveg,
-   nincs túlcsordulás; ciklusvédelem állapot-hash + mélységkorláttal.
-3. Képernyőkép a `#screenshot` taggel jelölt sorokról, kamerából RenderTexture-be (headless CI-ben a `ScreenCapture` fekete lehet – ezt itt kell kipróbálni).
-4. JUnit/NUnit riport + képek artifactként.
+1. ✅ `StoryExplorer` (runtime, motorfüggetlen): mélységi bejárás minden választási ponton (`state.ToJson()` mentés/visszaállítás).
+   Hibát jelez zsákutcára (nincs választás, de nincs END), Ink-futásidejű hibára, üres vagy kulcs nélküli szövegre,
+   kijárat nélküli ciklusra (állapotgráf, visszafelé elérhetőség) és elérhetetlen sorra vagy választásra a forráshoz képest.
+   Ciklusvédelem: állapotkulcs (felkínált választások + változók), mélység- és állapotkorlát.
+   Befejezések: `#ending:` tag vagy az utolsó sor kulcsa, darabszám és legrövidebb út.
+2. ✅ `PlaythroughChecks` (editor): a fő `.ink` fájlok fordítása forrásból (`INCLUDE`-dal), bejárás, minden sor és választás
+   minden nyelven a String Table-ből (kitöltött `{változó}`-kkal) a `RenderCheck`-en, `#screenshot` sorokról PNG nyelvenként,
+   `artifacts/playthrough.md` riport. Menüpont és `-executeMethod NarrativePipeline.Editor.PlaythroughChecks.RunFromCommandLine`.
+3. ✅ Képernyőkép: `ViewCapture` (kamera + Screen Space - Camera canvas → RenderTexture). Kipróbálva:
+   `-nographics` mellett nincs grafikus eszköz (`Null`), a teszt kihagyja a képet; nélküle (OpenGLCore) a kép jó.
+   A GitLab-szkript `xvfb-run`-nal fut, ha az image-ben van; a GameCI-futást a CI-log mutatja meg.
+4. ✅ NUnit-riport (CI artifact) + `artifacts/playthrough.md` + `artifacts/screenshots/<nyelv>/<kulcs>.png`.
+5. ✅ Tesztek: a bejáró fixture-sztorikkal, `ViewCapture` PlayMode-ban, projektszinten `DemoPlaythroughTests`.
+   Döntés: a projekt végigjátszás-tesztje EditMode-teszt, mert editor-API-kat használ (String Table gyűjtemény, prefab, fordító);
+   a bejáró motorfüggetlen, PlayMode-ban ugyanúgy fut.
+   Próbafutás kétnyelvű ideiglenes sztorival: 2 befejezés, magyar képernyőkép kitöltött változóval; a szándékos zsákutcát
+   és az elérhetetlen jelenetet jelezte. A próbaassetek utána törölve.
+6. ✅ Mellékhatás javítva: a mérés és a rajzolás glifákat írt a dinamikus font assetbe (git-zaj). A `DynamicFontGuard` utána
+   visszaüríti az eldobható dinamikus fontokat.
 
 ### 6. UI és akadálymentesség
 1. Szövegközpontú dialógus-UI (TMP), választásgombok, beállításmenü.

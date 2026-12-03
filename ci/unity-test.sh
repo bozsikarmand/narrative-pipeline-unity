@@ -3,7 +3,14 @@
 set -uo pipefail
 PLATFORM="$1"
 mkdir -p artifacts
-unity-editor -batchmode -nographics -logFile /dev/stdout \
+# Screenshots need a graphics device: use a virtual display when the image has one, else run without graphics
+# (the screenshot tests then skip themselves).
+if command -v xvfb-run >/dev/null 2>&1; then
+  RUN=(xvfb-run -a -s "-screen 0 1920x1080x24" unity-editor -batchmode); echo "Running with xvfb"
+else
+  RUN=(unity-editor -batchmode -nographics); echo "xvfb-run not found: running with -nographics"
+fi
+"${RUN[@]}" -logFile /dev/stdout \
   -projectPath "$CI_PROJECT_DIR" \
   -runTests -testPlatform "$PLATFORM" \
   -testResults "$CI_PROJECT_DIR/artifacts/$PLATFORM.xml"

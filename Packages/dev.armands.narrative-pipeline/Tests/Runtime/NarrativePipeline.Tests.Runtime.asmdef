@@ -4,6 +4,8 @@
   "references": [
     "NarrativePipeline.Runtime",
     "Ink-Libraries",
+    "UnityEngine.UI",
+    "Unity.TextMeshPro",
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner"
   ],
