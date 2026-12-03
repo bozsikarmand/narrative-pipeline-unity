@@ -96,7 +96,7 @@ Every step ends with green CI and a commit. ✋ marks the author's own work (wri
    ✅ GitHub and GitLab repositories, remotes `origin` and `gitlab`.
 5. ✅ GameCI licence with the author's own Unity account (decided 2026-12-03). GitHub: `UNITY_LICENSE`, `UNITY_EMAIL`,
    `UNITY_PASSWORD`; GitLab: `UNITY_SERIAL`, `UNITY_EMAIL`, `UNITY_PASSWORD` (masked + protected). Steps: [CI.md](CI.md).
-6. ✅ `test.yml` (GitHub) and `.gitlab-ci.yml` (GitLab) green (2026-12-03, `027b14c`), with a Library cache.
+6. ✅ `test.yml` (GitHub) and `.gitlab-ci.yml` (GitLab) green (2026-12-03, `f6e112d`), with a Library cache.
    Locally the same: `unity test`.
 7. When 6.7 LTS is released: `unity install`, project upgrade, `ProjectVersion.txt` and CI image version in one commit.
 
@@ -198,11 +198,24 @@ Every step ends with green CI and a commit. ✋ marks the author's own work (wri
 3. Graphics only if needed: CC0 (Kenney), licence in `ThirdParty/` and in the README.
 
 ### 8. AI translation QA (`tools/translation-qa`)
-1. Reads PO pairs with context; deterministic checks first (glossary term matches).
-2. LLM checks through an OpenAI-compatible client (local Ollama or free Groq): form of address (informal/formal) per
-   character, tone shifts, missing meaning. Output: a JSON report; it never rewrites the translation.
-3. Golden set: deliberately broken variants of the real translation, with category labels (JSONL).
-4. `eval` command: precision/recall per category → a README table. CI runs only the tests that need no LLM.
+1. ✅ PO reader with the exporter's translator context (speaker, scene, previous line, choice, length limit).
+   No runtime dependencies (standard library only); configuration in TOML (`localization/qa/<lang>.toml`)
+   instead of the YAML first planned, because `tomllib` is built in.
+2. ✅ Deterministic checks first: glossary (English inflections, Hungarian suffixes and the lengthened final vowel,
+   *Vera → Verát*), names, placeholders, length limit, numbers, question/exclamation marks, untranslated text.
+3. ✅ Model checks through an OpenAI-compatible client (local Ollama, free Groq, or any compatible server):
+   - form of address (tegezés/magázás): the model only labels each line; a rule compares the label with the
+     register configured per speaker and scene, or with the speaker's usual form;
+   - omission, addition, mistranslation and tone, reviewed scene by scene with a one-sentence explanation.
+   Temperature 0 and an on-disk answer cache, so runs are repeatable. JSON and Markdown reports; translations are
+   never rewritten.
+4. ✅ `eval` command: precision/recall per category on a labelled golden set (JSONL), false alarms on correct lines.
+5. ✅ CI on both hosts (`ci/translation-qa.sh`, no Unity licence needed): unit tests with a fake model client, then the
+   deterministic checks on every `.po`; reports in the artifacts.
+6. Still to do, with the final story and its translation:
+   - the register and glossary in `localization/qa/hu.toml`;
+   - the golden set: deliberately broken variants of the real translation, with category labels;
+   - a run against a real model, and the measured precision/recall table in the README.
 
 ### 9. Builds and demo
 1. `build.yml`: StandaloneWindows64, StandaloneLinux64, WebGL (compression: Gzip or Brotli + itch-compatible settings).

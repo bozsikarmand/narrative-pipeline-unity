@@ -1,0 +1,48 @@
+msgid ""
+msgstr ""
+"Language: hu\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. speaker: guard
+#. scene: platform
+#: Assets/Story/fixture.ink:3
+msgctxt "platform_001"
+msgid "The last train leaves at 23:40."
+msgstr "Az utolsó vonat 23:40-kor indul."
+
+#. speaker: guard
+#. scene: platform
+#. previous: The last train leaves at 23:40.
+#: Assets/Story/fixture.ink:4
+msgctxt "platform_002"
+msgid "Have you got a ticket, {player_name}?"
+msgstr "Van jegyed, {player_name}?"
+
+#. type: choice
+#. scene: platform
+#. max length: 20
+#: Assets/Story/fixture.ink:5
+msgctxt "platform_003"
+msgid "Show the ticket"
+msgstr "Megmutatod a jegyet"
+
+#. speaker: guard
+#. scene: platform
+#, fuzzy
+#| msgid "Mind the gap."
+msgctxt "platform_004"
+msgid "Mind the gap, please."
+msgstr "Vigyázz a résre."
+
+#. speaker: guard
+#. scene: platform
+#. A note for translators: keep it short.
+msgctxt "platform_005"
+msgid ""
+"Line one,\n"
+"line \"two\"."
+msgstr ""
+
+#~ msgctxt "platform_006"
+#~ msgid "Gone."
+#~ msgstr "Eltűnt."

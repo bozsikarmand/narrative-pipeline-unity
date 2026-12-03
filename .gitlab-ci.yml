@@ -47,3 +47,16 @@ test:
     expire_in: 2 weeks
     paths:
       - artifacts/
+
+# Translation QA without a model: needs no Unity licence, so it runs on every pipeline.
+translation-qa:
+  stage: test
+  image: ghcr.io/astral-sh/uv:python3.13-bookworm-slim
+  interruptible: true
+  script:
+    - ci/translation-qa.sh
+  artifacts:
+    when: always
+    expire_in: 2 weeks
+    paths:
+      - artifacts/qa/

@@ -1,0 +1,21 @@
+[project]
+name = "translation-qa"
+version = "0.1.0"
+description = "Offline translation QA for PO catalogs: deterministic checks plus optional LLM review."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+translation-qa = "translation_qa.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.14"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,87 @@
+# translation-qa
+
+Offline QA for the PO catalogs the Unity package exports. It reads each line with its translator context
+(speaker, scene, previous line, choice, length limit), runs exact checks first, and can then ask a language model
+to review what rules cannot see. It reports problems; it never rewrites a translation.
+
+No runtime dependencies: Python 3.11+ standard library only.
+
+## Usage
+
+```bash
+cd tools/translation-qa
+uv run translation-qa check ../../localization/hu.po --config ../../localization/qa/hu.toml \
+    --json ../../artifacts/qa/hu.json --markdown ../../artifacts/qa/hu.md
+```
+
+Exit code 1 when there are errors (`--fail-on warning|never` to change that), 2 on bad input.
+
+### Deterministic checks (always on, run in CI)
+
+| Category | Severity | What |
+|---|---|---|
+| `glossary` | error | An English glossary term is in the source but none of its Hungarian stems is in the translation. Matching allows English inflections (*radiators*, *knocked*) and Hungarian suffixes, including the lengthened final vowel (*Vera → Verát*). |
+| `name` | error | A name that must stay unchanged is missing or altered. |
+| `placeholder` | error | `{variable}` placeholders differ. |
+| `length` | error | Visible length is over the line's `#maxlen:`. |
+| `number` | warning | Digits differ. |
+| `punctuation` | warning | A question or exclamation became a statement, or the other way round. |
+| `untranslated` | warning | The translation is identical to the source. |
+
+Empty and fuzzy entries are counted, not checked: the game shows the source text for them.
+
+### Model-assisted checks (`--llm`)
+
+| Category | Severity | How |
+|---|---|---|
+| `address` | error | The model only **labels** each spoken line's form of address: *informal* (tegezés), *formal* (magázás) or *none*. A rule compares the label with the register configured for that speaker (and scene); without a configuration, with the speaker's usual form across the catalog. |
+| `omission`, `addition`, `mistranslation`, `tone` | warning | The model reviews source/translation pairs scene by scene, up to 12 lines at a time so it sees the context, and explains each problem in one sentence. |
+
+Any OpenAI-compatible endpoint works:
+
+```bash
+uv run translation-qa check hu.po --llm ollama --model <model>                 # local Ollama
+GROQ_API_KEY=... uv run translation-qa check hu.po --llm groq --model <model>  # Groq free tier
+uv run translation-qa check hu.po --llm openai --base-url http://localhost:1234/v1 --model <model>
+```
+
+Requests use temperature 0, and every answer is cached on disk by a hash of the model and the prompt
+(`--cache`, default `~/.cache/translation-qa`). A repeated run gives the same answers and makes no requests.
+
+## Configuration
+
+One TOML file per language:
+
+```toml
+names = ["Vera"]
+
+[[glossary]]
+source = "radiator"
+target = ["radiátor", "fűtőtest"]
+note = "Not 'hősugárzó'."
+
+[register]                         # informal = tegezés, formal = magázás
+default = "informal"               # the narrator speaks to the player
+speakers = { caller = "informal" }
+scenes = { "caller@wrong_number" = "formal" }   # speaker@scene overrides speaker
+```
+
+## Measuring the checks
+
+`translation-qa eval golden.jsonl --config hu.toml [--llm ...]` runs every check on a labelled golden set and
+reports precision and recall per category. Each line of the set is one translation:
+
+```json
+{"id": "call_003#tv", "source": "...", "translation": "...", "speaker": "caller", "scene": "call", "labels": ["address"]}
+```
+
+`labels` lists the problems put in on purpose; an empty list marks a correct translation, which measures false
+alarms. Optional fields: `type` (`"choice"`), `max_length`.
+
+## Tests
+
+```bash
+uv run pytest
+```
+
+The tests need no model: model replies come from a fake client.

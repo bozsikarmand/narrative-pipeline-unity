@@ -1,0 +1,18 @@
+# Translation QA settings for Hungarian (tools/translation-qa). See its README.
+# Filled in once the story and its translation are final.
+
+# Names that must stay unchanged (inflected forms are fine).
+names = []
+
+# English term -> accepted Hungarian stems.
+# [[glossary]]
+# source = "radiator"
+# target = ["radiátor"]
+# note = ""
+
+# How each speaker addresses the player: informal (tegezés) or formal (magázás).
+# Without this section, each speaker is checked against their usual form in the catalog.
+# [register]
+# default = "informal"
+# speakers = { caller = "informal" }
+# scenes = { "caller@wrong_number" = "formal" }

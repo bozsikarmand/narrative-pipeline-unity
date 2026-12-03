@@ -1,0 +1,15 @@
+names = ["Vera"]
+
+[[glossary]]
+source = "platform"
+target = ["peron"]
+note = "not 'platform'"
+
+[[glossary]]
+source = "ticket"
+target = ["jegy"]
+
+[register]
+default = "informal"
+speakers = { guard = "informal" }
+scenes = { "guard@office" = "formal" }
