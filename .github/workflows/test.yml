@@ -6,6 +6,11 @@ on:
   pull_request:
   workflow_dispatch:
 
+# checks: write lets the test runner publish the "Test results" check run.
+permissions:
+  contents: read
+  checks: write
+
 # One Unity license activation at a time across the repository.
 concurrency:
   group: unity-license

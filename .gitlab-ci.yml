@@ -25,6 +25,10 @@ stages:
     paths:
       - Library/
   before_script:
+    # Unity 6.6+ needs >1 GB of /dev/shm; Docker's default is 64 MB and GitLab jobs cannot pass
+    # --shm-size. GitLab.com hosted runners are privileged, so the job enlarges it itself.
+    - mount -o remount,size=2g /dev/shm || mount -t tmpfs -o size=2g shm /dev/shm
+    - df -h /dev/shm
     - ci/unity-activate.sh
   after_script:
     - ci/unity-return.sh
