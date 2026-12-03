@@ -2,3 +2,6 @@
 
 ## [0.1.0] - unreleased
 - Package skeleton, assembly definitions, smoke tests.
+- Ink line keys: tagger (add/check), `DialogueSession`, `DialogueRunner`.
+- Localization: string extraction, PO/POT with msgmerge-style merge, String Table import, XLIFF 1.2 export, runtime localizer.
+- Checks: placeholders/tags/length (`TranslationChecks`), TextMeshPro render check (`RenderCheck`), `LocalizationChecks` CLI; `DialogueBoxView`.

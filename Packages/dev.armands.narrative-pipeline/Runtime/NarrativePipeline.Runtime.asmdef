@@ -3,7 +3,9 @@
   "rootNamespace": "NarrativePipeline",
   "references": [
     "Ink-Libraries",
-    "Unity.Localization"
+    "Unity.Localization",
+    "Unity.TextMeshPro",
+    "UnityEngine.UI"
   ],
   "autoReferenced": true
 }

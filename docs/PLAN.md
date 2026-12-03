@@ -104,7 +104,7 @@ Minden lépés végén: zöld CI és egy commit. A ✋ a felhasználó saját te
    és `DialogueRunner` MonoBehaviour (`LineShown`, `ChoicesShown`, `Ended`).
 4. ✅ Tesztek: tagger-szabályok, session, runner (PlayMode), és integrációs teszt: a tagelt fixture lefordul, és
    minden ág minden sora és választása pontosan egy ismert kulcsot visz.
-5. A `-check` CI-jobba kötése a 4. lépés `loc-check` jobjával együtt, amikor már van `.ink` a projektben.
+5. ✅ A `-check` a 4. lépés `LocalizationChecks` futásának része (CI-ben EditMode-tesztként).
 
 ### 3. Lokalizációs pipeline: kinyerés és visszatöltés
 1. ✅ `InkStringExtractor` + közös `InkLineScanner` (ugyanazokat a sorokat látja, mint a tagger): kulcsonként a látható szöveg
@@ -117,14 +117,21 @@ Minden lépés végén: zöld CI és egy commit. A ✋ a felhasználó saját te
 5. ✅ Tesztek: PO round-trip, kinyerés, merge, tábla-szinkron, és teljes kör memóriában (forrás → pot → po → tábla → magyar futás).
    CLI-próbafutás valódi assetekkel (export, tag, import, XLIFF), utána a próbaassetek eltávolítva.
 6. A valódi `Dialogue` gyűjtemény és a `localization/dialogue.pot` a történettel (7. lépés) jön létre; az `Export -check`
-   a 4. lépés `loc-check` CI-jobjába kerül.
+   ✅ a 4. lépés `LocalizationChecks` futásában van.
 
 ### 4. Ellenőrzések: helykitöltők és render
-1. `PlaceholderCheck`: `{0}`, rich-text tagek, Ink-tagek halmazának egyezése forrás és fordítás között.
-2. `RenderCheck` (EditMode, batchmode-ban is fut): a valódi dialógus-prefabot példányosítja, minden nyelvre és
-   betűméret-fokozatra beállítja a szöveget, `ForceMeshUpdate()`, majd: `isTextOverflowing` / sorszám-korlát,
-   `TMP_FontAsset.HasCharacters(..., out missing)` a fallback-lánccal, hiányzó kulcs.
-3. Elfogadási próba: szándékosan túl hosszú magyar sor → piros; javítás → zöld. `loc-check.yml`.
+1. ✅ `TranslationChecks`: `{változó}` és rich-text tagek multihalmaza forrás és fordítás között, rossz tag-egymásba ágyazás,
+   `#maxlen:` (látható karakterek), szélső szóköz (figyelmeztetés); katalógusszinten elavult msgid, lefordítatlan és fuzzy.
+2. ✅ `RenderCheck` (EditMode, batchmode-ban is fut): a valódi `DialogueBoxView` prefabot példányosítja, minden szöveget
+   minden betűméret-fokozaton (1×, 1,25×, 1,5×) lemér (`GetPreferredValues` a doboz magasságához), hiányzó glifák
+   (`HasCharacters` a fallback-lánccal), üres szöveg; `{változó}` helyén széles mintaszöveg.
+3. ✅ `LocalizationChecks`: kulcsok (tagger `-check`) + `.pot`/`.po` naprakészség (`Export -check`) + fordítások + render,
+   menüpont és `-executeMethod NarrativePipeline.Editor.LocalizationChecks.RunFromCommandLine [-dialogueView ...]`.
+4. ✅ Demó-assetek: Atkinson Hyperlegible Next SDF font (OFL), TMP Essentials, `DialogueBox.prefab` (`DemoAssetBuilder`).
+5. ✅ Elfogadási próba (`Assets/Tests/EditMode/DemoContentTests`): szándékosan túl hosszú magyar sor → piros, normál sor → zöld;
+   a magyar ékezetek a fontban vannak. A projekt teljes tartalma is itt fut a `LocalizationChecks`-en.
+   Döntés: külön `loc-check` CI-job helyett EditMode-teszt, mert így nem kell második licenc-aktiválás.
+   Az első valódi futás hibát is fogott: a választógomb 1,5×-nél nem fért el (76 → 96 px).
 
 ### 5. Automatikus végigjátszás-teszt
 1. PlayMode-teszt: mélységi bejárás minden választási ponton (`state.ToJson()` mentés/visszaállítás), minden nyelven.

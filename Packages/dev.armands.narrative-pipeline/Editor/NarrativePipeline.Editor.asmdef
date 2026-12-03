@@ -5,7 +5,9 @@
     "NarrativePipeline.Runtime",
     "Ink-Libraries",
     "Unity.Localization",
-    "Unity.Localization.Editor"
+    "Unity.Localization.Editor",
+    "Unity.TextMeshPro",
+    "UnityEngine.UI"
   ],
   "includePlatforms": [
     "Editor"

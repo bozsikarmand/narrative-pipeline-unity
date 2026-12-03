@@ -54,3 +54,21 @@ Unity String Table Collection "Dialogue" ◀──────────Import
 
 At runtime, `StringTableLineLocalizer` looks up a line or choice by key in a loaded `StringTable` and fills
 `{variable}` placeholders from the Ink story's variables; a missing entry falls back to the Ink text and raises `MissingEntry`.
+
+## Checks (CI)
+
+`LocalizationChecks.Run` (*Tools → Narrative Pipeline → Run Localization Checks*, or
+`-executeMethod NarrativePipeline.Editor.LocalizationChecks.RunFromCommandLine [-dialogueView Assets/Demo/UI/DialogueBox.prefab]`,
+exit code 1 on errors) runs everything a translation can break:
+
+- **Keys:** every line and choice has exactly one unique key (the tagger in check mode).
+- **Files:** the `.pot` and every `.po` are up to date with the `.ink` (`Export -check`).
+- **Translations** (`TranslationChecks`): the same `{placeholders}` and rich-text tags as the source, properly nested,
+  within `#maxlen:` (visible characters only); leading/trailing whitespace differences are warnings, untranslated and
+  fuzzy counts are reported per locale.
+- **Rendering** (`RenderCheck`): every string, in every locale, is measured in the real `DialogueBoxView` prefab at each
+  text-scale step; overflowing text, characters missing from the font (including fallbacks) and empty text are errors.
+  Untranslated or fuzzy entries are measured with the source text, since that is what the player sees.
+
+In this project the checks run as an EditMode test (`Assets/Tests/EditMode/DemoContentTests`), so CI covers them without
+a second licence activation.

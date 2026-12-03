@@ -1,0 +1,7 @@
+{
+  "name": "Demo.Editor",
+  "rootNamespace": "NarrativePipelineDemo.Editor",
+  "references": ["NarrativePipeline.Runtime", "Unity.TextMeshPro", "UnityEngine.UI"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": false
+}
