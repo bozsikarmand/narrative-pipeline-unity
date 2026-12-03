@@ -1,16 +1,19 @@
 using System.IO;
+using System.Linq;
 using NarrativePipeline;
 using TMPro;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
 using UnityEngine.TextCore.LowLevel;
-using UnityEngine.UI;
 
 namespace NarrativePipelineDemo.Editor
 {
     /// <summary>
     /// Builds the demo's generated assets from code, so they can be recreated and reviewed:
-    /// TMP essential resources, the dynamic font asset and the dialogue box prefab.
+    /// TMP essential resources, the dynamic font asset, the UI prefabs (from <see cref="DefaultDialogueUI"/>) and the Boot scene.
     /// Batch mode: <c>-executeMethod NarrativePipelineDemo.Editor.DemoAssetBuilder.BuildAll</c>.
     /// </summary>
     public static class DemoAssetBuilder
@@ -18,12 +21,12 @@ namespace NarrativePipelineDemo.Editor
         public const string FontPath = "Assets/Demo/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Variable.ttf";
         public const string FontAssetPath = "Assets/Demo/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext SDF.asset";
         public const string PrefabPath = "Assets/Demo/UI/DialogueBox.prefab";
+        public const string SettingsMenuPath = "Assets/Demo/UI/SettingsMenu.prefab";
+        public const string BootScenePath = "Assets/Demo/Scenes/Boot.unity";
+        /// <summary>The compiled story; the Ink integration writes it next to the .ink file.</summary>
+        public const string StoryJsonPath = "Assets/Demo/Story/story.json";
         const string TmpEssentials = "Packages/com.unity.ugui/Package Resources/TMP Essential Resources.unitypackage";
 
-        static readonly Color Panel = new Color(0.07f, 0.07f, 0.09f, 0.92f);
-        static readonly Color ChoicePanel = new Color(0.16f, 0.17f, 0.21f, 1f);
-        static readonly Color Text = new Color(0.96f, 0.96f, 0.94f, 1f);
-        static readonly Color Accent = new Color(1f, 0.84f, 0.45f, 1f);
 
         [MenuItem("Tools/Narrative Pipeline Demo/Rebuild Demo Assets")]
         public static void BuildAll()
@@ -36,7 +39,8 @@ namespace NarrativePipelineDemo.Editor
                 return;
             }
             var font = EnsureFontAsset();
-            BuildDialogueBox(font);
+            BuildPrefabs(font);
+            BuildBootScene(font);
             AssetDatabase.SaveAssets();
             Debug.Log("[Demo] Demo assets rebuilt.");
         }
@@ -89,67 +93,70 @@ namespace NarrativePipelineDemo.Editor
             return asset;
         }
 
-        static void BuildDialogueBox(TMP_FontAsset font)
+        static void BuildPrefabs(TMP_FontAsset font)
         {
-            var root = new GameObject("DialogueBox", typeof(RectTransform), typeof(Image), typeof(DialogueBoxView));
-            var rt = (RectTransform)root.transform;
-            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0f);
-            rt.pivot = new Vector2(0.5f, 0f);
-            rt.sizeDelta = new Vector2(1500f, 320f);
-            rt.anchoredPosition = new Vector2(0f, 40f);
-            root.GetComponent<Image>().color = Panel;
-
-            var speaker = NewText("Speaker", rt, font, 34f, FontStyles.Bold, Accent);
-            Place(speaker.rectTransform, new Vector2(0, 1), new Vector2(1, 1), new Vector2(40, -64), new Vector2(-40, -16));
-
-            var body = NewText("Body", rt, font, 38f, FontStyles.Normal, Text);
-            Place(body.rectTransform, new Vector2(0, 0), new Vector2(1, 1), new Vector2(40, 28), new Vector2(-40, -72));
-
-            var choices = new GameObject("Choices", typeof(RectTransform), typeof(VerticalLayoutGroup)).GetComponent<RectTransform>();
-            choices.SetParent(rt, false);
-            choices.anchorMin = new Vector2(0, 1); choices.anchorMax = new Vector2(1, 1);
-            choices.pivot = new Vector2(0.5f, 0f);
-            choices.anchoredPosition = new Vector2(0, 16); choices.sizeDelta = new Vector2(0, 0);
-            var layout = choices.GetComponent<VerticalLayoutGroup>();
-            layout.spacing = 12; layout.childControlHeight = false; layout.childControlWidth = true; layout.childForceExpandHeight = false;
-
-            var button = new GameObject("ChoiceTemplate", typeof(RectTransform), typeof(Image), typeof(Button));
-            var brt = (RectTransform)button.transform;
-            brt.SetParent(choices, false);
-            brt.sizeDelta = new Vector2(1500f, 96f); // one label line fits at the largest text scale
-            button.GetComponent<Image>().color = ChoicePanel;
-            var label = NewText("Label", brt, font, 34f, FontStyles.Normal, Text);
-            Place(label.rectTransform, Vector2.zero, Vector2.one, new Vector2(28, 10), new Vector2(-28, -10));
-            label.alignment = TextAlignmentOptions.MidlineLeft;
-            button.SetActive(false);
-
-            root.GetComponent<DialogueBoxView>().Configure(speaker, body, choices, button.GetComponent<Button>(), label,
-                34f, 38f, 34f, new[] { 1f, 1.25f, 1.5f });
-
             Directory.CreateDirectory(Path.GetDirectoryName(PrefabPath));
-            PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
-            Object.DestroyImmediate(root);
+            var box = DefaultDialogueUI.BuildDialogueBox(null, font);
+            PrefabUtility.SaveAsPrefabAsset(box.gameObject, PrefabPath);
+            Object.DestroyImmediate(box.gameObject);
+            var menu = DefaultDialogueUI.BuildSettingsMenu(null, font);
+            PrefabUtility.SaveAsPrefabAsset(menu.gameObject, SettingsMenuPath);
+            Object.DestroyImmediate(menu.gameObject);
         }
 
-        static TextMeshProUGUI NewText(string name, RectTransform parent, TMP_FontAsset font, float size, FontStyles style, Color color)
+        /// <summary>Boot scene: camera, canvas with backdrop, dialogue box, menu button and settings menu, and the dialogue logic.</summary>
+        static void BuildBootScene(TMP_FontAsset font)
         {
-            var go = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI));
-            go.transform.SetParent(parent, false);
-            var t = go.GetComponent<TextMeshProUGUI>();
-            t.font = font;
-            t.fontSize = size;
-            t.fontStyle = style;
-            t.color = color;
-            t.textWrappingMode = TextWrappingModes.Normal;
-            t.overflowMode = TextOverflowModes.Overflow;
-            t.alignment = TextAlignmentOptions.TopLeft;
-            t.text = string.Empty;
-            return t;
+            var scene = EditorSceneManager.OpenScene(BootScenePath, OpenSceneMode.Single);
+            foreach (var root in scene.GetRootGameObjects())
+                if (root.name != "Main Camera") Object.DestroyImmediate(root);
+
+            var camera = Object.FindAnyObjectByType<Camera>();
+            if (camera != null)
+            {
+                camera.clearFlags = CameraClearFlags.SolidColor;
+                camera.backgroundColor = new Color(0.08f, 0.09f, 0.11f);
+            }
+
+            var canvas = DefaultDialogueUI.CreateCanvas();
+            UseDefaultUiActionsAsset(Object.FindAnyObjectByType<InputSystemUIInputModule>());
+            var root2 = (RectTransform)canvas.transform;
+            DefaultDialogueUI.BuildBackdrop(root2);
+            var box = ((GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath), root2)).GetComponent<DialogueBoxView>();
+            var menuButton = DefaultDialogueUI.BuildMenuButton(root2, font);
+            var menu = ((GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(SettingsMenuPath), root2)).GetComponent<SettingsMenuView>();
+
+            var logic = new GameObject("Dialogue", typeof(DialogueRunner), typeof(DialoguePresenter), typeof(LocalizedDialogue));
+            var runner = logic.GetComponent<DialogueRunner>();
+            runner.CompiledStory = AssetDatabase.LoadAssetAtPath<TextAsset>(StoryJsonPath);
+            var presenter = logic.GetComponent<DialoguePresenter>();
+            presenter.Configure(runner, box, menu, menuButton, persist: true);
+            logic.GetComponent<LocalizedDialogue>().Configure(presenter, "Dialogue", "UI");
+            foreach (var click in canvas.GetComponentsInChildren<ClickToAdvance>(true)) click.Presenter = presenter;
+
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
         }
 
-        static void Place(RectTransform r, Vector2 min, Vector2 max, Vector2 offMin, Vector2 offMax)
+        const string DefaultActionsPath = "Packages/com.unity.inputsystem/InputSystem/Runtime/Plugins/PlayerInput/DefaultInputActions.inputactions";
+
+        /// <summary>Points the UI module at the Input System's default actions asset, as the Inspector does (no inline copy in the scene).</summary>
+        static void UseDefaultUiActionsAsset(InputSystemUIInputModule module)
         {
-            r.anchorMin = min; r.anchorMax = max; r.offsetMin = offMin; r.offsetMax = offMax;
+            var asset = AssetDatabase.LoadAssetAtPath<InputActionAsset>(DefaultActionsPath);
+            var refs = AssetDatabase.LoadAllAssetsAtPath(DefaultActionsPath).OfType<InputActionReference>().ToList();
+            InputActionReference Ref(string action) => refs.FirstOrDefault(r => r.action != null && r.action.name == action && r.action.actionMap.name == "UI");
+            module.actionsAsset = asset;
+            module.point = Ref("Point");
+            module.leftClick = Ref("Click");
+            module.middleClick = Ref("MiddleClick");
+            module.rightClick = Ref("RightClick");
+            module.scrollWheel = Ref("ScrollWheel");
+            module.move = Ref("Navigate");
+            module.submit = Ref("Submit");
+            module.cancel = Ref("Cancel");
+            module.trackedDevicePosition = Ref("TrackedDevicePosition");
+            module.trackedDeviceOrientation = Ref("TrackedDeviceOrientation");
         }
     }
 }

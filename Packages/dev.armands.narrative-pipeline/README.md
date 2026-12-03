@@ -98,3 +98,32 @@ shortest path. Loops are detected by a state key (offered choices + global varia
 
 Screenshots need a graphics device: under `-nographics` they are skipped with a warning. Use a virtual display
 (`xvfb-run`) in CI to get them.
+
+## Dialogue UI and reader settings
+
+`DefaultDialogueUI.Build(canvas, font)` creates a text-first UI: a dialogue box with choices above it, a settings button,
+a settings menu and a click-to-continue backdrop. `DialoguePresenter` connects it to a `DialogueRunner`:
+
+| Action | Keyboard | Controller | Mouse |
+|---|---|---|---|
+| Continue (first press finishes the typewriter) | Space, Enter | A | click |
+| Move between choices | arrows | d-pad, stick | hover |
+| Pick a choice | Enter, 1–9 | A | click |
+| Settings menu | Esc | Start | Settings button |
+| Change a setting | ← → , Enter | d-pad, A | click (right click: back) |
+
+Reader settings (`ReaderSettings`, saved in PlayerPrefs):
+
+- **Text speed:** slow, normal, fast, or instant.
+- **Text size:** the dialogue box's scale steps, the same ones the render check measures.
+- **High contrast:** black and white, with a yellow focus frame.
+- **Language.**
+
+The focused control always has a thick frame (`SelectionOutline`). Mouse hover moves the focus, so keyboard and mouse
+never disagree.
+
+`LocalizedDialogue` connects the presenter to Unity Localization:
+
+- lists the locales in the menu and applies the saved one;
+- loads the `Dialogue` String Table asynchronously, which is safe on WebGL;
+- takes the menu texts from an optional `UI` table (keys `settings.*`, `menu.settings`).

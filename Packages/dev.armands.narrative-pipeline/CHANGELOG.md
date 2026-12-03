@@ -6,3 +6,4 @@
 - Localization: string extraction, PO/POT with msgmerge-style merge, String Table import, XLIFF 1.2 export, runtime localizer.
 - Checks: placeholders/tags/length (`TranslationChecks`), TextMeshPro render check (`RenderCheck`), `LocalizationChecks` CLI; `DialogueBoxView`.
 - Playthrough: `StoryExplorer` (dead ends, loops without exit, unreachable content, endings), `PlaythroughChecks` CLI with per-locale render check and screenshots, `ViewCapture`, `DialogueBoxView.Show`. `RenderCheck` moved to the runtime assembly.
+- UI: `DefaultDialogueUI`, `DialoguePresenter` (typewriter, keyboard/controller/mouse), `SettingsMenuView` with `OptionStepper` rows, `ReaderSettings`, high-contrast `DialogueTheme`, `SelectionOutline`, `LocalizedDialogue`; `ILineLocalizer`.

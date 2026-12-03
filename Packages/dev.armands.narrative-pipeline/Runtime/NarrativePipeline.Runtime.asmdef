@@ -5,7 +5,9 @@
     "Ink-Libraries",
     "Unity.Localization",
     "Unity.TextMeshPro",
-    "UnityEngine.UI"
+    "UnityEngine.UI",
+    "Unity.InputSystem",
+    "Unity.ResourceManager"
   ],
   "autoReferenced": true
 }

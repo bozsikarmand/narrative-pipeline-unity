@@ -1,0 +1,189 @@
+using System.Collections;
+using System.Collections.Generic;
+using NUnit.Framework;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
+using UnityEngine.TestTools;
+
+namespace NarrativePipeline.Tests
+{
+    /// <summary>Plays a story start to end with a virtual keyboard only, through the default UI.</summary>
+    public class KeyboardPlaythroughTests : InputTestFixture
+    {
+        const string Story = @"-> intro
+== intro ==
+You wake up. #id:intro_001 #speaker:narrator
+* [Get up #id:intro_002] -> up
+* [Sleep in #id:intro_003] -> sleep
+== up ==
+You stand by the window. #id:up_001
+-> END
+== sleep ==
+You sleep until noon. #id:sleep_001
+Nobody minds. #id:sleep_002
+-> END
+";
+
+        Keyboard keyboard;
+        DefaultDialogueUI.Parts ui;
+        DialogueRunner runner;
+        DialoguePresenter presenter;
+        readonly List<GameObject> created = new List<GameObject>();
+
+        public override void Setup()
+        {
+            base.Setup();
+            var font = TMP_Settings.defaultFontAsset;
+            if (font == null) Assert.Ignore("TMP Essential Resources are not imported in this project.");
+            keyboard = InputSystem.AddDevice<Keyboard>();
+
+            var canvas = DefaultDialogueUI.CreateCanvas();
+            created.Add(canvas.gameObject);
+            created.Add(Object.FindAnyObjectByType<EventSystem>().gameObject);
+            ui = DefaultDialogueUI.Build(canvas, font);
+
+            var go = new GameObject("Dialogue", typeof(DialogueRunner), typeof(DialoguePresenter));
+            created.Add(go);
+            runner = go.GetComponent<DialogueRunner>();
+            presenter = go.GetComponent<DialoguePresenter>();
+            presenter.Configure(runner, ui.Box, ui.Menu, ui.MenuButton, persist: false);
+            ui.Connect(presenter);
+
+            var errors = new List<string>();
+            var story = new Ink.Compiler(Story, new Ink.Compiler.Options
+            {
+                errorHandler = (m, t) => { if (t == Ink.ErrorType.Error) errors.Add(m); },
+            }).Compile();
+            Assert.That(errors, Is.Empty);
+            storyJson = story.ToJson();
+        }
+
+        string storyJson;
+
+        /// <summary>Starts the story inside the test: frames may pass between SetUp and the test body.</summary>
+        void StartStory()
+        {
+            runner.StartStory(storyJson);
+            runner.Advance();
+        }
+
+        public override void TearDown()
+        {
+            foreach (var go in created) if (go) Object.DestroyImmediate(go);
+            created.Clear();
+            base.TearDown();
+        }
+
+        IEnumerator Tap(ButtonControl key)
+        {
+            Press(key);
+            yield return null;
+            Release(key);
+            yield return null;
+        }
+
+        GameObject Selected => EventSystem.current ? EventSystem.current.currentSelectedGameObject : null;
+
+        [UnityTest]
+        public IEnumerator ArrowsAndEnterPickTheSecondChoice()
+        {
+            StartStory();
+            // Checked before the first frame: a batchmode frame can be long enough to type the whole short line.
+            Assert.AreEqual("intro_001", presenter.CurrentLine.Key);
+            Assert.IsTrue(presenter.IsRevealing, "normal text speed types the line out");
+            yield return null;
+
+            yield return Tap(keyboard.spaceKey);
+            Assert.IsFalse(presenter.IsRevealing, "the first press finishes the line");
+            Assert.IsTrue(presenter.IsShowingChoices);
+            Assert.AreEqual(ui.Box.ChoiceButtons[0].gameObject, Selected, "the first choice has focus");
+
+            yield return Tap(keyboard.downArrowKey);
+            Assert.AreEqual(ui.Box.ChoiceButtons[1].gameObject, Selected);
+
+            yield return Tap(keyboard.enterKey);
+            Assert.AreEqual("sleep_001", presenter.CurrentLine.Key, "Enter chooses once and does not also skip the next line");
+
+            yield return Tap(keyboard.spaceKey); // finish typing
+            yield return Tap(keyboard.spaceKey);
+            Assert.AreEqual("sleep_002", presenter.CurrentLine.Key);
+            yield return Tap(keyboard.spaceKey);
+            yield return Tap(keyboard.spaceKey);
+            Assert.IsTrue(presenter.HasEnded);
+        }
+
+        [UnityTest]
+        public IEnumerator NumberKeyChoosesAndTheMenuIsKeyboardOperable()
+        {
+            StartStory();
+            yield return Tap(keyboard.spaceKey);
+            yield return Tap(keyboard.digit1Key);
+            Assert.AreEqual("up_001", presenter.CurrentLine.Key);
+
+            yield return Tap(keyboard.escapeKey);
+            Assert.IsTrue(presenter.IsMenuOpen);
+            Assert.AreEqual(ui.Menu.Speed.gameObject, Selected);
+
+            yield return Tap(keyboard.rightArrowKey); // speed: Normal -> Fast
+            Assert.AreEqual(2, presenter.Settings.textSpeedIndex);
+            yield return Tap(keyboard.downArrowKey);
+            yield return Tap(keyboard.rightArrowKey); // size: 100% -> 125%
+            Assert.AreEqual(1, presenter.Settings.textScaleIndex);
+            Assert.AreEqual(DefaultDialogueUI.BodySize * 1.25f, ui.Box.BodyText.fontSize, 0.01f);
+            yield return Tap(keyboard.downArrowKey);
+            yield return Tap(keyboard.enterKey); // high contrast on
+            Assert.IsTrue(presenter.Settings.highContrast);
+            Assert.AreEqual(Color.white, ui.Box.BodyText.color);
+
+            yield return Tap(keyboard.escapeKey);
+            Assert.IsFalse(presenter.IsMenuOpen);
+            Assert.AreEqual("up_001", presenter.CurrentLine.Key, "closing the menu does not advance");
+
+            yield return Tap(keyboard.spaceKey);
+            yield return Tap(keyboard.spaceKey);
+            Assert.IsTrue(presenter.HasEnded);
+        }
+
+        [UnityTest]
+        public IEnumerator GamepadAloneCanPlayAndOpenTheMenu()
+        {
+            var pad = InputSystem.AddDevice<Gamepad>();
+            StartStory();
+            yield return Tap(pad.buttonSouth); // finish typing
+            Assert.IsTrue(presenter.IsShowingChoices);
+            yield return Tap(pad.dpad.down);
+            yield return Tap(pad.buttonSouth);
+            Assert.AreEqual("sleep_001", presenter.CurrentLine.Key);
+
+            yield return Tap(pad.startButton);
+            Assert.IsTrue(presenter.IsMenuOpen);
+            yield return Tap(pad.dpad.right);
+            Assert.AreEqual(2, presenter.Settings.textSpeedIndex);
+            yield return Tap(pad.startButton);
+            Assert.IsFalse(presenter.IsMenuOpen);
+
+            for (int i = 0; i < 4 && !presenter.HasEnded; i++) yield return Tap(pad.buttonSouth);
+            Assert.IsTrue(presenter.HasEnded);
+        }
+
+        [UnityTest]
+        public IEnumerator InstantTextShowsTheWholeLineAtOnce()
+        {
+            StartStory();
+            yield return Tap(keyboard.escapeKey);
+            yield return Tap(keyboard.leftArrowKey); // Normal -> Slow
+            yield return Tap(keyboard.leftArrowKey); // Slow -> Instant (wraps)
+            Assert.IsTrue(presenter.Settings.InstantText);
+            yield return Tap(keyboard.escapeKey);
+            yield return Tap(keyboard.spaceKey);     // finishes the first line (it started typing before the change)
+            yield return Tap(keyboard.digit2Key);
+            Assert.AreEqual("sleep_001", presenter.CurrentLine.Key);
+            Assert.IsFalse(presenter.IsRevealing);
+            yield return Tap(keyboard.spaceKey);
+            Assert.AreEqual("sleep_002", presenter.CurrentLine.Key, "with instant text one press shows the next line");
+        }
+    }
+}

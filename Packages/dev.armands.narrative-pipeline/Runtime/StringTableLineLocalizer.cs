@@ -11,20 +11,23 @@ namespace NarrativePipeline
     /// The table must already be loaded (e.g. via <c>LocalizationSettings.StringDatabase.GetTableAsync</c>),
     /// so this works the same on WebGL, where synchronous loading is not available.
     /// </summary>
-    public sealed class StringTableLineLocalizer
+    public sealed class StringTableLineLocalizer : ILineLocalizer
     {
         static readonly Regex Placeholder = new Regex(@"\{([A-Za-z_][A-Za-z0-9_.]*)\}", RegexOptions.Compiled);
 
         readonly StringTable table;
-        readonly Story story;
+        readonly Func<Story> story;
 
         /// <summary>Raised with the key when a keyed line has no entry or an empty one; the Ink text is used instead.</summary>
         public event Action<string> MissingEntry;
 
-        public StringTableLineLocalizer(StringTable table, Story story = null)
+        public StringTableLineLocalizer(StringTable table, Story story = null) : this(table, () => story) { }
+
+        /// <summary>For a story that may be restarted: <paramref name="story"/> returns the one currently playing.</summary>
+        public StringTableLineLocalizer(StringTable table, Func<Story> story)
         {
             this.table = table ? table : throw new ArgumentNullException(nameof(table));
-            this.story = story;
+            this.story = story ?? (() => null);
         }
 
         public StringTable Table => table;
@@ -49,10 +52,11 @@ namespace NarrativePipeline
 
         string FillPlaceholders(string text)
         {
-            if (story == null || text.IndexOf('{') < 0) return text;
+            var current = story();
+            if (current == null || text.IndexOf('{') < 0) return text;
             return Placeholder.Replace(text, m =>
             {
-                object v = story.variablesState[m.Groups[1].Value];
+                object v = current.variablesState[m.Groups[1].Value];
                 return v == null ? m.Value : Convert.ToString(v, System.Globalization.CultureInfo.InvariantCulture);
             });
         }

@@ -144,7 +144,7 @@ Minden lépés végén: zöld CI és egy commit. A ✋ a felhasználó saját te
    `artifacts/playthrough.md` riport. Menüpont és `-executeMethod NarrativePipeline.Editor.PlaythroughChecks.RunFromCommandLine`.
 3. ✅ Képernyőkép: `ViewCapture` (kamera + Screen Space - Camera canvas → RenderTexture). Kipróbálva:
    `-nographics` mellett nincs grafikus eszköz (`Null`), a teszt kihagyja a képet; nélküle (OpenGLCore) a kép jó.
-   A GitLab-szkript `xvfb-run`-nal fut, ha az image-ben van; a GameCI-futást a CI-log mutatja meg.
+   CI-ben mindkét helyen van kép: GameCI (GitHub) OpenGLCore, GitLab `xvfb-run` alatt OpenGLCore; a PNG az artifactban.
 4. ✅ NUnit-riport (CI artifact) + `artifacts/playthrough.md` + `artifacts/screenshots/<nyelv>/<kulcs>.png`.
 5. ✅ Tesztek: a bejáró fixture-sztorikkal, `ViewCapture` PlayMode-ban, projektszinten `DemoPlaythroughTests`.
    Döntés: a projekt végigjátszás-tesztje EditMode-teszt, mert editor-API-kat használ (String Table gyűjtemény, prefab, fordító);
@@ -155,10 +155,23 @@ Minden lépés végén: zöld CI és egy commit. A ✋ a felhasználó saját te
    visszaüríti az eldobható dinamikus fontokat.
 
 ### 6. UI és akadálymentesség
-1. Szövegközpontú dialógus-UI (TMP), választásgombok, beállításmenü.
-2. Beállítások: szövegsebesség, azonnali megjelenítés, betűméret-fokozatok (a render-check ezeket használja),
-   magas kontraszt, teljes billentyűzetes és kontrolleres vezérlés (Input System, UI-navigáció, fókuszjelzés).
-3. PlayMode-teszt: a teljes végigjátszás csak billentyűzet-eseményekkel.
+1. ✅ Szövegközpontú dialógus-UI (TMP): dialógusdoboz, fölötte a választások, beállításgomb, kattintásra továbblépő háttér.
+   Egy forrásból készül: a `DefaultDialogueUI` kódból építi, ebből lesznek a demó prefabjai (`DemoAssetBuilder`), és
+   ezt használják a tesztek is. A Boot jelenet is generált (kamera, canvas, Input System event system, logika).
+2. ✅ `DialoguePresenter`: gépelési effekt (`TextReveal`, első gombnyomás befejezi), továbblépés (Space, Enter, A gomb,
+   kattintás), választás nyilakkal / d-paddal / 1–9 / egérrel. Az egérrel rámutatás is fókuszt ad.
+   Védelmek a dupla léptetés ellen: választás vagy menüzárás után ugyanabban a képkockában nincs továbblépés, és amíg a
+   „tovább” gomb le van nyomva, az épp megjelent választás nem fogad bemenetet (az A és az Enter a UI submit is).
+3. ✅ Beállításmenü (Esc / Start; `OptionStepper` sorok balra–jobbra): szövegsebesség (lassú, normál, gyors, azonnali),
+   betűméret (100/125/150%, ugyanazok a fokozatok, mint a render-checkben), magas kontraszt (fekete-fehér, sárga fókusz),
+   nyelv. Jól látható fókuszkeret (`SelectionOutline`), PlayerPrefs-mentés (`ReaderSettings`).
+4. ✅ `LocalizedDialogue`: Unity Localization-híd. Nyelvlista, mentett nyelv, a `Dialogue` tábla aszinkron betöltése
+   (WebGL-kompatibilis); az opcionális `UI` táblából a menü szövegei. Localization-beállítás nélkül az Ink-szöveg látszik.
+5. ✅ PlayMode-tesztek virtuális eszközökkel (`InputTestFixture`): teljes végigjátszás csak billentyűzettel, csak vezérlővel,
+   számbillentyűs választás, a menü kezelése billentyűzettel, azonnali szöveg.
+   A teszt közben két valódi hibát fogott: a menüsorok eseményei nem kötődtek be kódból épített UI-nál, és az A gomb
+   a sor befejezésével együtt az első választást is kiválasztotta.
+6. A valódi Boot jelenet végigjátszása billentyűzettel a történettel (7. lépés) együtt, amikor már van `story.json`.
 
 ### 7. A történet ✋
 1. ✋ A felhasználó megírja angolul (5–8 perc, 2–3 választás, legalább két befejezés), Inkben.

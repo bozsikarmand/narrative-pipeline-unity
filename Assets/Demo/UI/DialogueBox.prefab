@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3273828205437843188}
   - component: {fileID: 5938191548894849793}
   - component: {fileID: 2478590390029749053}
+  - component: {fileID: 7765768887587124176}
   - component: {fileID: 5375828876137414416}
   m_Layer: 0
   m_Name: DialogueBox
@@ -79,6 +80,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &7765768887587124176
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 640156383666137284}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67056f95a4eb65036b6b5ea5e158c276, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NarrativePipeline.Runtime::NarrativePipeline.ClickToAdvance
+  presenter: {fileID: 0}
 --- !u!114 &5375828876137414416
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -103,6 +117,21 @@ MonoBehaviour:
   - 1
   - 1.25
   - 1.5
+  panel: {fileID: 2478590390029749053}
+  theme:
+    panel: {r: 0.07, g: 0.07, b: 0.09, a: 0.92}
+    text: {r: 0.96, g: 0.96, b: 0.94, a: 1}
+    speaker: {r: 1, g: 0.84, b: 0.45, a: 1}
+    choice: {r: 0.16, g: 0.17, b: 0.21, a: 1}
+    choiceText: {r: 0.96, g: 0.96, b: 0.94, a: 1}
+    focus: {r: 1, g: 0.84, b: 0.45, a: 1}
+  highContrastTheme:
+    panel: {r: 0, g: 0, b: 0, a: 1}
+    text: {r: 1, g: 1, b: 1, a: 1}
+    speaker: {r: 1, g: 1, b: 0, a: 1}
+    choice: {r: 0, g: 0, b: 0, a: 1}
+    choiceText: {r: 1, g: 1, b: 1, a: 1}
+    focus: {r: 1, g: 1, b: 0, a: 1}
 --- !u!1 &879934796185913176
 GameObject:
   m_ObjectHideFlags: 0
@@ -162,7 +191,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -299,7 +328,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -388,6 +417,8 @@ GameObject:
   - component: {fileID: 2845513224390471600}
   - component: {fileID: 5316825155160510272}
   - component: {fileID: 6871924472506751826}
+  - component: {fileID: 2236909560531345126}
+  - component: {fileID: 3416061938186034260}
   - component: {fileID: 1414062317844529427}
   m_Layer: 0
   m_Name: ChoiceTemplate
@@ -454,6 +485,33 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &2236909560531345126
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3692574773489137854}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 1, g: 0.84, b: 0.45, a: 1}
+  m_EffectDistance: {x: 5, y: -5}
+  m_UseGraphicAlpha: 1
+--- !u!114 &3416061938186034260
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3692574773489137854}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 953908ef0d853173b9815722130e5699, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NarrativePipeline.Runtime::NarrativePipeline.SelectionOutline
 --- !u!114 &1414062317844529427
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -473,7 +531,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -508,6 +566,7 @@ GameObject:
   m_Component:
   - component: {fileID: 924478689207808273}
   - component: {fileID: 4119626265936696689}
+  - component: {fileID: 4910507102522603293}
   m_Layer: 0
   m_Name: Choices
   m_TagString: Untagged
@@ -561,6 +620,20 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &4910507102522603293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4289783725577365575}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
+  m_HorizontalFit: 0
+  m_VerticalFit: 2
 --- !u!1 &7519234624529824856
 GameObject:
   m_ObjectHideFlags: 0
@@ -620,7 +693,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
