@@ -1,11 +1,12 @@
 # Narrative Pipeline (UPM package)
 
-Work in progress. See the repository README for the full picture.
+See the [repository README](../../README.md) for the pipeline overview, the command line and the credits.
 
-Install via git URL:
+Install via git URL. The Ink integration is not on the Unity registry, so add it to `Packages/manifest.json` too:
 
-```
-https://github.com/bozsikarmand/narrative-pipeline-unity.git?path=Packages/dev.armands.narrative-pipeline
+```json
+"com.inkle.ink-unity-integration": "https://github.com/inkle/ink-unity-integration.git#upm",
+"dev.armands.narrative-pipeline": "https://github.com/bozsikarmand/narrative-pipeline-unity.git?path=Packages/dev.armands.narrative-pipeline"
 ```
 
 ## Line keys

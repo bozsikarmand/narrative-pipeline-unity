@@ -237,10 +237,11 @@ Every step ends with green CI and a commit. ✋ marks the author's own work (wri
 5. Manual acceptance: every ending can be played in English and Hungarian, with the keyboard too.
 
 ### 10. Documentation
-1. README: Mermaid diagram (script → keys → PO → translation → import → render check → playthrough test → build),
-   installation from a git URL, CLI usage, AI QA measurements.
-2. "Own work and third-party parts" section: the system, code, tests, story text and translation are the author's own;
-   assets and Ink are third-party, with licences; the project was built with an AI assistant.
+1. ✅ README: Mermaid diagram (script → keys → PO → translation → import → render check → playthrough test → build),
+   installation from a git URL (with the Ink integration, which is not on the Unity registry), command line table.
+   The AI QA measurement table is a placeholder until the golden set exists (step 8.6).
+2. ✅ "Own work and third-party parts" section: the system, code, tests, story text and translation are the author's own;
+   Ink, the Unity packages, the font and GameCI are third-party, with licences; the role of the AI assistant.
 
 ## Open decisions
 - Package id: `dev.armands.narrative-pipeline` (from the domain) – keep?

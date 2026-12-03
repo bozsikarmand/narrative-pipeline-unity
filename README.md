@@ -7,24 +7,82 @@ automated branch-coverage playthrough tests, and an offline AI translation QA to
 **Status:** pipeline ready, story in progress. See [docs/PLAN.md](docs/PLAN.md) for the roadmap and
 [docs/WRITING.md](docs/WRITING.md) for the write → translate → check workflow.
 
+## Pipeline
+
+```mermaid
+flowchart LR
+    ink["story.ink<br/>(author)"] --> keys["Line keys<br/>(id tags)"]
+    keys --> compile["Compile<br/>story.json"]
+    keys --> pot["Export<br/>dialogue.pot, ui.pot"]
+    pot --> po["hu.po<br/>(translator, Poedit)"]
+    po --> qa["translation-qa<br/>rules + optional LLM"]
+    po --> import["Import<br/>String Tables"]
+    import --> checks["Checks<br/>placeholders, length,<br/>TMP render"]
+    compile --> play["Playthrough tests<br/>every branch, every locale"]
+    import --> play
+    checks --> build["Build<br/>WebGL, Linux, Windows"]
+    play --> build
+```
+
+Every step runs from the command line, and CI runs all of them except the build on every push
+(GitHub Actions and GitLab CI; setup in [docs/CI.md](docs/CI.md)).
+
 ## Layout
 
 | Path | What |
 |---|---|
-| `Packages/dev.armands.narrative-pipeline/` | The UPM package (Runtime, Editor, Tests) |
+| `Packages/dev.armands.narrative-pipeline/` | The UPM package (Runtime, Editor, Tests). Details in its [README](Packages/dev.armands.narrative-pipeline/README.md). |
 | `Assets/Demo/` | Sample project: a short playable story that exercises the pipeline |
-| `localization/` | PO files (source of truth for translation) |
-| `tools/translation-qa/` | Offline AI-assisted translation QA (Python) |
+| `localization/` | PO files (source of truth for translation) and the QA configuration |
+| `tools/translation-qa/` | Offline AI-assisted translation QA (Python). Details in its [README](tools/translation-qa/README.md). |
+| `ci/` | Shell scripts the GitLab jobs run |
 
-## Requirements
+## Installing the package
 
-Unity 6000.6.11f1 (moving to 6.7 LTS when released).
+Requires Unity 6000.6 (the project moves to 6.7 LTS when it is released). The package depends on the Ink
+integration, which is not on the Unity registry, so add both git URLs to `Packages/manifest.json`:
+
+```json
+{
+  "dependencies": {
+    "com.inkle.ink-unity-integration": "https://github.com/inkle/ink-unity-integration.git#upm",
+    "dev.armands.narrative-pipeline": "https://github.com/bozsikarmand/narrative-pipeline-unity.git?path=Packages/dev.armands.narrative-pipeline"
+  }
+}
+```
+
+Unity Localization (`com.unity.localization`) and uGUI come in as regular dependencies.
+
+## Command line
+
+All entry points take `-batchmode -nographics -quit -projectPath . -executeMethod <method>` and exit with 1 on failure.
+Each also has a menu item under *Tools → Narrative Pipeline*.
+
+| Method | What |
+|---|---|
+| `NarrativePipeline.Editor.InkLineTaggerCommands.RunFromCommandLine` | Writes missing `#id:` keys into the `.ink` files; `-check` only reports. |
+| `NarrativePipeline.Editor.InkStoryCompiler.CompileAllFromCommandLine` | Compiles every master `.ink` to `.json`; `-check` fails on a stale file. |
+| `NarrativePipeline.Editor.LocalizationCommands.ExportFromCommandLine` | Writes the `.pot` files and merges them into every `.po`; `-check` fails if they are out of date. |
+| `NarrativePipeline.Editor.LocalizationCommands.ImportFromCommandLine` | Fills the String Tables from the `.ink` (source) and the `.po` files. |
+| `NarrativePipeline.Editor.LocalizationCommands.AddLanguageFromCommandLine -lang hu` | Adds a locale, its tables and empty `.po` files. |
+| `NarrativePipeline.Editor.LocalizationCommands.ExportXliffFromCommandLine` | XLIFF 1.2 export, for tools that prefer it to PO. |
+| `NarrativePipeline.Editor.LocalizationChecks.RunFromCommandLine` | Keys, file freshness, placeholders, rich text, length limits, TMP render in every locale and text size. |
+| `NarrativePipeline.Editor.PlaythroughChecks.RunFromCommandLine -out artifacts` | Plays every branch, localizes and render-checks what it reaches, writes `artifacts/playthrough.md`. |
+
+Translation QA, without Unity:
+
+```bash
+cd tools/translation-qa
+uv run translation-qa check ../../localization/hu.po --config ../../localization/qa/hu.toml   # rules only
+uv run translation-qa check ../../localization/hu.po --llm ollama --model qwen3:8b             # plus model checks
+```
 
 ## Running tests locally
 
 ```bash
 unity test . --mode EditMode -o artifacts/EditMode.xml
 unity test . --mode PlayMode -o artifacts/PlayMode.xml
+cd tools/translation-qa && uv run pytest
 ```
 
 ## Building the demo
@@ -40,6 +98,39 @@ scripts after the build method returns. Add `-development` for a development bui
 Output goes to `builds/<target>/`. In the editor: *Tools → Narrative Pipeline Demo → Build*. CI builds all three
 targets on demand (`.github/workflows/build.yml`).
 
+## AI translation QA: measurements
+
+The model-assisted checks are measured with `translation-qa eval` on a golden set: deliberately broken variants of
+the real Hungarian translation, each labelled with its problem categories, plus the correct lines to count false
+alarms. The table (precision and recall per category, per model) will be filled in once the story and its
+translation are final; the current test fixture has too few lines to give meaningful numbers.
+
+| Category | Model | Precision | Recall |
+|---|---|---|---|
+| — | — | — | — |
+
+## Own work and third-party parts
+
+**Author's own work:** the design of the pipeline, the package and the demo code, the tests, the CI setup, the
+translation QA tool, the story text and its Hungarian translation.
+
+**AI assistance:** the project was built with an AI coding assistant (Claude Code), which wrote code, tests and
+documentation under the author's direction; the author made the decisions and reviewed and tested the result.
+The story and its translation are not machine-generated. The translation QA tool's model only reports problems;
+it never writes a translation.
+
+**Third-party parts**, each under its own license:
+
+| Part | Author | License |
+|---|---|---|
+| [Ink](https://github.com/inkle/ink) and its [Unity integration](https://github.com/inkle/ink-unity-integration) | inkle | MIT |
+| Unity Localization, TextMeshPro, uGUI, Input System, Addressables | Unity Technologies | Unity Companion License |
+| [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next) font | The Atkinson Hyperlegible Next Project Authors (Braille Institute) | SIL OFL 1.1 ([OFL.txt](Assets/Demo/Fonts/AtkinsonHyperlegibleNext/OFL.txt)) |
+| [GameCI](https://game.ci) actions and Docker images (CI only) | GameCI | MIT |
+
+The demo has no graphics or music beyond the font.
+
 ## License
 
-Code: MIT, see [LICENSE](LICENSE). Third-party packages (Ink, Unity packages) keep their own licenses.
+Code: MIT, see [LICENSE](LICENSE). The story text's license will be decided when it is final.
+Third-party parts keep their own licenses (above).
