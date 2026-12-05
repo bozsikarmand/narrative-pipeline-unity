@@ -4,7 +4,7 @@ Both pipelines run the Unity tests in GameCI Docker images (`unityci/editor:ubun
 Unity Personal has no token-based activation, so the pipelines sign in with the maintainer's own Unity
 account (decision 2026-12-03). The credentials live only in masked CI secrets/variables.
 
-## 1. Get the license file (once)
+## 1. Get the licence file (once)
 
 1. Unity Hub → Preferences → Licenses → **Add** → *Get a free personal license*. This writes
    `~/.local/share/unity3d/Unity/Unity_lic.ulf`. (A Hub sign-in alone only creates the newer
@@ -42,12 +42,12 @@ set. If the password is refused as *masked*, change it to one that fits rather t
 ## Rotation
 
 After changing the Unity password, update `UNITY_PASSWORD` on both platforms. If the `.ulf` or serial
-leaks: sign out of Unity Hub everywhere, re-add the license (step 1.1), and update `UNITY_LICENSE` /
+leaks: sign out of Unity Hub everywhere, re-add the licence (step 1.1), and update `UNITY_LICENSE` /
 `UNITY_SERIAL`.
 
 ## Seats
 
-A Personal license allows only a few concurrent activations, shared between your machines and CI.
+A Personal licence allows only a few concurrent activations, shared between your machines and CI.
 Each pipeline activates once (GitHub: `concurrency: unity-license`; GitLab: one job with
 `resource_group: unity-license`) and returns the seat at the end. If CI reports *no seats available*,
 sign out of Unity Hub on a machine you are not using.

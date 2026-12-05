@@ -4,7 +4,8 @@ Text pipeline for a narrative Unity game, from script to localized, tested build
 Ink dialogue with stable line keys, PO/XLIFF localization round-trip, TextMeshPro render validation,
 automated branch-coverage playthrough tests, and an offline AI translation QA tool.
 
-**Status:** pipeline ready, story in progress. See [docs/PLAN.md](docs/PLAN.md) for the roadmap and
+**Status:** pipeline ready, story in progress. See [docs/DESIGN.md](docs/DESIGN.md) for the design and its
+[decision records](docs/adr/README.md), [docs/PLAN.md](docs/PLAN.md) for the roadmap and
 [docs/WRITING.md](docs/WRITING.md) for the write → translate → check workflow.
 
 ## Pipeline
@@ -119,9 +120,9 @@ documentation under the author's direction; the author made the decisions and re
 The story and its translation are not machine-generated. The translation QA tool's model only reports problems;
 it never writes a translation.
 
-**Third-party parts**, each under its own license:
+**Third-party parts**, each under its own licence:
 
-| Part | Author | License |
+| Part | Author | Licence |
 |---|---|---|
 | [Ink](https://github.com/inkle/ink) and its [Unity integration](https://github.com/inkle/ink-unity-integration) | inkle | MIT |
 | Unity Localization, TextMeshPro, uGUI, Input System, Addressables | Unity Technologies | Unity Companion License |
@@ -130,7 +131,7 @@ it never writes a translation.
 
 The demo has no graphics or music beyond the font.
 
-## License
+## Licence
 
-Code: MIT, see [LICENSE](LICENSE). The story text's license will be decided when it is final.
-Third-party parts keep their own licenses (above).
+Code: MIT, see [LICENSE](LICENSE). The story text's licence will be decided when it is final.
+Third-party parts keep their own licences (above).
