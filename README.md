@@ -8,6 +8,8 @@ automated branch-coverage playthrough tests, and an offline AI translation QA to
 [decision records](docs/adr/README.md), [docs/PLAN.md](docs/PLAN.md) for the roadmap and
 [docs/WRITING.md](docs/WRITING.md) for the write → translate → check workflow.
 
+**Reviewers:** the Python part runs without Unity in a minute — see [Running tests locally](#running-tests-locally).
+
 ## Pipeline
 
 ```mermaid
@@ -80,11 +82,35 @@ uv run translation-qa check ../../localization/hu.po --llm ollama --model qwen3:
 
 ## Running tests locally
 
+### Without Unity
+
+Needs Python 3.11+ and [uv](https://docs.astral.sh/uv/); no account, no network after `uv` has installed the
+dependencies.
+
 ```bash
-unity test . --mode EditMode -o artifacts/EditMode.xml
-unity test . --mode PlayMode -o artifacts/PlayMode.xml
-cd tools/translation-qa && uv run pytest
+cd tools/translation-qa
+uv run pytest                                                                         # QA tool tests
+uv run translation-qa check ../../localization/hu.po --config ../../localization/qa/hu.toml   # rule checks on the real PO
 ```
+
+### With Unity
+
+Needs **Unity 6000.6.11f1** (the version in `ProjectSettings/ProjectVersion.txt`, installable from Unity Hub) and an
+activated **Unity licence** — the free Personal licence is enough. The first run imports the project and resolves the
+packages (including the Ink integration from GitHub), which takes several minutes. The standard Unity command line:
+
+```bash
+UNITY=~/Unity/Hub/Editor/6000.6.11f1/Editor/Unity   # Linux; macOS: /Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/MacOS/Unity
+                                                    # Windows: "C:\Program Files\Unity\Hub\Editor\6000.6.11f1\Editor\Unity.exe"
+"$UNITY" -batchmode -nographics -projectPath . -runTests -testPlatform EditMode -testResults artifacts/EditMode.xml -logFile -
+"$UNITY" -batchmode -nographics -projectPath . -runTests -testPlatform PlayMode -testResults artifacts/PlayMode.xml -logFile -
+```
+
+Exit code 0 means passed, 2 failed tests, 3 a run error; results are NUnit XML in `artifacts/`. Without `-nographics`
+(or under `xvfb-run` on a headless Linux box) the screenshot tests also run; with it they skip themselves. CI runs the
+same command through [`ci/unity-test.sh`](ci/unity-test.sh) in the GameCI image, which provides the `unity-editor`
+binary and `CI_PROJECT_DIR`; licence setup for CI is in [docs/CI.md](docs/CI.md). The pipeline steps in
+[Command line](#command-line) use the same binary with `-quit -executeMethod <method>`.
 
 ## Building the demo
 

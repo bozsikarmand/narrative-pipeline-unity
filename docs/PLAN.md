@@ -9,7 +9,7 @@ Status: 2026-12-03. Editor: **Unity 6.6.11f1** (not LTS). The project moves to *
 |---|---|---|
 | Ubuntu 26.04.1 LTS | Unity officially supports only 22.04/24.04 | If the Editor fails to start, fall back to an Ubuntu 24.04 distrobox |
 | Unity Hub | installed (`/usr/bin/unityhub`) | — |
-| Unity CLI 1.2.0 | installed (`~/.local/bin/unity`) | build, test and project creation from the command line |
+| Unity CLI 1.2.0 | installed (`~/.local/bin/unity`, author's machine only) | build, test and project creation from the command line; the README uses the standard `Unity -batchmode` command line instead |
 | Unity Editor 6000.6.11f1 | installed: Web, Linux IL2CPP, Windows Mono | — |
 | Licence | Unity Personal, active | stored separately as a CI secret for GameCI |
 | GPU: Radeon RX 5500 (Mesa) | fine | — |
