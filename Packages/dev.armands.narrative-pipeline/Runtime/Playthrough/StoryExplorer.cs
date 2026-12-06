@@ -91,6 +91,8 @@ namespace NarrativePipeline
         public List<StoryEnding> Endings { get; } = new List<StoryEnding>();
         public HashSet<string> VisitedLineKeys { get; } = new HashSet<string>(StringComparer.Ordinal);
         public HashSet<string> VisitedChoiceKeys { get; } = new HashSet<string>(StringComparer.Ordinal);
+        /// <summary>Scenes, the choices between them and the endings, as reached.</summary>
+        public StoryMap Map { get; } = new StoryMap();
         /// <summary>Complete playthroughs (start to an ending).</summary>
         public int Playthroughs { get; internal set; }
         public int ChoicePoints { get; internal set; }
@@ -137,8 +139,9 @@ namespace NarrativePipeline
             story.onError += run.OnInkError;
             try
             {
-                run.Visit(0, null, null);
+                run.Visit(0, null, null, default);
                 run.ReportChoicePointsWithoutEnding();
+                run.Report.Map.ResolveConditions();
             }
             finally { story.onError -= run.OnInkError; }
             run.Report.Endings.Sort((a, b) => string.CompareOrdinal(a.Name, b.Name));
@@ -181,8 +184,9 @@ namespace NarrativePipeline
             /// <summary>
             /// Plays from the current state to the next choice point or the end, then branches. Returns the graph node
             /// reached: a state key, <see cref="EndNode"/>, <see cref="DeadNode"/>, or null when exploration stopped.
+            /// <paramref name="via"/> is the last choice made that has not yet led to another scene or an ending.
             /// </summary>
-            public string Visit(int depth, string lastKey, string endingName)
+            public string Visit(int depth, string lastKey, string endingName, (string key, string text) via)
             {
                 bool failed = false;
                 while (session.CanContinue)
@@ -190,7 +194,7 @@ namespace NarrativePipeline
                     DialogueLine line;
                     try { line = session.Continue(); }
                     catch (Exception e) { Issue(PlaythroughIssueKind.StoryError, lastKey, e.Message); failed = true; break; }
-                    Process(line, ref lastKey, ref endingName);
+                    Process(line, ref lastKey, ref endingName, ref via);
                     // Errors raised while producing this line (e.g. running out of content right after it) belong to it.
                     if (FlushInkErrors(lastKey)) { failed = true; break; }
                 }
@@ -202,6 +206,7 @@ namespace NarrativePipeline
                     if (FlushInkErrors(lastKey)) return DeadNode;
                     Report.Playthroughs++;
                     string name = endingName ?? lastKey ?? "(start)";
+                    Report.Map.AddEnding(LineTags.SceneOf(lastKey), name, via.key, via.text, Variables());
                     var ending = Report.Endings.FirstOrDefault(e => e.Name == name);
                     if (ending == null) Report.Endings.Add(ending = new StoryEnding(name, ctx.PathString));
                     else if (ctx.path.Count < CountSteps(ending.ExamplePath)) ending.ExamplePath = ctx.PathString;
@@ -244,7 +249,7 @@ namespace NarrativePipeline
                     session.LoadState(saved);
                     ctx.path.Add(c.Key ?? $"#{c.Index}:{c.Text}");
                     session.Choose(c.Index);
-                    string reached = Visit(depth + 1, lastKey, endingName);
+                    string reached = Visit(depth + 1, lastKey, endingName, (c.Key, c.Text));
                     ctx.path.RemoveAt(ctx.path.Count - 1);
                     next.Add(reached ?? EndNode); // unknown (limit hit) is not blamed on this choice point
                 }
@@ -274,7 +279,7 @@ namespace NarrativePipeline
                 }
             }
 
-            void Process(DialogueLine line, ref string lastKey, ref string endingName)
+            void Process(DialogueLine line, ref string lastKey, ref string endingName, ref (string key, string text) via)
             {
                 if (line.IsEmpty && line.Tags.Raw.Count == 0) return; // blank output, e.g. after a choice
                 if (line.Tags.Has(EndingTag)) endingName = line.Tags.Get(EndingTag);
@@ -285,7 +290,17 @@ namespace NarrativePipeline
                 }
                 if (line.KeyIssue != NarrativePipeline.KeyIssue.None)
                     Issue(PlaythroughIssueKind.KeyIssue, line.Key, $"{line.KeyIssue} key on \"{line.Text}\"");
-                if (line.Key != null) { Report.VisitedLineKeys.Add(line.Key); lastKey = line.Key; }
+                if (line.Key != null)
+                {
+                    Report.VisitedLineKeys.Add(line.Key);
+                    string from = LineTags.SceneOf(lastKey);
+                    if (lastKey == null || from != line.Scene)
+                    {
+                        Report.Map.AddMove(from, line.Scene, via.key, via.text, Variables());
+                        via = default;
+                    }
+                    lastKey = line.Key;
+                }
                 o.OnLine?.Invoke(line, ctx);
             }
 
@@ -305,6 +320,26 @@ namespace NarrativePipeline
                 }
                 inkErrors.Clear();
                 return error;
+            }
+
+            Dictionary<string, string> Variables()
+            {
+                var vars = new Dictionary<string, string>(StringComparer.Ordinal);
+                var state = session.Story.variablesState;
+                foreach (string name in state) vars[name] = FormatValue(state[name]);
+                return vars;
+            }
+
+            static string FormatValue(object value)
+            {
+                switch (value)
+                {
+                    case null: return "null";
+                    case bool b: return b ? "true" : "false";
+                    case string s: return "\"" + s + "\"";
+                    case IFormattable f: return f.ToString(null, System.Globalization.CultureInfo.InvariantCulture);
+                    default: return value.ToString();
+                }
             }
 
             static int CountSteps(string path) => path.Length == 0 ? 0 : path.Split(new[] { " > " }, StringSplitOptions.None).Length;

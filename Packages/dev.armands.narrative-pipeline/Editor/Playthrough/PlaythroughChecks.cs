@@ -185,6 +185,9 @@ namespace NarrativePipeline.Editor
                 sb.Append($"\n## {kv.Key}\n\n{s.Playthroughs} playthrough(s), {s.ChoicePoints} choice point(s), ")
                   .Append($"{s.VisitedLineKeys.Count} line(s) and {s.VisitedChoiceKeys.Count} choice(s) reached.\n\n| Ending | Playthroughs | Shortest path |\n|---|---|---|\n");
                 foreach (var e in s.Endings) sb.Append($"| {e.Name} | {e.Playthroughs} | {(e.ExamplePath.Length == 0 ? "(no choices)" : e.ExamplePath)} |\n");
+                if (s.Map.Transitions.Count > 0)
+                    sb.Append("\nScenes, the choices between them and the endings, as reached:\n\n```mermaid\n")
+                      .Append(s.Map.ToMermaid()).Append("```\n");
             }
             if (r.Errors.Count > 0) { sb.Append("\n## Errors\n\n"); foreach (var e in r.Errors) sb.Append("- ").Append(e).Append('\n'); }
             if (r.Warnings.Count > 0) { sb.Append("\n## Warnings\n\n"); foreach (var w in r.Warnings) sb.Append("- ").Append(w).Append('\n'); }

@@ -43,6 +43,53 @@ You stand up. #id:up_001
         }
 
         [Test]
+        public void MapsScenesChoicesAndEndings()
+        {
+            var map = Explore(TwoEndings).Map;
+            Assert.That(map.Scenes, Is.EqualTo(new[] { "intro", "up", "door" }));
+            Assert.That(map.Endings, Is.EquivalentTo(new[] { "lazy", "out" }));
+            Assert.That(map.Transitions.Select(t => $"{t.From}>{t.To}{(t.IsEnding ? "!" : "")}:{t.ChoiceKey}"), Is.EquivalentTo(new[]
+            {
+                ">intro:", "intro>up:intro_002", "up>door:up_002", "up>door:up_003", "door>out!:", "intro>lazy!:intro_003",
+            }));
+
+            string mermaid = map.ToMermaid();
+            StringAssert.StartsWith("flowchart TD\n", mermaid);
+            StringAssert.Contains("start --> s_intro\n", mermaid);
+            StringAssert.Contains("s_intro -->|\"Get up\"| s_up\n", mermaid);
+            StringAssert.Contains("s_intro -->|\"Sleep\"| e_lazy\n", mermaid);
+            StringAssert.Contains("e_lazy([\"ending: lazy\"])\n", mermaid);
+        }
+
+        [Test]
+        public void MapLabelsEndingsChosenByAnEarlierChoiceWithTheirVariables()
+        {
+            var map = Explore(@"VAR met = false
+-> a
+== a ==
+Hi. #id:a_001
+* [Wave #id:a_002]
+  ~ met = true
+  -> b
+* [Ignore #id:a_003] -> b
+== b ==
+Later. #id:b_001
+{ met:
+  Friends. #id:b_002 #ending:friends
+- else:
+  Strangers. #id:b_003 #ending:strangers
+}
+-> END
+").Map;
+            var endings = map.Transitions.Where(t => t.IsEnding).ToDictionary(t => t.To);
+            Assert.That(endings["friends"].Conditions, Is.EqualTo(new[] { "met = true" }));
+            Assert.That(endings["strangers"].Conditions, Is.EqualTo(new[] { "met = false" }));
+            Assert.That(map.Transitions.Where(t => !t.IsEnding).SelectMany(t => t.Conditions), Is.Empty,
+                "moves after different choices need no condition");
+            StringAssert.Contains("s_b -->|\"if met = true\"| e_friends\n", map.ToMermaid());
+        }
+
+        [Test]
         public void ObserversSeeLiveVariables()
         {
             var seen = new List<string>();

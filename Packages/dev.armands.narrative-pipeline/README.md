@@ -101,7 +101,7 @@ shortest path. Loops are detected by a state key (offered choices + global varia
 3. Localizes every line and choice it reaches into every table of the String Table collection, with the real variable
    values filled in.
 4. Render-checks all of them.
-5. Writes `artifacts/playthrough.md`, plus `artifacts/screenshots/<locale>/<key>.png` for lines tagged `#screenshot`.
+5. Writes `artifacts/playthrough.md` (endings, shortest paths and a Mermaid map of scenes, choices and endings), plus `artifacts/screenshots/<locale>/<key>.png` for lines tagged `#screenshot`.
 
 Screenshots need a graphics device: under `-nographics` they are skipped with a warning. Use a virtual display
 (`xvfb-run`) in CI to get them.
