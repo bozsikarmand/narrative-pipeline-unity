@@ -74,8 +74,10 @@ def evaluate(items: list[GoldenItem], config: QaConfig, client: ChatClient | Non
             found += run_model(round_, config, client)
         categories += f.MODEL
     predicted: dict[str, set[str]] = {}
+    messages: dict[tuple[str, str], str] = {}
     for x in found:
         predicted.setdefault(x.key, set()).add(x.category)
+        messages.setdefault((x.key, x.category), x.message)
 
     metrics = {}
     for c in categories:
@@ -87,6 +89,15 @@ def evaluate(items: list[GoldenItem], config: QaConfig, client: ChatClient | Non
             "precision": round(tp / (tp + fp), 3) if tp + fp else None,
             "recall": round(tp / (tp + fn), 3) if tp + fn else None,
         }
+    mistakes = []  # per line, so a weak category can be traced to the model or to the set
+    for i in items:
+        got = predicted.get(i.entry.key, set())
+        for c in categories:
+            if (c in got) != (c in i.labels):
+                mistakes.append({"id": i.entry.key, "category": c,
+                                 "kind": "missed" if c in i.labels else "false_alarm",
+                                 "translation": i.entry.translation,
+                                 "message": messages.get((i.entry.key, c), "")})
     clean = [i for i in items if not i.labels]
     return {
         "items": len(items),
@@ -94,6 +105,7 @@ def evaluate(items: list[GoldenItem], config: QaConfig, client: ChatClient | Non
         "clean_items_flagged": sum(bool(predicted.get(i.entry.key, set()) & set(categories)) for i in clean),
         "skipped_categories": [c for c in f.ALL if c not in categories],
         "categories": metrics,
+        "mistakes": mistakes,
     }
 
 

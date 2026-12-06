@@ -97,3 +97,10 @@ def test_register_lookup_order():
     assert config.expected_register("guard", "office") == "formal"
     assert config.expected_register("guard", "platform") == "informal"
     assert config.expected_register("someone", "x") == "informal"
+
+
+def test_register_key_overrides_scene():
+    config = parse_config({"register": {"scenes": {"caller@request": "informal"}, "keys": {"request_011": "formal"}}})
+    assert config.expected_register("caller", "request", "request_011") == "formal"
+    assert config.expected_register("caller", "request", "request_001") == "informal"
+    assert config.expected_register("caller", "request", "request_011#tv") == "formal"  # golden-set variant

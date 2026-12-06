@@ -37,6 +37,9 @@ def test_model_eval_counts_misses_and_false_alarms():
     client = FakeClient(json.dumps([{"id": n, "address": "informal"} for n in range(1, spoken + 1)]))
     cats = evaluate(items, load_config(FIXTURES / "qa.toml"), client)["categories"]
     assert cats[f.ADDRESS] == {"labelled": 1, "tp": 0, "fp": 0, "fn": 1, "precision": None, "recall": 0.0}
+    result = evaluate(items, load_config(FIXTURES / "qa.toml"), client)
+    assert {"id": "p5#tv", "category": f.ADDRESS, "kind": "missed"}.items() <= next(
+        m for m in result["mistakes"] if m["category"] == f.ADDRESS).items()
 
 
 def test_golden_rejects_unknown_labels_and_duplicate_ids(tmp_path):

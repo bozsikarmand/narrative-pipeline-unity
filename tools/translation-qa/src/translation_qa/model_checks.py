@@ -91,7 +91,7 @@ def check_address(entries: list[PoEntry], config: QaConfig, client: ChatClient) 
         if label == "none":
             continue
         e = by_key[key]
-        expected = config.expected_register(e.speaker, e.scene) if config.has_register else usual.get(e.speaker, "")
+        expected = config.expected_register(e.speaker, e.scene, e.key) if config.has_register else usual.get(e.speaker, "")
         if expected and label != expected:
             why = "configured" if config.has_register else "the speaker's usual form"
             out.append(f.Finding(key, f.ADDRESS, f.ERROR,

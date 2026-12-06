@@ -70,6 +70,7 @@ note = "Not 'hősugárzó'."
 default = "informal"               # the narrator speaks to the player
 speakers = { caller = "informal" }
 scenes = { "caller@wrong_number" = "formal" }   # speaker@scene overrides speaker
+keys = { request_011 = "formal" }  # one line overrides everything (same text, two branches)
 ```
 
 ## Measuring the checks
@@ -82,11 +83,12 @@ reports precision and recall per category. Each line of the set is one translati
 ```
 
 `labels` lists every problem the line has; an empty list marks a correct translation, which measures false
-alarms. Optional fields: `type` (`"choice"`), `max_length`.
+alarms. An id of the form `key#variant` counts as `key` for a per-key register. Optional fields: `type` (`"choice"`), `max_length`.
 
 The model checks see up to 12 lines of a scene per request. A golden set holds a correct line and its broken
 variants side by side, and in one request a model would compare them with each other instead of with the source,
-so `eval` sends the n-th variant of every line in the n-th round.
+so `eval` sends the n-th variant of every line in the n-th round. The `--json` report also lists every missed
+problem and false alarm per line (`mistakes`).
 
 ## Tests
 
