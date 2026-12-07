@@ -16,6 +16,8 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Protocol
 
+from . import __version__
+
 PRESETS = {
     "ollama": {"base_url": "http://localhost:11434/v1", "key_env": ""},
     "groq": {"base_url": "https://api.groq.com/openai/v1", "key_env": "GROQ_API_KEY"},
@@ -80,7 +82,8 @@ class OpenAICompatibleClient:
         if self.reasoning_effort:
             payload["reasoning_effort"] = self.reasoning_effort
         body = json.dumps(payload).encode()
-        headers = {"Content-Type": "application/json"}
+        # Groq sits behind Cloudflare, which refuses Python's default User-Agent (HTTP 403, error code 1010).
+        headers = {"Content-Type": "application/json", "User-Agent": f"translation-qa/{__version__}"}
         if self.api_key:
             headers["Authorization"] = f"Bearer {self.api_key}"
         request = urllib.request.Request(f"{self.base_url}/chat/completions", body, headers)
