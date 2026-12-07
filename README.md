@@ -139,12 +139,14 @@ translation are final; the current test fixture has too few lines to give meanin
 ## Own work and third-party parts
 
 **Author's own work:** the design of the pipeline, the package and the demo code, the tests, the CI setup, the
-translation QA tool, the story text and its Hungarian translation.
+translation QA and story generator tools, the edits to the demo story and its Hungarian translation.
 
 **AI assistance:** the project was built with an AI coding assistant (Claude Code), which wrote code, tests and
 documentation under the author's direction; the author made the decisions and reviewed and tested the result.
-The story and its translation are not machine-generated. The translation QA tool's model only reports problems;
-it never writes a translation.
+The demo story, *The Sunday Caller*, was also drafted with the assistant under the author's direction, then edited
+by the author. The translation QA tool's model only reports problems; it never writes a translation. The story
+generator ([tools/story-gen](tools/story-gen)) makes a model's part explicit: a generated story records the model,
+the brief and the date in its header ([ADR 0010](docs/adr/0010-story-generator-gated-by-the-pipeline.md)).
 
 **Third-party parts**, each under its own licence:
 
