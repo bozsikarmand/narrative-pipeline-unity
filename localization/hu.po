@@ -16,7 +16,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:11
 msgctxt "ferry_start_001"
 msgid "You step onto the ferry, the lake a black sheet beneath the moon."
-msgstr ""
+msgstr "Fellépsz a kompra. A tó fekete lepelként terül el a hold alatt."
 
 #. speaker: narrator
 #. scene: ferry_start
@@ -24,7 +24,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:12
 msgctxt "ferry_start_002"
 msgid "The old ferryman nods once, his lantern casting a thin circle of light on the deck."
-msgstr ""
+msgstr "Az öreg révész egyszer biccent, a lámpása vékony fénykört vet a fedélzetre."
 
 #. speaker: ferryman
 #. scene: ferry_start
@@ -32,7 +32,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:13
 msgctxt "ferry_start_003"
 msgid "All aboard, mind the rail."
-msgstr ""
+msgstr "Beszállás, vigyázzanak a korlátra."
 
 #. speaker: narrator
 #. scene: ferry_start
@@ -40,7 +40,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:14
 msgctxt "ferry_start_004"
 msgid "A young woman with a heavy suitcase finds the seat opposite you, her shoulders tense."
-msgstr ""
+msgstr "Egy fiatal nő nehéz bőrönddel leül a veled szemközti helyre. A válla feszült."
 
 #. speaker: passenger
 #. scene: ferry_start
@@ -48,7 +48,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:15
 msgctxt "ferry_start_005"
 msgid "Thank you, I hope the water stays calm."
-msgstr ""
+msgstr "Köszönöm. Remélem, nyugodt marad a víz."
 
 #. speaker: narrator
 #. scene: ferry_start
@@ -56,7 +56,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:16
 msgctxt "ferry_start_006"
 msgid "The ferry pulls away, the engine humming low as the shore fades into darkness."
-msgstr ""
+msgstr "A komp elindul, a motor mélyen zúg, a part lassan beleolvad a sötétbe."
 
 #. speaker: narrator
 #. scene: ferry_cross_halfway
@@ -64,7 +64,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:20
 msgctxt "ferry_cross_halfway_001"
 msgid "Halfway across the lake the engine shudders and then falls silent."
-msgstr ""
+msgstr "A tó közepén a motor megrázkódik, aztán elhallgat."
 
 #. speaker: narrator
 #. scene: ferry_cross_halfway
@@ -72,7 +72,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:21
 msgctxt "ferry_cross_halfway_002"
 msgid "The ferry drifts, a black void surrounding you, and the lanterns flicker weakly."
-msgstr ""
+msgstr "A komp sodródik, körülötted fekete üresség, a lámpák erőtlenül pislákolnak."
 
 #. speaker: ferryman
 #. scene: ferry_cross_halfway
@@ -80,7 +80,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:22
 msgctxt "ferry_cross_halfway_003"
 msgid "Seems we've lost power, hold steady."
-msgstr ""
+msgstr "Úgy tűnik, elment az áram. Kapaszkodjanak meg."
 
 #. speaker: passenger
 #. scene: ferry_cross_halfway
@@ -88,7 +88,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:23
 msgctxt "ferry_cross_halfway_004"
 msgid "The water feels colder now."
-msgstr ""
+msgstr "Mintha hidegebb lenne most a víz."
 
 #. speaker: narrator
 #. scene: ferry_cross_halfway
@@ -96,7 +96,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:24
 msgctxt "ferry_cross_halfway_005"
 msgid "A thin mist rises from the lake, wrapping the deck in a hushed veil."
-msgstr ""
+msgstr "Vékony köd száll fel a tóról, és néma fátyolba burkolja a fedélzetet."
 
 #. speaker: narrator
 #. scene: ferry_cross_halfway
@@ -104,7 +104,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:25
 msgctxt "ferry_cross_halfway_006"
 msgid "You hear the faint hum of the radio as it comes to life on its own."
-msgstr ""
+msgstr "Halkan felzúg a rádió: magától kapcsolt be."
 
 #. speaker: narrator
 #. scene: ferry_radio_message
@@ -112,7 +112,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:29
 msgctxt "ferry_radio_message_001"
 msgid "A thin crackle erupts from the old radio, filling the cold air with static."
-msgstr ""
+msgstr "Az öreg rádióból vékony recsegés tör elő, és sistergés tölti be a hideg levegőt."
 
 #. speaker: narrator
 #. scene: ferry_radio_message
@@ -120,7 +120,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:30
 msgctxt "ferry_radio_message_002"
 msgid "Through the hiss, a voice falters, distorted but urgent, repeating a name."
-msgstr ""
+msgstr "A zúgáson át egy hang szól, akadozva, torzan, de sürgetően, és egy nevet ismételget."
 
 #. speaker: narrator
 #. scene: ferry_radio_message
@@ -128,7 +128,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:31
 msgctxt "ferry_radio_message_003"
 msgid "\"...Elena... don't open the suitcase...\" the words loop, as if meant for someone aboard."
-msgstr ""
+msgstr "„...Elena... ne nyisd ki a bőröndöt...” A szavak újra és újra visszatérnek, mintha valakinek szólnának a fedélzeten."
 
 #. speaker: passenger
 #. scene: ferry_radio_message
@@ -136,7 +136,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:32
 msgctxt "ferry_radio_message_004"
 msgid "I won't open it, I promise."
-msgstr ""
+msgstr "Nem nyitom ki, ígérem."
 
 #. speaker: narrator
 #. scene: ferry_radio_message
@@ -144,7 +144,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:33
 msgctxt "ferry_radio_message_005"
 msgid "The lantern flickers, casting long shadows over the deck."
-msgstr ""
+msgstr "A lámpás megrebben, hosszú árnyékokat vet a fedélzetre."
 
 #. type: choice
 #. scene: ferry_radio_message
@@ -153,7 +153,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:34
 msgctxt "ferry_radio_message_006"
 msgid "Listen closely"
-msgstr ""
+msgstr "Figyelmesen hallgatom"
 
 #. type: choice
 #. scene: ferry_radio_message
@@ -162,7 +162,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:36
 msgctxt "ferry_radio_message_007"
 msgid "Ignore the static"
-msgstr ""
+msgstr "Nem törődöm a sistergéssel"
 
 #. speaker: narrator
 #. scene: ferry_listen
@@ -170,7 +170,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:40
 msgctxt "ferry_listen_001"
 msgid "The static crackles louder, a harsh hiss that rattles the cabin."
-msgstr ""
+msgstr "A sistergés felerősödik, éles zúgása megrázza a kabint."
 
 #. speaker: passenger
 #. scene: ferry_listen
@@ -178,7 +178,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:41
 msgctxt "ferry_listen_002"
 msgid "I won't let it out."
-msgstr ""
+msgstr "Nem engedem ki."
 
 #. speaker: narrator
 #. scene: ferry_listen
@@ -186,7 +186,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:42
 msgctxt "ferry_listen_003"
 msgid "A cold wind howls over the water, and the deck wood moans beneath your feet."
-msgstr ""
+msgstr "Hideg szél süvít végig a vízen, a fedélzet deszkái nyögnek a lábad alatt."
 
 #. speaker: ferryman
 #. scene: ferry_listen
@@ -194,7 +194,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:43
 msgctxt "ferry_listen_004"
 msgid "Do not touch the suitcase."
-msgstr ""
+msgstr "Ne nyúljon a bőröndhöz."
 
 #. speaker: narrator
 #. scene: ferry_listen
@@ -202,7 +202,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:44
 msgctxt "ferry_listen_005"
 msgid "The lake presses close, the ferry's hull creaking in the night."
-msgstr ""
+msgstr "A tó egészen közel nyomul, a komp teste recseg az éjszakában."
 
 #. type: choice
 #. scene: ferry_listen
@@ -211,7 +211,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:45
 msgctxt "ferry_listen_006"
 msgid "Ask her about the suitcase"
-msgstr ""
+msgstr "Megkérdezem a bőröndről"
 
 #. type: choice
 #. scene: ferry_listen
@@ -220,7 +220,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:47
 msgctxt "ferry_listen_007"
 msgid "Stay silent"
-msgstr ""
+msgstr "Csendben maradok"
 
 #. speaker: narrator
 #. scene: ferry_ignore
@@ -228,7 +228,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:51
 msgctxt "ferry_ignore_001"
 msgid "You turn away from the radio, the static fading into the night."
-msgstr ""
+msgstr "Elfordulsz a rádiótól, a sistergés elhal az éjszakában."
 
 #. speaker: ferryman
 #. scene: ferry_ignore
@@ -236,7 +236,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:52
 msgctxt "ferry_ignore_002"
 msgid "Do you need any assistance, traveler?"
-msgstr ""
+msgstr "Szüksége van segítségre, utazó?"
 
 #. speaker: narrator
 #. scene: ferry_ignore
@@ -244,7 +244,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:53
 msgctxt "ferry_ignore_003"
 msgid "The old man's lantern swings, casting long shadows that dance over the water."
-msgstr ""
+msgstr "Az öreg lámpása meglendül, hosszú árnyékai táncolnak a vízen."
 
 #. speaker: ferryman
 #. scene: ferry_ignore
@@ -252,7 +252,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:54
 msgctxt "ferry_ignore_004"
 msgid "Hold steady, the engine is coughing back to life."
-msgstr ""
+msgstr "Kapaszkodjanak meg, a motor köhögve újraéled."
 
 #. speaker: narrator
 #. scene: ferry_ignore
@@ -260,7 +260,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:55
 msgctxt "ferry_ignore_005"
 msgid "A low rumble spreads through the hull as the propeller turns again."
-msgstr ""
+msgstr "Mély dübörgés fut végig a hajótesten, ahogy a hajócsavar újra forogni kezd."
 
 #. speaker: passenger
 #. scene: ferry_ignore
@@ -268,7 +268,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:56
 msgctxt "ferry_ignore_006"
 msgid "Thank you, I think we’ll be all right."
-msgstr ""
+msgstr "Köszönöm. Azt hiszem, nem lesz semmi baj."
 
 #. speaker: narrator
 #. scene: ferry_ignore
@@ -276,7 +276,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:57
 msgctxt "ferry_ignore_007"
 msgid "The ferry glides forward, the lake swallowing the darkness behind you."
-msgstr ""
+msgstr "A komp tovasiklik, a tó elnyeli mögötted a sötétséget."
 
 #. speaker: passenger
 #. scene: ferry_ask_suitcase
@@ -284,7 +284,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:61
 msgctxt "ferry_ask_suitcase_001"
 msgid "It’s a memory I’m not ready to carry, hidden in this weight."
-msgstr ""
+msgstr "Egy emlék, amit még nem tudok cipelni. Ebben a súlyban rejtőzik."
 
 #. speaker: narrator
 #. scene: ferry_ask_suitcase
@@ -292,7 +292,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:62
 msgctxt "ferry_ask_suitcase_002"
 msgid "You feel the cold air tighten around the ferry as the lake swallows the horizon."
-msgstr ""
+msgstr "Érzed, ahogy a hideg levegő egyre szorosabban öleli körül a kompot, a tó pedig elnyeli a láthatárt."
 
 #. speaker: passenger
 #. scene: ferry_ask_suitcase
@@ -300,7 +300,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:63
 msgctxt "ferry_ask_suitcase_003"
 msgid "Leave it locked, let the darkness keep its secret."
-msgstr ""
+msgstr "Maradjon zárva. Hadd őrizze a sötétség a titkát."
 
 #. speaker: narrator
 #. scene: ferry_ask_suitcase
@@ -308,7 +308,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:64
 msgctxt "ferry_ask_suitcase_004"
 msgid "The ferryman watches the water, his eyes reflecting the moonlit waves."
-msgstr ""
+msgstr "A révész a vizet figyeli, a szemében a holdfényes hullámok tükröződnek."
 
 #. speaker: narrator
 #. scene: ferry_ask_suitcase
@@ -316,7 +316,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:65
 msgctxt "ferry_ask_suitcase_005"
 msgid "Silence settles, and the night closes over the ferry, quiet and resigned."
-msgstr ""
+msgstr "Leszáll a csend, és az éjszaka némán, beletörődve zárul össze a komp fölött."
 
 #. speaker: narrator
 #. scene: ferry_stay_silent
@@ -324,7 +324,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:69
 msgctxt "ferry_stay_silent_001"
 msgid "The radio clicks on briefly, a single note echoing through the cabin."
-msgstr ""
+msgstr "A rádió egy pillanatra bekapcsol, egyetlen hang visszhangzik a kabinban."
 
 #. speaker: ferryman
 #. scene: ferry_stay_silent
@@ -332,7 +332,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:70
 msgctxt "ferry_stay_silent_002"
 msgid "Engine's back, hold fast."
-msgstr ""
+msgstr "Újra megy a motor, kapaszkodjanak."
 
 #. speaker: narrator
 #. scene: ferry_stay_silent
@@ -340,7 +340,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:71
 msgctxt "ferry_stay_silent_003"
 msgid "A low hum spreads, pushing the darkness back toward the lake."
-msgstr ""
+msgstr "Halk zúgás terjed szét, és visszaszorítja a sötétséget a tó felé."
 
 #. speaker: passenger
 #. scene: ferry_stay_silent
@@ -348,7 +348,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:72
 msgctxt "ferry_stay_silent_004"
 msgid "I... I thought it would never stop."
-msgstr ""
+msgstr "Azt... azt hittem, sosem hallgat el."
 
 #. speaker: narrator
 #. scene: ferry_stay_silent
@@ -356,7 +356,7 @@ msgstr ""
 #: Assets/Demo/Story/night_ferry.ink:73
 msgctxt "ferry_stay_silent_005"
 msgid "The ferry lurches forward, lights steadier now, and the night fades behind you."
-msgstr ""
+msgstr "A komp meglódul, a lámpák már nyugodtabban égnek, és az éjszaka elmarad mögötted."
 
 #. speaker: narrator
 #. scene: ring

@@ -86,7 +86,9 @@ def item(e, id_: str, translation: str, labels: list[str]) -> dict:
 def main() -> None:
     entries = {e.key: e for e in read_po(HERE.parent / "hu.po").entries}
     # An untranslated entry is not a correct translation: the catalog may hold lines still waiting for one.
-    translated = [e for e in entries.values() if e.translation]
+    # Night Ferry (ferry_ keys) has a draft translation by the AI assistant that nobody has reviewed yet: it is not
+    # a reference, so it stays out of the set.
+    translated = [e for e in entries.values() if e.translation and not e.key.startswith("ferry_")]
     rows = [item(e, e.key, e.translation, []) for e in translated]
     for key, tag, translation, labels in VARIANTS:
         e = entries[key]

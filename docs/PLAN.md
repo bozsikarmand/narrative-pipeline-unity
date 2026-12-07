@@ -249,15 +249,15 @@ Design and alternatives: [ADR 0010](adr/0010-story-generator-gated-by-the-pipeli
 3. ✅ Scene step: the model returns lines with a speaker as JSON; code renders Ink with `#speaker:`, `#ending:`,
    `#maxlen:`; keys left to the tagger.
 4. Checks without Unity: ✅ structure, length, sentence, repetition and speaker checks, a reviewer call, and a
-   repair loop that returns the problems to the model with a round limit. Still open: the Ink compile (inklecate or
-   batch-mode Unity).
+   repair loop that returns the problems to the model with a round limit; ✅ the finished story is compiled with
+   inklecate (a gate, not part of the repair loop: the model returns lines, not Ink).
 5. Originality: ✅ a stock-phrase list. Still open: exact-phrase web search for distinctive sentences.
 6. ✅ Provenance header in the `.ink` (generator version, model, brief hash, date, reviewer); answer cache.
 7. ✅ Tests with a fake model client, as in `translation-qa`; CI runs them without a model (`ci/story-gen.sh`).
 8. End to end: brief → story → tagger → export → Hungarian translation (✋) → checks → WebGL build.
    So far: *Night Ferry* (`openai/gpt-oss-120b` on Groq, `--knot-prefix ferry`) is the demo's second story, next to
-   *The Sunday Caller*, chosen from a story menu; keyed, exported, checked and played through. Hungarian translation
-   and the WebGL build are still open.
+   *The Sunday Caller*, chosen from a story menu; keyed, exported, compiled with inklecate, checked and played through, and
+   built for WebGL. Hungarian translation: a draft by the AI assistant (not reviewed, kept out of the golden set).
    README: what is generated, what is the author's, and the measured cost and time of a run.
 
 ## Open decisions
@@ -266,5 +266,5 @@ Design and alternatives: [ADR 0010](adr/0010-story-generator-gated-by-the-pipeli
 - Primary exchange format: PO (Poedit-friendly) recommended, XLIFF secondary.
 - WebGL demo location: itch.io or armands.dev.
 - Render pipeline: Built-in (simpler, smaller WebGL) recommended over URP.
-- Story generator (step 11): default model or service; Ink compiler outside Unity (inklecate) or batch-mode Unity.
+- Story generator (step 11): default model or service. Decided: inklecate compiles generated stories outside Unity.
   Decided: the generated story sits next to the demo story, chosen from a story menu.

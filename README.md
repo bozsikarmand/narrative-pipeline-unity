@@ -16,8 +16,7 @@ automated branch-coverage playthrough tests, and an offline AI translation QA to
 contrast and Hungarian, and the story continues in Hungarian](docs/images/demo.gif)
 
 Two short branching stories, chosen from a story menu and played with the keyboard: *The Sunday Caller*, in English
-and Hungarian, and *Night Ferry*, written by the story generator and not yet translated (in Hungarian its lines fall
-back to English). In the recording the settings menu changes the text size to 150%,
+and Hungarian, and *Night Ferry*, written by the story generator, also in both languages. In the recording the settings menu changes the text size to 150%,
 turns on high contrast and switches to Hungarian; the story continues from the same line in the new language.
 
 | Choices | Settings |
@@ -160,7 +159,7 @@ targets on demand (`.github/workflows/build.yml`).
 ## AI translation QA: measurements
 
 The checks are measured with `translation-qa eval` on a golden set (`localization/qa/hu.golden.jsonl`, built by
-`make_golden.py`): all 112 lines of the Hungarian translation as correct items, plus 43 deliberately broken variants,
+`make_golden.py`): all 112 lines of *The Sunday Caller*'s Hungarian translation as correct items, plus 43 deliberately broken variants,
 each labelled with the problem categories it should trigger. CI rebuilds the set, fails if it no longer matches
 `hu.po`, and measures the deterministic checks on it.
 
@@ -196,6 +195,8 @@ by the author. The translation QA tool's model only reports problems; it never w
 generator ([tools/story-gen](tools/story-gen)) makes a model's part explicit: a generated story records the model,
 the brief and the date in its header ([ADR 0010](docs/adr/0010-story-generator-gated-by-the-pipeline.md)). The
 demo's second story, *Night Ferry*, is such a generated story (`openai/gpt-oss-120b`, from the sample brief in `tools/story-gen/briefs/`).
+Its Hungarian translation was written by the AI coding assistant at the author's request and passes the
+pipeline's checks; it is not part of the QA golden set, which holds only the author's translation.
 
 **Third-party parts**, each under its own licence:
 

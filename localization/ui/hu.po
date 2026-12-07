@@ -113,7 +113,7 @@ msgstr "Másik történet"
 #: Assets/Demo/Story/night_ferry.ink:6
 msgctxt "story.title.night_ferry"
 msgid "Night Ferry"
-msgstr "Éjszakai komp (angol nyelvű)"
+msgstr "Éjszakai komp"
 
 #. scene: story
 #. Title of a story, shown in the story menu when there is more than one story.
