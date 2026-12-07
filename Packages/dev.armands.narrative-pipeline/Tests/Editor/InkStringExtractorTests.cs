@@ -65,5 +65,20 @@ namespace NarrativePipeline.Tests.Editor
             CollectionAssert.AreEqual(tagged.Keys, r.Strings.Select(s => s.Key));
             CollectionAssert.AreEqual(new[] { "One.", "Two", "Three.", "Four five", "Four six", "Seven.", "Eight." }, r.Strings.Select(s => s.Text));
         }
+
+        [Test]
+        public void ReadsTheTitleTagAboveTheFirstContentAsAUiString()
+        {
+            var r = InkStringExtractor.Extract(new[]
+            {
+                new InkSourceFile("Assets/Story/night-ferry.ink", "// header\n# title: Night Ferry\nVAR x = 1\n== a ==\nHi. #id:a_001\n-> END\n"),
+                new InkSourceFile("Assets/Story/late.ink", "== b ==\nHi. #id:b_001\n# title: Too late\n-> END\n"),
+            });
+            Assert.AreEqual(1, r.Titles.Count, "a title tag after content is not a global tag");
+            Assert.AreEqual(UiText.StoryTitleKey("night_ferry"), r.Titles[0].Key);
+            Assert.AreEqual("Night Ferry", r.Titles[0].Text);
+            Assert.AreEqual(2, r.Titles[0].SourceLine);
+            Assert.That(r.Strings.Select(s => s.Key), Has.None.StartsWith(UiText.StoryTitlePrefix), "titles are UI strings, not dialogue");
+        }
     }
 }

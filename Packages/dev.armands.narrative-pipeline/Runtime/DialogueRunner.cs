@@ -29,6 +29,13 @@ namespace NarrativePipeline
             set => compiledStory = value;
         }
 
+        /// <summary>Start the story in <c>Start()</c>. Off when a story menu chooses what to play.</summary>
+        public bool StartAutomatically
+        {
+            get => startAutomatically;
+            set => startAutomatically = value;
+        }
+
         void Start()
         {
             if (startAutomatically && compiledStory != null && Session == null)

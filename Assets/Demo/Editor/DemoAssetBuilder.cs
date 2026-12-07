@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using NarrativePipeline;
@@ -23,8 +24,19 @@ namespace NarrativePipelineDemo.Editor
         public const string PrefabPath = "Assets/Demo/UI/DialogueBox.prefab";
         public const string SettingsMenuPath = "Assets/Demo/UI/SettingsMenu.prefab";
         public const string BootScenePath = "Assets/Demo/Scenes/Boot.unity";
-        /// <summary>The compiled story; the Ink integration writes it next to the .ink file.</summary>
+        /// <summary>The main compiled story; the Ink integration writes it next to the .ink file.</summary>
         public const string StoryJsonPath = "Assets/Demo/Story/story.json";
+        /// <summary>Every compiled story here is in the story menu: the main story first, then by file name.</summary>
+        public const string StoryDirectory = "Assets/Demo/Story";
+
+        /// <summary>The demo's stories in menu order.</summary>
+        public static List<StoryOption> Stories() =>
+            (Directory.Exists(StoryDirectory) ? Directory.GetFiles(StoryDirectory, "*.json") : new string[0])
+                .Select(p => p.Replace('\\', '/'))
+                .OrderBy(p => p == StoryJsonPath ? 0 : 1).ThenBy(p => p, System.StringComparer.Ordinal)
+                .Select(p => new StoryOption(Path.GetFileNameWithoutExtension(p), AssetDatabase.LoadAssetAtPath<TextAsset>(p)))
+                .Where(s => s.CompiledStory != null)
+                .ToList();
         const string TmpEssentials = "Packages/com.unity.ugui/Package Resources/TMP Essential Resources.unitypackage";
 
 
@@ -128,9 +140,13 @@ namespace NarrativePipelineDemo.Editor
 
             var logic = new GameObject("Dialogue", typeof(DialogueRunner), typeof(DialoguePresenter), typeof(LocalizedDialogue));
             var runner = logic.GetComponent<DialogueRunner>();
-            runner.CompiledStory = AssetDatabase.LoadAssetAtPath<TextAsset>(StoryJsonPath);
+            var stories = Stories();
+            runner.CompiledStory = stories.Count > 0 ? stories[0].CompiledStory : null;
+            // With more than one story, the presenter's story menu chooses what to play.
+            runner.StartAutomatically = stories.Count < 2;
             var presenter = logic.GetComponent<DialoguePresenter>();
             presenter.Configure(runner, box, menu, menuButton, persist: true);
+            presenter.SetStories(stories);
             logic.GetComponent<LocalizedDialogue>().Configure(presenter, "Dialogue", "UI");
             foreach (var click in canvas.GetComponentsInChildren<ClickToAdvance>(true)) click.Presenter = presenter;
 

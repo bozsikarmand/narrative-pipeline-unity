@@ -26,6 +26,15 @@ You're late. #speaker:harbour_master #screenshot
 - **Length limit:** `#maxlen:<n>` on a line, or inside a choice's brackets, when its translation must stay short.
 - Follow the tagger's writing conventions in the package README (*Line keys*): one text per line, divert on its own line.
 
+**More than one story.** Every master `.ink` in `Assets/Demo/Story/` is a story of its own. With two or more, the demo
+opens with a story menu, and the end screen offers *Choose another story* next to *Play again*.
+
+- **Title:** a global tag above the first line of content, `# title: The Sunday Caller`. It is the story's name in the
+  menu and becomes a UI string, `story.title.<file name>`, so it is translated with the rest of the UI. A story
+  without one is listed by its file name.
+- **Knot names are project-wide:** line keys come from knot names, so two stories must not share a knot name. The
+  story generator's `--knot-prefix ferry` gives every knot of a generated story the same prefix (`ferry_start`).
+
 ## 2. Key
 
 *Add Missing Ink Line Keys* writes an `#id:<knot>_<nnn>` tag on every line and choice that has none.
@@ -35,7 +44,8 @@ Keys are never renumbered: rewriting a line keeps its key, so its translation is
 
 - *Compile Ink Stories* writes `story.json` next to the `.ink`. In the Editor the Ink package also does this on save,
   but batch mode needs the menu item.
-- *Tools → Narrative Pipeline Demo → Rebuild Demo Assets* points the Boot scene at `story.json`.
+- *Tools → Narrative Pipeline Demo → Rebuild Demo Assets* points the Boot scene at every compiled story,
+  `story.json` first.
 
 ## 4. Export for translation
 
@@ -44,7 +54,7 @@ Keys are never renumbered: rewriting a line keeps its key, so its translation is
 | Catalog | Template | Translation | Contents |
 |---|---|---|---|
 | Dialogue | `localization/dialogue.pot` | `localization/<lang>.po` | every line and choice |
-| UI | `localization/ui/ui.pot` | `localization/ui/<lang>.po` | settings menu, end screen, speaker names |
+| UI | `localization/ui/ui.pot` | `localization/ui/<lang>.po` | settings menu, story menu and titles, end screen, speaker names |
 
 A new language: `-executeMethod NarrativePipeline.Editor.LocalizationCommands.AddLanguageFromCommandLine -lang <code>`.
 This creates the locale, its String Tables and both empty `.po` files.

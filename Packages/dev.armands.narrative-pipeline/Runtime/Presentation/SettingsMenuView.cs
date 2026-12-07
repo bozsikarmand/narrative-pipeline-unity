@@ -127,6 +127,26 @@ namespace NarrativePipeline
                 var label = closeButton.GetComponentInChildren<TMP_Text>(true);
                 if (label) label.text = T("settings.close");
             }
+            LinkRows();
+        }
+
+        /// <summary>
+        /// Up and down move only between the menu's own rows. With automatic navigation the arrows can reach the
+        /// dialogue buttons behind the open menu (seen with the two-button end screen).
+        /// </summary>
+        void LinkRows()
+        {
+            var rows = new Selectable[] { speed, size, contrast, language, closeButton }
+                .Where(r => r && r.gameObject.activeSelf).ToList();
+            for (int i = 0; i < rows.Count; i++)
+            {
+                rows[i].navigation = new Navigation
+                {
+                    mode = Navigation.Mode.Explicit,
+                    selectOnUp = i > 0 ? rows[i - 1] : null,
+                    selectOnDown = i < rows.Count - 1 ? rows[i + 1] : null,
+                };
+            }
         }
 
         public void ApplyTheme(DialogueTheme theme)

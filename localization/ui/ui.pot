@@ -94,3 +94,50 @@ msgstr ""
 msgctxt "story.restart"
 msgid "Play again"
 msgstr ""
+
+#. scene: ui
+#. Shown above the list of stories when there is more than one.
+msgctxt "story.choose"
+msgid "Choose a story"
+msgstr ""
+
+#. scene: ui
+#. Button shown at the end when there is more than one story: back to the list.
+msgctxt "story.menu"
+msgid "Choose another story"
+msgstr ""
+
+#. scene: story
+#. Title of a story, shown in the story menu when there is more than one story.
+#: Assets/Demo/Story/night_ferry.ink:6
+msgctxt "story.title.night_ferry"
+msgid "Night Ferry"
+msgstr ""
+
+#. scene: story
+#. Title of a story, shown in the story menu when there is more than one story.
+#: Assets/Demo/Story/story.ink:3
+msgctxt "story.title.story"
+msgid "The Sunday Caller"
+msgstr ""
+
+#. scene: speaker
+#. Name of a character, shown above their lines (#speaker:caller). First line: "{caller_name}? {caller_name}, is that you?"
+#: Assets/Demo/Story/story.ink:52
+msgctxt "speaker.caller"
+msgid "Caller"
+msgstr ""
+
+#. scene: speaker
+#. Name of a character, shown above their lines (#speaker:ferryman). First line: "All aboard, mind the rail."
+#: Assets/Demo/Story/night_ferry.ink:13
+msgctxt "speaker.ferryman"
+msgid "Ferryman"
+msgstr ""
+
+#. scene: speaker
+#. Name of a character, shown above their lines (#speaker:passenger). First line: "Thank you, I hope the water stays calm."
+#: Assets/Demo/Story/night_ferry.ink:15
+msgctxt "speaker.passenger"
+msgid "Passenger"
+msgstr ""

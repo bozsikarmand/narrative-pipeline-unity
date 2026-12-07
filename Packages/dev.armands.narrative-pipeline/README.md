@@ -136,3 +136,10 @@ never disagree.
 - takes the menu texts, the end screen and the speakers' names from the `UI` table (`UiText` holds the English defaults).
 
 When the story ends, the box shows `story.end` and a *Play again* button (`story.restart`) that restarts the story.
+
+**Several stories.** Give the presenter a list of `StoryOption`s (an id and a compiled story) with `SetStories`, or in
+the Inspector. With two or more, the box opens with a story menu (`story.choose`, one button per story) instead of
+starting a story, and the end screen adds *Choose another story* (`story.menu`). The menu is the dialogue box itself,
+so it takes the same keyboard, controller, number-key and mouse input and the same theme. A story's title comes from
+its global `# title:` tag; the extractor exports it as the UI string `story.title.<id>`, where the id is the
+sanitized file name. Set `DialogueRunner.StartAutomatically` to false when the menu should start the story.

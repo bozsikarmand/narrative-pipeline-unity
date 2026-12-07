@@ -28,5 +28,14 @@ namespace NarrativePipeline.Tests.Editor
             StringAssert.Contains("msgctxt \"settings.speed.instant\"", pot);
             StringAssert.Contains("#. Text speed value: the whole line appears at once.", pot);
         }
+
+        [Test]
+        public void IncludesStoryTitles()
+        {
+            var extract = InkStringExtractor.Extract(new[] { new InkSourceFile("story.ink", "# title: The Caller\n== a ==\nHi. #id:a_001\n-> END") });
+            var title = UiStringCatalog.Build(extract.Strings, extract.Titles).Single(s => s.Key == "story.title.story");
+            Assert.AreEqual("The Caller", title.Text);
+            StringAssert.Contains("story menu", title.Note);
+        }
     }
 }

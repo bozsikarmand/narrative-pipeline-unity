@@ -79,14 +79,14 @@ namespace NarrativePipeline.Editor
         }
 
         /// <summary>The story catalog, and the UI catalog (menu texts, speaker names) unless disabled.</summary>
-        public static List<Catalog> Catalogs(LocalizationOptions o, List<SourceString> storyStrings)
+        public static List<Catalog> Catalogs(LocalizationOptions o, List<SourceString> storyStrings, List<SourceString> titles = null)
         {
             var list = new List<Catalog>
             {
                 new Catalog { Collection = o.Collection, TemplatePath = o.TemplatePath, PoDirectory = o.PoDirectory, Strings = storyStrings },
             };
             if (!string.IsNullOrEmpty(o.UiCollection))
-                list.Add(new Catalog { Collection = o.UiCollection, TemplatePath = o.UiTemplatePath, PoDirectory = o.UiPoDirectory, Strings = UiStringCatalog.Build(storyStrings) });
+                list.Add(new Catalog { Collection = o.UiCollection, TemplatePath = o.UiTemplatePath, PoDirectory = o.UiPoDirectory, Strings = UiStringCatalog.Build(storyStrings, titles) });
             return list;
         }
 
@@ -97,7 +97,7 @@ namespace NarrativePipeline.Editor
             r.Lines.AddRange(extract.Diagnostics.Select(d => d.ToString()));
             if (extract.HasErrors) { r.Failed = true; r.Lines.Add("Source has errors; nothing exported."); return r; }
 
-            foreach (var c in Catalogs(o, extract.Strings))
+            foreach (var c in Catalogs(o, extract.Strings, extract.Titles))
             {
                 var template = PoCatalog.BuildTemplate(c.Strings);
                 r.Lines.Add($"{c.Strings.Count} string(s) in {c.TemplatePath}");
@@ -133,7 +133,7 @@ namespace NarrativePipeline.Editor
             if (string.IsNullOrWhiteSpace(lang)) { r.Failed = true; r.Lines.Add("error: give a language code, e.g. -lang hu"); return r; }
             var extract = InkStringExtractor.Extract(ReadInk(o.InkRoot));
             if (extract.HasErrors) { r.Failed = true; r.Lines.AddRange(extract.Diagnostics.Select(d => d.ToString())); return r; }
-            foreach (var c in Catalogs(o, extract.Strings))
+            foreach (var c in Catalogs(o, extract.Strings, extract.Titles))
             {
                 string path = Path.Combine(c.PoDirectory, lang + ".po").Replace('\\', '/');
                 if (File.Exists(path)) { r.Lines.Add($"{path} exists"); continue; }
@@ -166,7 +166,7 @@ namespace NarrativePipeline.Editor
 
             LocalizationProject.EnsureSettings(o.TablesDirectory);
             var sourceLocale = LocalizationProject.EnsureLocale(o.SourceLocale, o.TablesDirectory + "/Locales");
-            foreach (var c in Catalogs(o, extract.Strings))
+            foreach (var c in Catalogs(o, extract.Strings, extract.Titles))
             {
                 var collection = LocalizationProject.EnsureCollection(c.Collection, o.TablesDirectory + "/Tables");
                 var sourceTable = LocalizationProject.EnsureTable(collection, sourceLocale);

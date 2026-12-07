@@ -191,5 +191,63 @@ Nobody minds. #id:sleep_002
             yield return Tap(keyboard.spaceKey);
             Assert.AreEqual("sleep_002", presenter.CurrentLine.Key, "with instant text one press shows the next line");
         }
+
+        const string SecondStory = @"# title: The Other Story
+-> other
+== other ==
+Another morning. #id:other_001
+-> END
+";
+
+        string Compile(string source)
+        {
+            var errors = new List<string>();
+            var story = new Ink.Compiler(source, new Ink.Compiler.Options
+            {
+                errorHandler = (m, t) => { if (t == Ink.ErrorType.Error) errors.Add(m); },
+            }).Compile();
+            Assert.That(errors, Is.Empty);
+            return story.ToJson();
+        }
+
+        [UnityTest]
+        public IEnumerator TheStoryMenuPicksAStoryAndTheEndScreenReturnsToIt()
+        {
+            var first = new TextAsset(storyJson);
+            var second = new TextAsset(Compile(SecondStory));
+            presenter.SetStories(new[] { new StoryOption("first", first), new StoryOption("other", second) });
+            Assert.IsTrue(presenter.HasStoryMenu);
+            presenter.ShowStoryMenu();
+            yield return null;
+
+            Assert.IsTrue(presenter.IsShowingStoryMenu);
+            Assert.AreEqual(UiText.Default("story.choose"), ui.Box.BodyText.text);
+            Assert.AreEqual("first", presenter.StoryTitle(presenter.Stories[0]), "a story without a title tag is listed by its id");
+            Assert.AreEqual("The Other Story", ui.Box.ChoiceButtons[1].GetComponentInChildren<TMP_Text>().text, "the title tag names the story");
+            Assert.AreEqual(ui.Box.ChoiceButtons[0].gameObject, Selected, "the first story has focus");
+
+            yield return Tap(keyboard.spaceKey);
+            Assert.IsTrue(presenter.IsShowingStoryMenu, "Space does not leave the menu");
+
+            yield return Tap(keyboard.downArrowKey);
+            yield return Tap(keyboard.enterKey);
+            Assert.IsFalse(presenter.IsShowingStoryMenu);
+            Assert.AreSame(second, runner.CompiledStory);
+            Assert.AreEqual("other_001", presenter.CurrentLine.Key, "Enter starts the story once and does not skip its first line");
+
+            yield return Tap(keyboard.spaceKey);
+            yield return Tap(keyboard.spaceKey);
+            Assert.IsTrue(presenter.HasEnded);
+            Assert.AreEqual(2, ui.Box.ChoiceButtons.Count, "the end screen offers Play again and Choose another story");
+            Assert.AreEqual(UiText.Default("story.menu"), ui.Box.ChoiceButtons[1].GetComponentInChildren<TMP_Text>().text);
+
+            yield return Tap(keyboard.downArrowKey);
+            yield return Tap(keyboard.enterKey);
+            Assert.IsTrue(presenter.IsShowingStoryMenu, "the second button returns to the menu");
+
+            yield return Tap(keyboard.digit1Key);
+            Assert.AreSame(first, runner.CompiledStory, "a number key picks a story");
+            Assert.AreEqual("intro_001", presenter.CurrentLine.Key);
+        }
     }
 }

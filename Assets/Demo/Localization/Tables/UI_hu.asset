@@ -17,7 +17,95 @@ MonoBehaviour:
   m_SharedData: {fileID: 11400000, guid: e1ae3a766a1f45515a2175f00d106a19, type: 2}
   m_Metadata:
     m_Items: []
-  m_TableData: []
+  m_TableData:
+  - m_Id: 91803648
+    m_Localized: "Be\xE1ll\xEDt\xE1sok"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 116969472
+    m_Localized: "Be\xE1ll\xEDt\xE1sok"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121163776
+    m_Localized: "Sz\xF6vegsebess\xE9g"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121163777
+    m_Localized: "Lass\xFA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121163778
+    m_Localized: "Norm\xE1l"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121163779
+    m_Localized: Gyors
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121163780
+    m_Localized: Azonnali
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121163781
+    m_Localized: "Sz\xF6vegm\xE9ret"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121163782
+    m_Localized: Nagy kontraszt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121163783
+    m_Localized: Ki
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121163784
+    m_Localized: Be
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121163785
+    m_Localized: Nyelv
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121163786
+    m_Localized: "Bez\xE1r\xE1s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121163787
+    m_Localized: "V\xE9ge"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121163788
+    m_Localized: "\xDAjraj\xE1tsz\xE1s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 113761968508928
+    m_Localized: "H\xEDv\xF3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1399186628595712
+    m_Localized: "V\xE1lassz egy t\xF6rt\xE9netet"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1399186632790016
+    m_Localized: "M\xE1sik t\xF6rt\xE9net"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1399186632790017
+    m_Localized: "\xC9jszakai komp (angol nyelv\u0171)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1399186632790018
+    m_Localized: "A vas\xE1rnapi h\xEDv\xF3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1399186632790019
+    m_Localized: "R\xE9v\xE9sz"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1399186632790020
+    m_Localized: Utas
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

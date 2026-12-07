@@ -125,7 +125,7 @@ Each check runs as close as possible to where the problem is introduced, and all
 | `TranslationChecks` | missing or extra `{variables}` and rich-text tags, bad tag nesting, `#maxlen:` overruns, untranslated and fuzzy counts | `LocalizationChecks` |
 | `RenderCheck` | overflow at 1×, 1.25× and 1.5× text size, missing glyphs, empty text, in every locale | `LocalizationChecks`, `PlaythroughChecks` |
 | `StoryExplorer` | dead ends, loops with no way out, unreachable lines, Ink runtime errors, unkeyed lines on any branch | `PlaythroughChecks` (EditMode test) |
-| Boot scene playthrough | every ending playable with the keyboard only; language switch through the menu | PlayMode test |
+| Boot scene playthrough | every ending of every story playable with the keyboard only, through the story menu; language switch through the menu | PlayMode test |
 | `translation-qa` rules | glossary and name consistency (with Hungarian suffixes), numbers, punctuation, untranslated text | separate CI job, no Unity licence |
 | `translation-qa` model checks | wrong form of address, omissions, additions, mistranslation, tone | on demand, measured on a golden set |
 

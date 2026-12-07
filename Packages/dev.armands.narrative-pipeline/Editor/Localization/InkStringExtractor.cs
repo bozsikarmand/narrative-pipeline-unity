@@ -28,6 +28,8 @@ namespace NarrativePipeline.Editor
     public sealed class ExtractResult
     {
         public List<SourceString> Strings { get; } = new List<SourceString>();
+        /// <summary>One title per story that has a global <c># title:</c> tag; they belong to the UI catalog.</summary>
+        public List<SourceString> Titles { get; } = new List<SourceString>();
         public List<TagDiagnostic> Diagnostics { get; } = new List<TagDiagnostic>();
         public bool HasErrors => Diagnostics.Exists(d => d.Severity == TagSeverity.Error);
     }
@@ -47,6 +49,8 @@ namespace NarrativePipeline.Editor
             foreach (var file in files)
             {
                 var lines = InkLineTagger.SplitLines(file.Text, out _);
+                var title = ReadTitle(lines, file.Path);
+                if (title != null) result.Titles.Add(title);
                 string previous = null;
                 foreach (var line in InkLineScanner.Scan(lines, file.Path))
                 {
@@ -92,6 +96,32 @@ namespace NarrativePipeline.Editor
                 }
             }
             return result;
+        }
+
+        static readonly Regex TitleTagRegex = new Regex(@"^#\s*" + UiText.TitleTag + @"\s*:\s*(.+?)\s*$", RegexOptions.Compiled);
+
+        /// <summary>The story's title from a <c># title:</c> line above its first content, as a UI string.</summary>
+        static SourceString ReadTitle(string[] lines, string path)
+        {
+            for (int i = 0; i < lines.Length; i++)
+            {
+                string t = lines[i].Trim();
+                if (t.Length == 0 || t.StartsWith("//", StringComparison.Ordinal)) continue;
+                if (!t.StartsWith("#", StringComparison.Ordinal)) return null; // global tags come before any content
+                var m = TitleTagRegex.Match(t);
+                if (!m.Success) continue;
+                string id = InkLineTagger.Sanitize(System.IO.Path.GetFileNameWithoutExtension(path));
+                return new SourceString
+                {
+                    Key = UiText.StoryTitleKey(id),
+                    Text = m.Groups[1].Value,
+                    Scene = "story",
+                    Note = "Title of a story, shown in the story menu when there is more than one story.",
+                    SourceFile = path,
+                    SourceLine = i + 1,
+                };
+            }
+            return null;
         }
 
         readonly struct Segment

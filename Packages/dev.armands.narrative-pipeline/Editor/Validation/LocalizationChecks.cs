@@ -43,7 +43,7 @@ namespace NarrativePipeline.Editor
             // 3. Translations: every catalog (story, UI). Only story strings are render-checked in the dialogue box.
             var items = extract.Strings.Select(s => new RenderItem(o.SourceLocale, s.Key, s.Text, s.IsChoice)).ToList();
             report.Locales.Add(o.SourceLocale);
-            foreach (var c in LocalizationCommands.Catalogs(o, extract.Strings))
+            foreach (var c in LocalizationCommands.Catalogs(o, extract.Strings, extract.Titles))
             {
                 if (!Directory.Exists(c.PoDirectory)) continue;
                 bool story = c.Collection == o.Collection;

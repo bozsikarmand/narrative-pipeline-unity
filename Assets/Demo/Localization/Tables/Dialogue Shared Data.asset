@@ -14,7 +14,782 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
   m_TableCollectionName: Dialogue
   m_TableCollectionNameGuidString: da9f7b6ca864c6bd7b4ce86d6e770649
-  m_Entries: []
+  m_Entries:
+  - m_Id: 74148101017630
+    m_Key: pretend_001
+    m_Metadata:
+      m_Items:
+      - rid: 4388005858340241440
+  - m_Id: 74148101017631
+    m_Key: pretend_002
+    m_Metadata:
+      m_Items:
+      - rid: 4388005858340241441
+  - m_Id: 74148101017632
+    m_Key: pretend_003
+    m_Metadata:
+      m_Items:
+      - rid: 4388005858340241442
+  - m_Id: 74148101017633
+    m_Key: pretend_004
+    m_Metadata:
+      m_Items:
+      - rid: 4388005858340241443
+  - m_Id: 74148101017634
+    m_Key: pretend_005
+    m_Metadata:
+      m_Items:
+      - rid: 4388005858340241444
+  - m_Id: 74148101017635
+    m_Key: pretend_006
+    m_Metadata:
+      m_Items:
+      - rid: 4388005858340241445
+  - m_Id: 74148101017636
+    m_Key: pretend_007
+    m_Metadata:
+      m_Items:
+      - rid: 4388005858340241446
+  - m_Id: 74148101017637
+    m_Key: pretend_008
+    m_Metadata:
+      m_Items:
+      - rid: 4388005858340241447
+  - m_Id: 74148101017638
+    m_Key: pretend_009
+    m_Metadata:
+      m_Items:
+      - rid: 4388005858340241448
+  - m_Id: 74148101017639
+    m_Key: pretend_010
+    m_Metadata:
+      m_Items:
+      - rid: 4388005858340241449
+  - m_Id: 74148101017651
+    m_Key: the_request_001
+    m_Metadata:
+      m_Items:
+      - rid: 4388005858340241461
+  - m_Id: 74148101017652
+    m_Key: the_request_002
+    m_Metadata:
+      m_Items:
+      - rid: 4388005858340241462
+  - m_Id: 74148101017653
+    m_Key: the_request_003
+    m_Metadata:
+      m_Items:
+      - rid: 4388005858340241463
+  - m_Id: 74148101017654
+    m_Key: the_request_004
+    m_Metadata:
+      m_Items:
+      - rid: 4388005858340241464
+  - m_Id: 74148101017655
+    m_Key: the_request_005
+    m_Metadata:
+      m_Items:
+      - rid: 4388005858340241465
+  - m_Id: 74148101017656
+    m_Key: the_request_006
+    m_Metadata:
+      m_Items:
+      - rid: 4388005858340241466
+  - m_Id: 74148101017657
+    m_Key: the_request_007
+    m_Metadata:
+      m_Items:
+      - rid: 4388005858340241467
+  - m_Id: 74148101017658
+    m_Key: the_request_008
+    m_Metadata:
+      m_Items:
+      - rid: 4388005858340241468
+  - m_Id: 74148101017659
+    m_Key: the_request_009
+    m_Metadata:
+      m_Items:
+      - rid: 4388005858340241469
+  - m_Id: 74148101017660
+    m_Key: do_it_001
+    m_Metadata:
+      m_Items:
+      - rid: 4388005858340241470
+  - m_Id: 74148101017661
+    m_Key: do_it_002
+    m_Metadata:
+      m_Items:
+      - rid: 4388005858340241471
+  - m_Id: 74148101017662
+    m_Key: do_it_003
+    m_Metadata:
+      m_Items:
+      - rid: 4388005858340241472
+  - m_Id: 74148101017663
+    m_Key: do_it_004
+    m_Metadata:
+      m_Items:
+      - rid: 4388005858340241473
+  - m_Id: 74148101017664
+    m_Key: do_it_005
+    m_Metadata:
+      m_Items:
+      - rid: 4388005858340241474
+  - m_Id: 74148101017665
+    m_Key: do_it_006
+    m_Metadata:
+      m_Items:
+      - rid: 4388005858340241475
+  - m_Id: 74148101017666
+    m_Key: do_it_007
+    m_Metadata:
+      m_Items:
+      - rid: 4388005858340241476
+  - m_Id: 74148101017667
+    m_Key: do_it_008
+    m_Metadata:
+      m_Items:
+      - rid: 4388005858340241477
+  - m_Id: 74148101017668
+    m_Key: do_it_009
+    m_Metadata:
+      m_Items:
+      - rid: 4388005858340241478
+  - m_Id: 74148101017669
+    m_Key: do_it_010
+    m_Metadata:
+      m_Items:
+      - rid: 4388005858340241479
+  - m_Id: 74148101017670
+    m_Key: do_it_011
+    m_Metadata:
+      m_Items:
+      - rid: 4388005858340241480
+  - m_Id: 74148101017671
+    m_Key: do_it_012
+    m_Metadata:
+      m_Items:
+      - rid: 4388005858340241481
+  - m_Id: 74148101017672
+    m_Key: do_it_013
+    m_Metadata:
+      m_Items:
+      - rid: 4388005858340241482
+  - m_Id: 74148101017673
+    m_Key: do_it_014
+    m_Metadata:
+      m_Items:
+      - rid: 4388005858340241483
+  - m_Id: 102824893009926
+    m_Key: do_it_015
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860132519943
+  - m_Id: 113762941587456
+    m_Key: ring_001
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191488
+  - m_Id: 113762970947584
+    m_Key: ring_002
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191489
+  - m_Id: 113762970947585
+    m_Key: ring_003
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191490
+  - m_Id: 113762970947586
+    m_Key: ring_004
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191491
+  - m_Id: 113762970947587
+    m_Key: ring_018
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191492
+  - m_Id: 113762970947588
+    m_Key: ring_019
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191493
+  - m_Id: 113762970947589
+    m_Key: ring_020
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191494
+  - m_Id: 113762970947590
+    m_Key: ring_005
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191495
+  - m_Id: 113762970947591
+    m_Key: ring_006
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191496
+  - m_Id: 113762970947592
+    m_Key: ring_007
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191497
+  - m_Id: 113762970947593
+    m_Key: ring_021
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191498
+  - m_Id: 113762970947594
+    m_Key: ring_008
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191499
+  - m_Id: 113762970947595
+    m_Key: ring_009
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191500
+  - m_Id: 113762970947596
+    m_Key: ring_010
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191501
+  - m_Id: 113762970947597
+    m_Key: ring_011
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191502
+  - m_Id: 113762970947598
+    m_Key: ring_012
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191503
+  - m_Id: 113762970947599
+    m_Key: ring_013
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191504
+  - m_Id: 113762970947600
+    m_Key: ring_014
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191505
+  - m_Id: 113762970947601
+    m_Key: ring_015
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191506
+  - m_Id: 113762970947602
+    m_Key: ring_016
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191507
+  - m_Id: 113762970947603
+    m_Key: ring_017
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191508
+  - m_Id: 113762970947604
+    m_Key: let_it_ring_001
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191509
+  - m_Id: 113762970947605
+    m_Key: let_it_ring_002
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191510
+  - m_Id: 113762970947606
+    m_Key: let_it_ring_006
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191511
+  - m_Id: 113762970947607
+    m_Key: let_it_ring_003
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191512
+  - m_Id: 113762970947608
+    m_Key: let_it_ring_004
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191513
+  - m_Id: 113762970947609
+    m_Key: let_it_ring_005
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191514
+  - m_Id: 113762970947610
+    m_Key: call_001
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191515
+  - m_Id: 113762970947611
+    m_Key: call_002
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191516
+  - m_Id: 113762970947612
+    m_Key: call_003
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191517
+  - m_Id: 113762970947613
+    m_Key: call_004
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191518
+  - m_Id: 113762970947614
+    m_Key: call_005
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191519
+  - m_Id: 113762970947615
+    m_Key: call_006
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191520
+  - m_Id: 113762970947616
+    m_Key: call_007
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191521
+  - m_Id: 113762970947617
+    m_Key: call_008
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191522
+  - m_Id: 113762970947618
+    m_Key: call_009
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191523
+  - m_Id: 113762970947619
+    m_Key: call_010
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191524
+  - m_Id: 113762970947620
+    m_Key: wrong_number_001
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191525
+  - m_Id: 113762970947621
+    m_Key: wrong_number_002
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191526
+  - m_Id: 113762970947622
+    m_Key: wrong_number_003
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191527
+  - m_Id: 113762970947623
+    m_Key: wrong_number_004
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191528
+  - m_Id: 113762970947624
+    m_Key: wrong_number_005
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191529
+  - m_Id: 113762970947625
+    m_Key: wrong_number_006
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191530
+  - m_Id: 113762970947626
+    m_Key: wrong_number_007
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191531
+  - m_Id: 113762970947627
+    m_Key: wrong_number_012
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191532
+  - m_Id: 113762970947628
+    m_Key: wrong_number_008
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191533
+  - m_Id: 113762970947629
+    m_Key: wrong_number_009
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191534
+  - m_Id: 113762970947630
+    m_Key: wrong_number_010
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191535
+  - m_Id: 113762970947631
+    m_Key: wrong_number_011
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191536
+  - m_Id: 113762970947632
+    m_Key: the_request_010
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191537
+  - m_Id: 113762970947633
+    m_Key: hang_up_001
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191538
+  - m_Id: 113762970947634
+    m_Key: hang_up_002
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191539
+  - m_Id: 113762970947635
+    m_Key: hang_up_008
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191540
+  - m_Id: 113762970947636
+    m_Key: hang_up_003
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191541
+  - m_Id: 113762970947637
+    m_Key: hang_up_004
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191542
+  - m_Id: 113762970947638
+    m_Key: hang_up_005
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191543
+  - m_Id: 113762970947639
+    m_Key: hang_up_006
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191544
+  - m_Id: 113762970947640
+    m_Key: hang_up_007
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860816191545
+  - m_Id: 116570201837568
+    m_Key: ring_022
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860991565824
+  - m_Id: 116570231197696
+    m_Key: ring_023
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860991565825
+  - m_Id: 116570235392000
+    m_Key: hang_up_009
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860991565826
+  - m_Id: 116570235392001
+    m_Key: hang_up_010
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860991565827
+  - m_Id: 116570235392002
+    m_Key: hang_up_011
+    m_Metadata:
+      m_Items:
+      - rid: 4388005860991565828
+  - m_Id: 118036631179264
+    m_Key: the_request_011
+    m_Metadata:
+      m_Items:
+      - rid: 4388005861083316224
+  - m_Id: 118036656345088
+    m_Key: the_request_012
+    m_Metadata:
+      m_Items:
+      - rid: 4388005861083316225
+  - m_Id: 122039511339008
+    m_Key: ring_024
+    m_Metadata:
+      m_Items:
+      - rid: 4388005861333401600
+  - m_Id: 122039536504832
+    m_Key: do_it_016
+    m_Metadata:
+      m_Items:
+      - rid: 4388005861333401601
+  - m_Id: 152665262182400
+    m_Key: wrong_number_013
+    m_Metadata:
+      m_Items:
+      - rid: 4388005863247577088
+  - m_Id: 152665287348224
+    m_Key: wrong_number_014
+    m_Metadata:
+      m_Items:
+      - rid: 4388005863247577089
+  - m_Id: 155245816107008
+    m_Key: do_it_017
+    m_Metadata:
+      m_Items:
+      - rid: 4388005863408795648
+  - m_Id: 157720283500544
+    m_Key: pretend_011
+    m_Metadata:
+      m_Items:
+      - rid: 4388005863563460608
+  - m_Id: 157720308666368
+    m_Key: pretend_012
+    m_Metadata:
+      m_Items:
+      - rid: 4388005863563460609
+  - m_Id: 157720308666369
+    m_Key: wrong_number_015
+    m_Metadata:
+      m_Items:
+      - rid: 4388005863563460610
+  - m_Id: 157720308666370
+    m_Key: wrong_number_016
+    m_Metadata:
+      m_Items:
+      - rid: 4388005863563460611
+  - m_Id: 157720308666371
+    m_Key: wrong_number_017
+    m_Metadata:
+      m_Items:
+      - rid: 4388005863563460612
+  - m_Id: 157720308666372
+    m_Key: wrong_number_018
+    m_Metadata:
+      m_Items:
+      - rid: 4388005863563460613
+  - m_Id: 157720308666373
+    m_Key: wrong_number_019
+    m_Metadata:
+      m_Items:
+      - rid: 4388005863563460614
+  - m_Id: 157720308666374
+    m_Key: do_it_018
+    m_Metadata:
+      m_Items:
+      - rid: 4388005863563460615
+  - m_Id: 1399187593285632
+    m_Key: ferry_start_001
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201024
+  - m_Id: 1399187622645760
+    m_Key: ferry_start_002
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201025
+  - m_Id: 1399187622645761
+    m_Key: ferry_start_003
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201026
+  - m_Id: 1399187622645762
+    m_Key: ferry_start_004
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201027
+  - m_Id: 1399187622645763
+    m_Key: ferry_start_005
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201028
+  - m_Id: 1399187622645764
+    m_Key: ferry_start_006
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201029
+  - m_Id: 1399187622645765
+    m_Key: ferry_cross_halfway_001
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201030
+  - m_Id: 1399187622645766
+    m_Key: ferry_cross_halfway_002
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201031
+  - m_Id: 1399187622645767
+    m_Key: ferry_cross_halfway_003
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201032
+  - m_Id: 1399187622645768
+    m_Key: ferry_cross_halfway_004
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201033
+  - m_Id: 1399187622645769
+    m_Key: ferry_cross_halfway_005
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201034
+  - m_Id: 1399187622645770
+    m_Key: ferry_cross_halfway_006
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201035
+  - m_Id: 1399187622645771
+    m_Key: ferry_radio_message_001
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201036
+  - m_Id: 1399187622645772
+    m_Key: ferry_radio_message_002
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201037
+  - m_Id: 1399187622645773
+    m_Key: ferry_radio_message_003
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201038
+  - m_Id: 1399187622645774
+    m_Key: ferry_radio_message_004
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201039
+  - m_Id: 1399187622645775
+    m_Key: ferry_radio_message_005
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201040
+  - m_Id: 1399187622645776
+    m_Key: ferry_radio_message_006
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201041
+  - m_Id: 1399187622645777
+    m_Key: ferry_radio_message_007
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201042
+  - m_Id: 1399187622645778
+    m_Key: ferry_listen_001
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201043
+  - m_Id: 1399187622645779
+    m_Key: ferry_listen_002
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201044
+  - m_Id: 1399187622645780
+    m_Key: ferry_listen_003
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201045
+  - m_Id: 1399187622645781
+    m_Key: ferry_listen_004
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201046
+  - m_Id: 1399187622645782
+    m_Key: ferry_listen_005
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201047
+  - m_Id: 1399187622645783
+    m_Key: ferry_listen_006
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201048
+  - m_Id: 1399187622645784
+    m_Key: ferry_listen_007
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201049
+  - m_Id: 1399187622645785
+    m_Key: ferry_ignore_001
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201050
+  - m_Id: 1399187622645786
+    m_Key: ferry_ignore_002
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201051
+  - m_Id: 1399187626840064
+    m_Key: ferry_ignore_003
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201052
+  - m_Id: 1399187626840065
+    m_Key: ferry_ignore_004
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201053
+  - m_Id: 1399187626840066
+    m_Key: ferry_ignore_005
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201054
+  - m_Id: 1399187626840067
+    m_Key: ferry_ignore_006
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201055
+  - m_Id: 1399187626840068
+    m_Key: ferry_ignore_007
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201056
+  - m_Id: 1399187626840069
+    m_Key: ferry_ask_suitcase_001
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201057
+  - m_Id: 1399187626840070
+    m_Key: ferry_ask_suitcase_002
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201058
+  - m_Id: 1399187626840071
+    m_Key: ferry_ask_suitcase_003
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201059
+  - m_Id: 1399187626840072
+    m_Key: ferry_ask_suitcase_004
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201060
+  - m_Id: 1399187626840073
+    m_Key: ferry_ask_suitcase_005
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201061
+  - m_Id: 1399187626840074
+    m_Key: ferry_stay_silent_001
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201062
+  - m_Id: 1399187626840075
+    m_Key: ferry_stay_silent_002
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201063
+  - m_Id: 1399187626840076
+    m_Key: ferry_stay_silent_003
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201064
+  - m_Id: 1399187626840077
+    m_Key: ferry_stay_silent_004
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201065
+  - m_Id: 1399187626840078
+    m_Key: ferry_stay_silent_005
+    m_Metadata:
+      m_Items:
+      - rid: 4388005941155201066
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
@@ -26,3 +801,623 @@ MonoBehaviour:
       type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
       data:
         m_CustomEpoch: 1796312607019
+    - rid: 4388005858340241440
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: pretend; previous: Is she at it again, up there? I can hear her from here.'
+    - rid: 4388005858340241441
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: caller; scene: pretend; previous: "Yes," you say. "It''s me." Your voice sounds strange in the empty hall.'
+    - rid: 4388005858340241442
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: caller; scene: pretend; previous: Oh, thank God. They told me you''d moved out. I knew you''d never leave that flat.'
+    - rid: 4388005858340241443
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: caller; scene: pretend; previous: Are your hands still raw? You always scrubbed until they bled.'
+    - rid: 4388005858340241444
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: pretend; previous: You sound tired, love. Are you still cleaning? You promised me you''d stop.'
+    - rid: 4388005858340241445
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: caller; scene: pretend; previous: Upstairs, a bucket is set down. Water slops over the edge.'
+    - rid: 4388005858340241446
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: pretend; previous: Four is the other one. And when it knocks four times, it is coming for the one below.'
+    - rid: 4388005858340241447
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: caller; scene: pretend; previous: "What doesn''t?" The question is out before you can stop it.'
+    - rid: 4388005858340241448
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: pretend; previous: Don''t, love. Don''t play games. Not tonight.'
+    - rid: 4388005858340241449
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: caller; scene: pretend; previous: The line goes quiet.'
+    - rid: 4388005858340241461
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: caller; scene: the_request; previous: Above your head, someone wrings out a cloth. You hear every drop.'
+    - rid: 4388005858340241462
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: caller; scene: the_request; previous: Do something for me. Go to the radiator and knock on the pipe. Three times.'
+    - rid: 4388005858340241463
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: the_request; previous: Then listen. Just listen, and tell me what you hear.'
+    - rid: 4388005858340241464
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: the_request; previous: You carry the phone into the bedroom, as far as the cord will reach.'
+    - rid: 4388005858340241465
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: the_request; previous: The radiator is warm under your hand. It shouldn''t be. The heating has been off for days.'
+    - rid: 4388005858340241466
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: the_request; previous: A single marble rolls across the floor above, slowly, and stops over your head.'
+    - rid: 4388005858340241467
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: the_request; previous: The chemical smell is stronger in here. Your eyes water.'
+    - rid: 4388005858340241468
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'choice; scene: the_request; previous: On the line, the caller is holding her breath. So are you.'
+    - rid: 4388005858340241469
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'choice; scene: the_request; previous: On the line, the caller is holding her breath. So are you.'
+    - rid: 4388005858340241470
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: do_it; previous: On the line, the caller is holding her breath. So are you.'
+    - rid: 4388005858340241471
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: do_it; previous: You knock. Three times. The pipe rings under your knuckles.'
+    - rid: 4388005858340241472
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: do_it; previous: For a moment, nothing.'
+    - rid: 4388005858340241473
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: do_it; previous: Then the answer comes. Four knocks, not three. Not on the pipe. On the floor, right above your head.'
+    - rid: 4388005858340241474
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: do_it; previous: The ceiling light sways on its cord. Plaster dust drifts down onto your pillow.'
+    - rid: 4388005858340241475
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: do_it; previous: "There you are, {caller_name}," the voice sighs. It is no longer coming from the phone.'
+    - rid: 4388005858340241476
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: do_it; previous: It has so many questions to ask you.'
+    - rid: 4388005858340241477
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: do_it; previous: You don''t turn round. You find you don''t want to. The floor needs cleaning, after all.'
+    - rid: 4388005858340241478
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: caller; scene: do_it; previous: The caller begins to whisper.'
+    - rid: 4388005858340241479
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: caller; scene: do_it; previous: Four. Did you count? Four.'
+    - rid: 4388005858340241480
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: caller; scene: do_it; previous: Then it has found someone new. I''m sorry, love. I''m so sorry.'
+    - rid: 4388005858340241481
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: do_it; previous: Thank you for picking up. Most people don''t.'
+    - rid: 4388005858340241482
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: do_it; previous: The line goes dead. Above you, a chair is set straight. Footsteps cross the room and stop.'
+    - rid: 4388005858340241483
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: do_it; previous: Later you ask the phone company about the call. There was no call. The line was cut off in the spring.'
+    - rid: 4388005860132519943
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: do_it; previous: It is in the room, behind you. And it is so glad you''ve come home.'
+    - rid: 4388005860816191488
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ring'
+    - rid: 4388005860816191489
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ring; previous: The woman upstairs is cleaning. Again.'
+    - rid: 4388005860816191490
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ring; previous: For days you knew her only by sound.'
+    - rid: 4388005860816191491
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ring; previous: Mornings: furniture shoved about. Afternoons: something heavy, lifted, set down, lifted again.'
+    - rid: 4388005860816191492
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ring; previous: At night she scrubs. Long, hard strokes, right above your bed.'
+    - rid: 4388005860816191493
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ring; previous: Other nights the broom is her weapon, jabbed into corners and under furniture, poking at something.'
+    - rid: 4388005860816191494
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ring; previous: Then a crash, like concrete blocks tipped over one by one. Then a long, slow scratching...'
+    - rid: 4388005860816191495
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ring; previous: And she shouts questions. Furious or terrified, you can''t tell. Nobody ever answers.'
+    - rid: 4388005860816191496
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ring; previous: The walls in this building are thin, so some nights it sounds as if she were cleaning your flat, not hers.'
+    - rid: 4388005860816191497
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ring; previous: When she has finished the floor, she starts on the heating pipes.'
+    - rid: 4388005860816191498
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ring; previous: Three sharp knocks. Silence. Then three again. The radiator by your bed clangs with every one.'
+    - rid: 4388005860816191499
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ring; previous: Late at night, a clatter, then you hear glass marbles rolling across her floor, right above your head.'
+    - rid: 4388005860816191500
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ring; previous: On your third night you knocked back, hard, with a wooden spoon.'
+    - rid: 4388005860816191501
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ring; previous: She answered at once: three, then three again. Your rhythm, exactly.'
+    - rid: 4388005860816191502
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ring; previous: On the fifth day you went up to confront her. You rang the bell at number twelve twice.'
+    - rid: 4388005860816191503
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ring; previous: Behind her, the whole floor was soaking wet.'
+    - rid: 4388005860816191504
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ring; previous: Since then your bathroom has smelled of chemicals. It comes up through the drain.'
+    - rid: 4388005860816191505
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ring; previous: Tonight you were nearly asleep when the knocking began. Now you lie awake, counting. One... Two...'
+    - rid: 4388005860816191506
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ring; previous: Then, just before midnight on Sunday, the phone in the hall starts to ring.'
+    - rid: 4388005860816191507
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'choice; scene: ring; previous: The landlord never got the spare keys back from the old tenant...'
+    - rid: 4388005860816191508
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'choice; scene: ring; previous: The landlord never got the spare keys back from the old tenant...'
+    - rid: 4388005860816191509
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: let_it_ring; previous: The landlord never got the spare keys back from the old tenant...'
+    - rid: 4388005860816191510
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: let_it_ring; previous: You pull the blanket over your head.'
+    - rid: 4388005860816191511
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: let_it_ring; previous: The phone rings on. Upstairs, the scrubbing stops, as if she were listening too.'
+    - rid: 4388005860816191512
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: let_it_ring; previous: Then you hear her voice, right above you, screaming questions. What do you want?! Who let you in?!'
+    - rid: 4388005860816191513
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: let_it_ring; previous: Twenty rings. Thirty. This flat has no answering machine, so the ringing goes on and on.'
+    - rid: 4388005860816191514
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: let_it_ring; previous: Three knocks on the pipe. Faster now, more rhythmic. Impatient.'
+    - rid: 4388005860816191515
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: call; previous: You get up.'
+    - rid: 4388005860816191516
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: call; previous: You lift the receiver. The plastic is cold and damp, as if it had been left outside.'
+    - rid: 4388005860816191517
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: call; previous: You hear someone breathing on the line. Slow and wet, the way people breathe through a scarf in winter.'
+    - rid: 4388005860816191518
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: call; previous: Behind the breathing, another sound rises. A brush on a wet floor. Long, hard strokes.'
+    - rid: 4388005860816191519
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: caller; scene: call; previous: The same strokes you can hear through your ceiling. Not similar. The same, stroke for stroke.'
+    - rid: 4388005860816191520
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: call; previous: {caller_name}? {caller_name}, is that you?'
+    - rid: 4388005860816191521
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: call; previous: An old woman''s voice, rasping, but now and then it cracks like a girl''s.'
+    - rid: 4388005860816191522
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: caller; scene: call; previous: Overhead, something heavy is dragged across the floor. It stops above the hall. Above you.'
+    - rid: 4388005860816191523
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'choice; scene: call; previous: Is she at it again, up there? I can hear her from here.; max length: 40'
+    - rid: 4388005860816191524
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'choice; scene: call; previous: Is she at it again, up there? I can hear her from here.; max length: 40'
+    - rid: 4388005860816191525
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: wrong_number; previous: You know what it is, {caller_name}. You were there. We both were.'
+    - rid: 4388005860816191526
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: caller; scene: wrong_number; previous: "I''m sorry," you say. "There''s no {caller_name} here. You have the wrong number."'
+    - rid: 4388005860816191527
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: caller; scene: wrong_number; previous: No. No, this is her number. I rang it every Sunday for forty years.'
+    - rid: 4388005860816191528
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: wrong_number; previous: Which flat are you in?'
+    - rid: 4388005860816191529
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: wrong_number; previous: Her voice has changed. It is careful now, the way you speak to someone on a ledge.'
+    - rid: 4388005860816191530
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: caller; scene: wrong_number; previous: You tell her. The line goes quiet.'
+    - rid: 4388005860816191531
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: caller; scene: wrong_number; previous: Then you''re in her flat, love. Forty years she lived there. Right where you''re standing.'
+    - rid: 4388005860816191532
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: caller; scene: wrong_number; previous: At the end she cleaned day and night. She said the floor would never come clean.'
+    - rid: 4388005860816191533
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: caller; scene: wrong_number; previous: Every night she went under the bed with the broom. She said they hid there. She screamed at them for hours.'
+    - rid: 4388005860816191534
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: caller; scene: wrong_number; previous: On the line, the caller goes quiet. She heard it too.'
+    - rid: 4388005860816191535
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: caller; scene: wrong_number; previous: You don''t answer.'
+    - rid: 4388005860816191536
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: wrong_number; previous: I still ring every Sunday. Nobody ever picks up.'
+    - rid: 4388005860816191537
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: the_request; previous: Upstairs, everything has gone still. No brush. No bucket. Someone is waiting.'
+    - rid: 4388005860816191538
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: hang_up; previous: That night, for the first time, the woman upstairs sleeps. Under your bed, something begins to scratch.'
+    - rid: 4388005860816191539
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: hang_up; previous: You put the receiver down. Upstairs, the silence holds.'
+    - rid: 4388005860816191540
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: hang_up; previous: Then it begins. Not scrubbing. Knocking. On the pipes, the floor, the walls, everywhere at once.'
+    - rid: 4388005860816191541
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: hang_up; previous: Glass marbles pour across the floor above, hundreds of them, all rolling towards the spot above your bed.'
+    - rid: 4388005860816191542
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: hang_up; previous: The radiator by your bed shakes in its brackets.'
+    - rid: 4388005860816191543
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: hang_up; previous: The phone does not ring again. It doesn''t need to. Upstairs, she knows you''re alone now.'
+    - rid: 4388005860816191544
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: hang_up; previous: Somewhere above, a bucket is kicked over. Water starts to drip through your ceiling.'
+    - rid: 4388005860816191545
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: hang_up; previous: You cover your ears and wait for morning.'
+    - rid: 4388005860991565824
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ring; previous: The door opened on the chain. A thin, grey woman. Her hands were red raw.'
+    - rid: 4388005860991565825
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ring; previous: You asked about the noise. Noise? She slept like a log, she said. She remembered nothing.'
+    - rid: 4388005860991565826
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: hang_up; previous: At first light the knocking stops.'
+    - rid: 4388005860991565827
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: hang_up; previous: Then, in your own hall, a key turns in the lock.'
+    - rid: 4388005860991565828
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: hang_up; previous: Soft footsteps. Something heavy is set down outside your bedroom door.'
+    - rid: 4388005861083316224
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: caller; scene: the_request; previous: Then listen. Just listen, and tell me what you hear.'
+    - rid: 4388005861083316225
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: caller; scene: the_request; previous: Do something for me. Go to the radiator and knock on the pipe. Three times.'
+    - rid: 4388005861333401600
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ring; previous: Nobody has this number: you moved in nine days ago and haven''t given it to anyone.'
+    - rid: 4388005861333401601
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: do_it; previous: In the morning you climb to number twelve. She opens the door, smiling. She remembers nothing.'
+    - rid: 4388005863247577088
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: wrong_number; previous: The woman upstairs was the only one who heard her. They knocked to each other on the pipe.'
+    - rid: 4388005863247577089
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: wrong_number; previous: Above you, the scrubbing stops.'
+    - rid: 4388005863408795648
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: do_it; previous: The scrubbing starts again. Not upstairs this time. Here, under your own hands.'
+    - rid: 4388005863563460608
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: caller; scene: pretend; previous: I told you, it doesn''t come out of the boards. No matter how long you scrub.'
+    - rid: 4388005863563460609
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: caller; scene: pretend; previous: Remember what you always said? Three knocks is her.'
+    - rid: 4388005863563460610
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: caller; scene: wrong_number; previous: Three knocks, then three again. So each would know the other was still there.'
+    - rid: 4388005863563460611
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: caller; scene: wrong_number; previous: She used to say: three knocks is her. Four is the other one.'
+    - rid: 4388005863563460612
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: caller; scene: wrong_number; previous: And when it knocks four times, it is coming for the one below.'
+    - rid: 4388005863563460613
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: wrong_number; previous: Tell me you never knocked back.'
+    - rid: 4388005863563460614
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: caller; scene: wrong_number; previous: They took her away in the spring. She never told me what was under the bed.'
+    - rid: 4388005863563460615
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: do_it; previous: Behind her, for the first time, the floor is dry.'
+    - rid: 4388005941155201024
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_start'
+    - rid: 4388005941155201025
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_start; previous: You step onto the ferry, the lake a black sheet beneath the moon.'
+    - rid: 4388005941155201026
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: ferryman; scene: ferry_start; previous: The old ferryman nods once, his lantern casting a thin circle of light on the deck.'
+    - rid: 4388005941155201027
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_start; previous: All aboard, mind the rail.'
+    - rid: 4388005941155201028
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: passenger; scene: ferry_start; previous: A young woman with a heavy suitcase finds the seat opposite you, her shoulders tense.'
+    - rid: 4388005941155201029
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_start; previous: Thank you, I hope the water stays calm.'
+    - rid: 4388005941155201030
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_cross_halfway; previous: The ferry pulls away, the engine humming low as the shore fades into darkness.'
+    - rid: 4388005941155201031
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_cross_halfway; previous: Halfway across the lake the engine shudders and then falls silent.'
+    - rid: 4388005941155201032
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: ferryman; scene: ferry_cross_halfway; previous: The ferry drifts, a black void surrounding you, and the lanterns flicker weakly.'
+    - rid: 4388005941155201033
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: passenger; scene: ferry_cross_halfway; previous: Seems we''ve lost power, hold steady.'
+    - rid: 4388005941155201034
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_cross_halfway; previous: The water feels colder now.'
+    - rid: 4388005941155201035
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_cross_halfway; previous: A thin mist rises from the lake, wrapping the deck in a hushed veil.'
+    - rid: 4388005941155201036
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_radio_message; previous: You hear the faint hum of the radio as it comes to life on its own.'
+    - rid: 4388005941155201037
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_radio_message; previous: A thin crackle erupts from the old radio, filling the cold air with static.'
+    - rid: 4388005941155201038
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_radio_message; previous: Through the hiss, a voice falters, distorted but urgent, repeating a name.'
+    - rid: 4388005941155201039
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: passenger; scene: ferry_radio_message; previous: "...Elena... don''t open the suitcase..." the words loop, as if meant for someone aboard.'
+    - rid: 4388005941155201040
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_radio_message; previous: I won''t open it, I promise.'
+    - rid: 4388005941155201041
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'choice; scene: ferry_radio_message; previous: The lantern flickers, casting long shadows over the deck.; max length: 40'
+    - rid: 4388005941155201042
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'choice; scene: ferry_radio_message; previous: The lantern flickers, casting long shadows over the deck.; max length: 40'
+    - rid: 4388005941155201043
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_listen; previous: The lantern flickers, casting long shadows over the deck.'
+    - rid: 4388005941155201044
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: passenger; scene: ferry_listen; previous: The static crackles louder, a harsh hiss that rattles the cabin.'
+    - rid: 4388005941155201045
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_listen; previous: I won''t let it out.'
+    - rid: 4388005941155201046
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: ferryman; scene: ferry_listen; previous: A cold wind howls over the water, and the deck wood moans beneath your feet.'
+    - rid: 4388005941155201047
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_listen; previous: Do not touch the suitcase.'
+    - rid: 4388005941155201048
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'choice; scene: ferry_listen; previous: The lake presses close, the ferry''s hull creaking in the night.; max length: 40'
+    - rid: 4388005941155201049
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'choice; scene: ferry_listen; previous: The lake presses close, the ferry''s hull creaking in the night.; max length: 40'
+    - rid: 4388005941155201050
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_ignore; previous: The lake presses close, the ferry''s hull creaking in the night.'
+    - rid: 4388005941155201051
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: ferryman; scene: ferry_ignore; previous: You turn away from the radio, the static fading into the night.'
+    - rid: 4388005941155201052
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_ignore; previous: Do you need any assistance, traveler?'
+    - rid: 4388005941155201053
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: ferryman; scene: ferry_ignore; previous: The old man''s lantern swings, casting long shadows that dance over the water.'
+    - rid: 4388005941155201054
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_ignore; previous: Hold steady, the engine is coughing back to life.'
+    - rid: 4388005941155201055
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: passenger; scene: ferry_ignore; previous: A low rumble spreads through the hull as the propeller turns again.'
+    - rid: 4388005941155201056
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: "speaker: narrator; scene: ferry_ignore; previous: Thank you, I think we\u2019ll be all right."
+    - rid: 4388005941155201057
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: passenger; scene: ferry_ask_suitcase; previous: The ferry glides forward, the lake swallowing the darkness behind you.'
+    - rid: 4388005941155201058
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: "speaker: narrator; scene: ferry_ask_suitcase; previous: It\u2019s a memory I\u2019m not ready to carry, hidden in this weight."
+    - rid: 4388005941155201059
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: passenger; scene: ferry_ask_suitcase; previous: You feel the cold air tighten around the ferry as the lake swallows the horizon.'
+    - rid: 4388005941155201060
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_ask_suitcase; previous: Leave it locked, let the darkness keep its secret.'
+    - rid: 4388005941155201061
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_ask_suitcase; previous: The ferryman watches the water, his eyes reflecting the moonlit waves.'
+    - rid: 4388005941155201062
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_stay_silent; previous: Silence settles, and the night closes over the ferry, quiet and resigned.'
+    - rid: 4388005941155201063
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: ferryman; scene: ferry_stay_silent; previous: The radio clicks on briefly, a single note echoing through the cabin.'
+    - rid: 4388005941155201064
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_stay_silent; previous: Engine''s back, hold fast.'
+    - rid: 4388005941155201065
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: passenger; scene: ferry_stay_silent; previous: A low hum spreads, pushing the darkness back toward the lake.'
+    - rid: 4388005941155201066
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_stay_silent; previous: I... I thought it would never stop.'

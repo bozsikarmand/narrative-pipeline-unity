@@ -212,10 +212,9 @@ Every step ends with green CI and a commit. ✋ marks the author's own work (wri
 4. ✅ `eval` command: precision/recall per category on a labelled golden set (JSONL), false alarms on correct lines.
 5. ✅ CI on both hosts (`ci/translation-qa.sh`, no Unity licence needed): unit tests with a fake model client, then the
    deterministic checks on every `.po`; reports in the artifacts.
-6. Still to do, with the final story and its translation:
-   - the register and glossary in `localization/qa/hu.toml`;
-   - the golden set: deliberately broken variants of the real translation, with category labels;
-   - a run against a real model, and the measured precision/recall table in the README.
+6. ✅ With the final story and its translation: the register (with per-key overrides) and glossary in
+   `localization/qa/hu.toml`; the golden set (112 correct lines, 43 labelled broken variants, rebuilt and checked
+   in CI); a `qwen3:8b` run and the measured table in the README. A larger model is still to be measured.
 
 ### 9. Builds and demo
 1. ✅ `DemoBuild` (editor): builds the Addressables content first (the Localization string tables live there) instead
@@ -239,7 +238,7 @@ Every step ends with green CI and a commit. ✋ marks the author's own work (wri
 ### 10. Documentation
 1. ✅ README: Mermaid diagram (script → keys → PO → translation → import → render check → playthrough test → build),
    installation from a git URL (with the Ink integration, which is not on the Unity registry), command line table.
-   The AI QA measurement table is a placeholder until the golden set exists (step 8.6).
+   The AI QA measurement table holds the `qwen3:8b` run (step 8.6).
 2. ✅ "Own work and third-party parts" section: the system, code, tests, story text and translation are the author's own;
    Ink, the Unity packages, the font and GameCI are third-party, with licences; the role of the AI assistant.
 
@@ -256,6 +255,9 @@ Design and alternatives: [ADR 0010](adr/0010-story-generator-gated-by-the-pipeli
 6. ✅ Provenance header in the `.ink` (generator version, model, brief hash, date, reviewer); answer cache.
 7. ✅ Tests with a fake model client, as in `translation-qa`; CI runs them without a model (`ci/story-gen.sh`).
 8. End to end: brief → story → tagger → export → Hungarian translation (✋) → checks → WebGL build.
+   So far: *Night Ferry* (`openai/gpt-oss-120b` on Groq, `--knot-prefix ferry`) is the demo's second story, next to
+   *The Sunday Caller*, chosen from a story menu; keyed, exported, checked and played through. Hungarian translation
+   and the WebGL build are still open.
    README: what is generated, what is the author's, and the measured cost and time of a run.
 
 ## Open decisions
@@ -264,5 +266,5 @@ Design and alternatives: [ADR 0010](adr/0010-story-generator-gated-by-the-pipeli
 - Primary exchange format: PO (Poedit-friendly) recommended, XLIFF secondary.
 - WebGL demo location: itch.io or armands.dev.
 - Render pipeline: Built-in (simpler, smaller WebGL) recommended over URP.
-- Story generator (step 11): default model or service; Ink compiler outside Unity (inklecate) or batch-mode Unity;
-  whether the generated story replaces the current demo story or sits next to it.
+- Story generator (step 11): default model or service; Ink compiler outside Unity (inklecate) or batch-mode Unity.
+  Decided: the generated story sits next to the demo story, chosen from a story menu.

@@ -12,6 +12,8 @@ namespace NarrativePipeline
     /// Shows a <see cref="DialogueRunner"/>'s story in a <see cref="DialogueBoxView"/> and applies the reader's settings.
     /// Input: Space / Enter / gamepad A / click to continue (first press finishes the typewriter), arrows or d-pad and
     /// Enter / A to pick a choice, number keys 1–9 as shortcuts, Esc / Start for the settings menu.
+    /// With two or more <see cref="Stories"/>, a story menu opens first, in the dialogue box: the titles are its choices,
+    /// so it is operated exactly like a choice. The end screen then also offers the menu again.
     /// </summary>
     [AddComponentMenu("Narrative Pipeline/Dialogue Presenter")]
     public sealed class DialoguePresenter : MonoBehaviour
@@ -23,6 +25,8 @@ namespace NarrativePipeline
         [SerializeField] Button menuButton;
         [Tooltip("Load and save the reader settings in PlayerPrefs.")]
         [SerializeField] bool persistSettings = true;
+        [Tooltip("Stories to choose from. With two or more, a story menu opens first (turn off the runner's Start Automatically).")]
+        [SerializeField] List<StoryOption> stories = new List<StoryOption>();
 
         readonly TextReveal reveal = new TextReveal();
         InputAction advanceAction, menuAction, numberAction;
@@ -45,6 +49,20 @@ namespace NarrativePipeline
         public bool IsRevealing => reveal.IsRevealing;
         public bool IsShowingChoices => choices != null && choicesVisible;
         public bool HasEnded { get; private set; }
+        /// <summary>The story menu is on screen: <see cref="ChooseVisible"/> starts the story at that position.</summary>
+        public bool IsShowingStoryMenu { get; private set; }
+        /// <summary>True with two or more playable stories.</summary>
+        public bool HasStoryMenu => Playable.Count >= 2;
+        /// <summary>The stories in menu order (those with a compiled story).</summary>
+        public IReadOnlyList<StoryOption> Stories => Playable;
+
+        List<StoryOption> Playable => stories == null ? new List<StoryOption>() : stories.Where(s => s != null && s.CompiledStory).ToList();
+
+        /// <summary>Sets the stories of the menu (the demo builder and tests).</summary>
+        public void SetStories(IEnumerable<StoryOption> options) => stories = options?.ToList() ?? new List<StoryOption>();
+
+        /// <summary>A story's title in the current language.</summary>
+        public string StoryTitle(StoryOption story) => uiText(NarrativePipeline.UiText.StoryTitleKey(story.Id), story.Title);
         public bool IsMenuOpen => settingsMenu != null && settingsMenu.IsOpen;
         public DialogueLine CurrentLine => line;
         /// <summary>The choices on screen, in display order (empty when none are shown).</summary>
@@ -85,6 +103,11 @@ namespace NarrativePipeline
             runner = dialogueRunner; view = dialogueView; settingsMenu = menu; menuButton = openMenuButton; persistSettings = persist;
             if (!persist) Settings = new ReaderSettings();
             if (active) OnEnable();
+        }
+
+        void Start()
+        {
+            if (HasStoryMenu && (runner == null || runner.Session == null)) ShowStoryMenu();
         }
 
         void Awake()
@@ -163,7 +186,7 @@ namespace NarrativePipeline
         /// <summary>Continue: finishes the typewriter, or shows the next line. Ignored while choices or the menu are up.</summary>
         public void Submit()
         {
-            if (Time.frameCount == blockedFrame || IsMenuOpen || runner == null || runner.Session == null) return;
+            if (Time.frameCount == blockedFrame || IsMenuOpen || IsShowingStoryMenu || runner == null || runner.Session == null) return;
             if (reveal.IsRevealing)
             {
                 reveal.Complete();
@@ -177,6 +200,7 @@ namespace NarrativePipeline
         /// <summary>Picks the n-th visible choice (0-based).</summary>
         public void ChooseVisible(int index)
         {
+            if (IsShowingStoryMenu) { StartStoryAt(index); return; }
             if (IsMenuOpen || !IsShowingChoices || waitForRelease || index < 0 || index >= choices.Count) return;
             // The key or button press that chose must not also continue the next line in the same frame.
             blockedFrame = Time.frameCount;
@@ -240,6 +264,7 @@ namespace NarrativePipeline
         {
             line = shown;
             HasEnded = false;
+            IsShowingStoryMenu = false;
             // When the line is the last before a choice, the choices appear as soon as it is fully shown.
             var session = runner.Session;
             choices = session != null && session.HasChoices ? session.Choices.ToList() : null;
@@ -275,6 +300,36 @@ namespace NarrativePipeline
             runner.Restart();
         }
 
+        /// <summary>Shows the story menu (at start, and from the end screen's second button).</summary>
+        public void ShowStoryMenu()
+        {
+            // From the end screen, the key that ended the story must be released first (as for Play again).
+            if (IsMenuOpen || !HasStoryMenu || (HasEnded && waitForRelease)) return;
+            blockedFrame = Time.frameCount;
+            IsShowingStoryMenu = true;
+            HasEnded = false;
+            line = null;
+            choices = null;
+            choicesVisible = false;
+            reveal.Complete();
+            waitForRelease = advanceAction != null && advanceAction.IsPressed();
+            if (EventSystem.current) EventSystem.current.SetSelectedGameObject(null);
+            Render(animate: false);
+        }
+
+        /// <summary>Starts the story at <paramref name="index"/> of <see cref="Stories"/> and shows its first line.</summary>
+        public void StartStoryAt(int index)
+        {
+            var playable = Playable;
+            if (!IsShowingStoryMenu || IsMenuOpen || waitForRelease || runner == null || index < 0 || index >= playable.Count) return;
+            blockedFrame = Time.frameCount;
+            IsShowingStoryMenu = false;
+            if (EventSystem.current) EventSystem.current.SetSelectedGameObject(null);
+            runner.CompiledStory = playable[index].CompiledStory;
+            runner.StartStory(playable[index].CompiledStory.text);
+            runner.Advance();
+        }
+
         void ShowChoices()
         {
             choicesVisible = true;
@@ -285,12 +340,26 @@ namespace NarrativePipeline
         void Render(bool animate)
         {
             if (view == null) return;
+            if (IsShowingStoryMenu)
+            {
+                var titles = Playable.Select(StoryTitle).ToList();
+                var items = view.Show(null, Ui("story.choose"), titles);
+                for (int i = 0; i < items.Count; i++)
+                {
+                    int index = i;
+                    items[i].onClick.AddListener(() => StartStoryAt(index));
+                }
+                if (items.Count > 0 && EventSystem.current && !IsMenuOpen) EventSystem.current.SetSelectedGameObject(items[0].gameObject);
+                return;
+            }
             if (HasEnded)
             {
-                var end = view.Show(null, Ui("story.end"), new[] { Ui("story.restart") });
+                var labels = HasStoryMenu ? new[] { Ui("story.restart"), Ui("story.menu") } : new[] { Ui("story.restart") };
+                var end = view.Show(null, Ui("story.end"), labels);
                 if (end.Count > 0)
                 {
                     end[0].onClick.AddListener(Restart);
+                    if (end.Count > 1) end[1].onClick.AddListener(ShowStoryMenu);
                     if (EventSystem.current && !IsMenuOpen) EventSystem.current.SetSelectedGameObject(end[0].gameObject);
                 }
                 return;

@@ -78,6 +78,34 @@ MonoBehaviour:
     m_Localized: Play again
     m_Metadata:
       m_Items: []
+  - m_Id: 113761968508928
+    m_Localized: Caller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1399186628595712
+    m_Localized: Choose a story
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1399186632790016
+    m_Localized: Choose another story
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1399186632790017
+    m_Localized: Night Ferry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1399186632790018
+    m_Localized: The Sunday Caller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1399186632790019
+    m_Localized: Ferryman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1399186632790020
+    m_Localized: Passenger
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

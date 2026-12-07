@@ -4,3 +4,1247 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: narrative-pipeline-unity\n"
+
+#. speaker: narrator
+#. scene: ferry_start
+#: Assets/Demo/Story/night_ferry.ink:11
+msgctxt "ferry_start_001"
+msgid "You step onto the ferry, the lake a black sheet beneath the moon."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ferry_start
+#. previous: You step onto the ferry, the lake a black sheet beneath the moon.
+#: Assets/Demo/Story/night_ferry.ink:12
+msgctxt "ferry_start_002"
+msgid "The old ferryman nods once, his lantern casting a thin circle of light on the deck."
+msgstr ""
+
+#. speaker: ferryman
+#. scene: ferry_start
+#. previous: The old ferryman nods once, his lantern casting a thin circle of light on the deck.
+#: Assets/Demo/Story/night_ferry.ink:13
+msgctxt "ferry_start_003"
+msgid "All aboard, mind the rail."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ferry_start
+#. previous: All aboard, mind the rail.
+#: Assets/Demo/Story/night_ferry.ink:14
+msgctxt "ferry_start_004"
+msgid "A young woman with a heavy suitcase finds the seat opposite you, her shoulders tense."
+msgstr ""
+
+#. speaker: passenger
+#. scene: ferry_start
+#. previous: A young woman with a heavy suitcase finds the seat opposite you, her shoulders tense.
+#: Assets/Demo/Story/night_ferry.ink:15
+msgctxt "ferry_start_005"
+msgid "Thank you, I hope the water stays calm."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ferry_start
+#. previous: Thank you, I hope the water stays calm.
+#: Assets/Demo/Story/night_ferry.ink:16
+msgctxt "ferry_start_006"
+msgid "The ferry pulls away, the engine humming low as the shore fades into darkness."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ferry_cross_halfway
+#. previous: The ferry pulls away, the engine humming low as the shore fades into darkness.
+#: Assets/Demo/Story/night_ferry.ink:20
+msgctxt "ferry_cross_halfway_001"
+msgid "Halfway across the lake the engine shudders and then falls silent."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ferry_cross_halfway
+#. previous: Halfway across the lake the engine shudders and then falls silent.
+#: Assets/Demo/Story/night_ferry.ink:21
+msgctxt "ferry_cross_halfway_002"
+msgid "The ferry drifts, a black void surrounding you, and the lanterns flicker weakly."
+msgstr ""
+
+#. speaker: ferryman
+#. scene: ferry_cross_halfway
+#. previous: The ferry drifts, a black void surrounding you, and the lanterns flicker weakly.
+#: Assets/Demo/Story/night_ferry.ink:22
+msgctxt "ferry_cross_halfway_003"
+msgid "Seems we've lost power, hold steady."
+msgstr ""
+
+#. speaker: passenger
+#. scene: ferry_cross_halfway
+#. previous: Seems we've lost power, hold steady.
+#: Assets/Demo/Story/night_ferry.ink:23
+msgctxt "ferry_cross_halfway_004"
+msgid "The water feels colder now."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ferry_cross_halfway
+#. previous: The water feels colder now.
+#: Assets/Demo/Story/night_ferry.ink:24
+msgctxt "ferry_cross_halfway_005"
+msgid "A thin mist rises from the lake, wrapping the deck in a hushed veil."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ferry_cross_halfway
+#. previous: A thin mist rises from the lake, wrapping the deck in a hushed veil.
+#: Assets/Demo/Story/night_ferry.ink:25
+msgctxt "ferry_cross_halfway_006"
+msgid "You hear the faint hum of the radio as it comes to life on its own."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ferry_radio_message
+#. previous: You hear the faint hum of the radio as it comes to life on its own.
+#: Assets/Demo/Story/night_ferry.ink:29
+msgctxt "ferry_radio_message_001"
+msgid "A thin crackle erupts from the old radio, filling the cold air with static."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ferry_radio_message
+#. previous: A thin crackle erupts from the old radio, filling the cold air with static.
+#: Assets/Demo/Story/night_ferry.ink:30
+msgctxt "ferry_radio_message_002"
+msgid "Through the hiss, a voice falters, distorted but urgent, repeating a name."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ferry_radio_message
+#. previous: Through the hiss, a voice falters, distorted but urgent, repeating a name.
+#: Assets/Demo/Story/night_ferry.ink:31
+msgctxt "ferry_radio_message_003"
+msgid "\"...Elena... don't open the suitcase...\" the words loop, as if meant for someone aboard."
+msgstr ""
+
+#. speaker: passenger
+#. scene: ferry_radio_message
+#. previous: "...Elena... don't open the suitcase..." the words loop, as if meant for someone aboard.
+#: Assets/Demo/Story/night_ferry.ink:32
+msgctxt "ferry_radio_message_004"
+msgid "I won't open it, I promise."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ferry_radio_message
+#. previous: I won't open it, I promise.
+#: Assets/Demo/Story/night_ferry.ink:33
+msgctxt "ferry_radio_message_005"
+msgid "The lantern flickers, casting long shadows over the deck."
+msgstr ""
+
+#. type: choice
+#. scene: ferry_radio_message
+#. previous: The lantern flickers, casting long shadows over the deck.
+#. max length: 40
+#: Assets/Demo/Story/night_ferry.ink:34
+msgctxt "ferry_radio_message_006"
+msgid "Listen closely"
+msgstr ""
+
+#. type: choice
+#. scene: ferry_radio_message
+#. previous: The lantern flickers, casting long shadows over the deck.
+#. max length: 40
+#: Assets/Demo/Story/night_ferry.ink:36
+msgctxt "ferry_radio_message_007"
+msgid "Ignore the static"
+msgstr ""
+
+#. speaker: narrator
+#. scene: ferry_listen
+#. previous: The lantern flickers, casting long shadows over the deck.
+#: Assets/Demo/Story/night_ferry.ink:40
+msgctxt "ferry_listen_001"
+msgid "The static crackles louder, a harsh hiss that rattles the cabin."
+msgstr ""
+
+#. speaker: passenger
+#. scene: ferry_listen
+#. previous: The static crackles louder, a harsh hiss that rattles the cabin.
+#: Assets/Demo/Story/night_ferry.ink:41
+msgctxt "ferry_listen_002"
+msgid "I won't let it out."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ferry_listen
+#. previous: I won't let it out.
+#: Assets/Demo/Story/night_ferry.ink:42
+msgctxt "ferry_listen_003"
+msgid "A cold wind howls over the water, and the deck wood moans beneath your feet."
+msgstr ""
+
+#. speaker: ferryman
+#. scene: ferry_listen
+#. previous: A cold wind howls over the water, and the deck wood moans beneath your feet.
+#: Assets/Demo/Story/night_ferry.ink:43
+msgctxt "ferry_listen_004"
+msgid "Do not touch the suitcase."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ferry_listen
+#. previous: Do not touch the suitcase.
+#: Assets/Demo/Story/night_ferry.ink:44
+msgctxt "ferry_listen_005"
+msgid "The lake presses close, the ferry's hull creaking in the night."
+msgstr ""
+
+#. type: choice
+#. scene: ferry_listen
+#. previous: The lake presses close, the ferry's hull creaking in the night.
+#. max length: 40
+#: Assets/Demo/Story/night_ferry.ink:45
+msgctxt "ferry_listen_006"
+msgid "Ask her about the suitcase"
+msgstr ""
+
+#. type: choice
+#. scene: ferry_listen
+#. previous: The lake presses close, the ferry's hull creaking in the night.
+#. max length: 40
+#: Assets/Demo/Story/night_ferry.ink:47
+msgctxt "ferry_listen_007"
+msgid "Stay silent"
+msgstr ""
+
+#. speaker: narrator
+#. scene: ferry_ignore
+#. previous: The lake presses close, the ferry's hull creaking in the night.
+#: Assets/Demo/Story/night_ferry.ink:51
+msgctxt "ferry_ignore_001"
+msgid "You turn away from the radio, the static fading into the night."
+msgstr ""
+
+#. speaker: ferryman
+#. scene: ferry_ignore
+#. previous: You turn away from the radio, the static fading into the night.
+#: Assets/Demo/Story/night_ferry.ink:52
+msgctxt "ferry_ignore_002"
+msgid "Do you need any assistance, traveler?"
+msgstr ""
+
+#. speaker: narrator
+#. scene: ferry_ignore
+#. previous: Do you need any assistance, traveler?
+#: Assets/Demo/Story/night_ferry.ink:53
+msgctxt "ferry_ignore_003"
+msgid "The old man's lantern swings, casting long shadows that dance over the water."
+msgstr ""
+
+#. speaker: ferryman
+#. scene: ferry_ignore
+#. previous: The old man's lantern swings, casting long shadows that dance over the water.
+#: Assets/Demo/Story/night_ferry.ink:54
+msgctxt "ferry_ignore_004"
+msgid "Hold steady, the engine is coughing back to life."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ferry_ignore
+#. previous: Hold steady, the engine is coughing back to life.
+#: Assets/Demo/Story/night_ferry.ink:55
+msgctxt "ferry_ignore_005"
+msgid "A low rumble spreads through the hull as the propeller turns again."
+msgstr ""
+
+#. speaker: passenger
+#. scene: ferry_ignore
+#. previous: A low rumble spreads through the hull as the propeller turns again.
+#: Assets/Demo/Story/night_ferry.ink:56
+msgctxt "ferry_ignore_006"
+msgid "Thank you, I think we’ll be all right."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ferry_ignore
+#. previous: Thank you, I think we’ll be all right.
+#: Assets/Demo/Story/night_ferry.ink:57
+msgctxt "ferry_ignore_007"
+msgid "The ferry glides forward, the lake swallowing the darkness behind you."
+msgstr ""
+
+#. speaker: passenger
+#. scene: ferry_ask_suitcase
+#. previous: The ferry glides forward, the lake swallowing the darkness behind you.
+#: Assets/Demo/Story/night_ferry.ink:61
+msgctxt "ferry_ask_suitcase_001"
+msgid "It’s a memory I’m not ready to carry, hidden in this weight."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ferry_ask_suitcase
+#. previous: It’s a memory I’m not ready to carry, hidden in this weight.
+#: Assets/Demo/Story/night_ferry.ink:62
+msgctxt "ferry_ask_suitcase_002"
+msgid "You feel the cold air tighten around the ferry as the lake swallows the horizon."
+msgstr ""
+
+#. speaker: passenger
+#. scene: ferry_ask_suitcase
+#. previous: You feel the cold air tighten around the ferry as the lake swallows the horizon.
+#: Assets/Demo/Story/night_ferry.ink:63
+msgctxt "ferry_ask_suitcase_003"
+msgid "Leave it locked, let the darkness keep its secret."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ferry_ask_suitcase
+#. previous: Leave it locked, let the darkness keep its secret.
+#: Assets/Demo/Story/night_ferry.ink:64
+msgctxt "ferry_ask_suitcase_004"
+msgid "The ferryman watches the water, his eyes reflecting the moonlit waves."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ferry_ask_suitcase
+#. previous: The ferryman watches the water, his eyes reflecting the moonlit waves.
+#: Assets/Demo/Story/night_ferry.ink:65
+msgctxt "ferry_ask_suitcase_005"
+msgid "Silence settles, and the night closes over the ferry, quiet and resigned."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ferry_stay_silent
+#. previous: Silence settles, and the night closes over the ferry, quiet and resigned.
+#: Assets/Demo/Story/night_ferry.ink:69
+msgctxt "ferry_stay_silent_001"
+msgid "The radio clicks on briefly, a single note echoing through the cabin."
+msgstr ""
+
+#. speaker: ferryman
+#. scene: ferry_stay_silent
+#. previous: The radio clicks on briefly, a single note echoing through the cabin.
+#: Assets/Demo/Story/night_ferry.ink:70
+msgctxt "ferry_stay_silent_002"
+msgid "Engine's back, hold fast."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ferry_stay_silent
+#. previous: Engine's back, hold fast.
+#: Assets/Demo/Story/night_ferry.ink:71
+msgctxt "ferry_stay_silent_003"
+msgid "A low hum spreads, pushing the darkness back toward the lake."
+msgstr ""
+
+#. speaker: passenger
+#. scene: ferry_stay_silent
+#. previous: A low hum spreads, pushing the darkness back toward the lake.
+#: Assets/Demo/Story/night_ferry.ink:72
+msgctxt "ferry_stay_silent_004"
+msgid "I... I thought it would never stop."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ferry_stay_silent
+#. previous: I... I thought it would never stop.
+#: Assets/Demo/Story/night_ferry.ink:73
+msgctxt "ferry_stay_silent_005"
+msgid "The ferry lurches forward, lights steadier now, and the night fades behind you."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ring
+#: Assets/Demo/Story/story.ink:11
+msgctxt "ring_001"
+msgid "The woman upstairs is cleaning. Again."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ring
+#. previous: The woman upstairs is cleaning. Again.
+#: Assets/Demo/Story/story.ink:12
+msgctxt "ring_002"
+msgid "For days you knew her only by sound."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ring
+#. previous: For days you knew her only by sound.
+#: Assets/Demo/Story/story.ink:13
+msgctxt "ring_003"
+msgid "Mornings: furniture shoved about. Afternoons: something heavy, lifted, set down, lifted again."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ring
+#. previous: Mornings: furniture shoved about. Afternoons: something heavy, lifted, set down, lifted again.
+#: Assets/Demo/Story/story.ink:14
+msgctxt "ring_004"
+msgid "At night she scrubs. Long, hard strokes, right above your bed."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ring
+#. previous: At night she scrubs. Long, hard strokes, right above your bed.
+#: Assets/Demo/Story/story.ink:15
+msgctxt "ring_018"
+msgid "Other nights the broom is her weapon, jabbed into corners and under furniture, poking at something."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ring
+#. previous: Other nights the broom is her weapon, jabbed into corners and under furniture, poking at something.
+#: Assets/Demo/Story/story.ink:16
+msgctxt "ring_019"
+msgid "Then a crash, like concrete blocks tipped over one by one. Then a long, slow scratching..."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ring
+#. previous: Then a crash, like concrete blocks tipped over one by one. Then a long, slow scratching...
+#: Assets/Demo/Story/story.ink:17
+msgctxt "ring_020"
+msgid "And she shouts questions. Furious or terrified, you can't tell. Nobody ever answers."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ring
+#. previous: And she shouts questions. Furious or terrified, you can't tell. Nobody ever answers.
+#: Assets/Demo/Story/story.ink:18
+msgctxt "ring_005"
+msgid "The walls in this building are thin, so some nights it sounds as if she were cleaning your flat, not hers."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ring
+#. previous: The walls in this building are thin, so some nights it sounds as if she were cleaning your flat, not hers.
+#: Assets/Demo/Story/story.ink:19
+msgctxt "ring_006"
+msgid "When she has finished the floor, she starts on the heating pipes."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ring
+#. previous: When she has finished the floor, she starts on the heating pipes.
+#: Assets/Demo/Story/story.ink:20
+msgctxt "ring_007"
+msgid "Three sharp knocks. Silence. Then three again. The radiator by your bed clangs with every one."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ring
+#. previous: Three sharp knocks. Silence. Then three again. The radiator by your bed clangs with every one.
+#: Assets/Demo/Story/story.ink:21
+msgctxt "ring_021"
+msgid "Late at night, a clatter, then you hear glass marbles rolling across her floor, right above your head."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ring
+#. previous: Late at night, a clatter, then you hear glass marbles rolling across her floor, right above your head.
+#: Assets/Demo/Story/story.ink:22
+msgctxt "ring_008"
+msgid "On your third night you knocked back, hard, with a wooden spoon."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ring
+#. previous: On your third night you knocked back, hard, with a wooden spoon.
+#: Assets/Demo/Story/story.ink:23
+msgctxt "ring_009"
+msgid "She answered at once: three, then three again. Your rhythm, exactly."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ring
+#. previous: She answered at once: three, then three again. Your rhythm, exactly.
+#: Assets/Demo/Story/story.ink:24
+msgctxt "ring_010"
+msgid "On the fifth day you went up to confront her. You rang the bell at number twelve twice."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ring
+#. previous: On the fifth day you went up to confront her. You rang the bell at number twelve twice.
+#: Assets/Demo/Story/story.ink:25
+msgctxt "ring_011"
+msgid "The door opened on the chain. A thin, grey woman. Her hands were red raw."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ring
+#. previous: The door opened on the chain. A thin, grey woman. Her hands were red raw.
+#: Assets/Demo/Story/story.ink:26
+msgctxt "ring_022"
+msgid "You asked about the noise. Noise? She slept like a log, she said. She remembered nothing."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ring
+#. previous: You asked about the noise. Noise? She slept like a log, she said. She remembered nothing.
+#: Assets/Demo/Story/story.ink:27
+msgctxt "ring_023"
+msgid "Behind her, the whole floor was soaking wet."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ring
+#. previous: Behind her, the whole floor was soaking wet.
+#: Assets/Demo/Story/story.ink:28
+msgctxt "ring_012"
+msgid "Since then your bathroom has smelled of chemicals. It comes up through the drain."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ring
+#. previous: Since then your bathroom has smelled of chemicals. It comes up through the drain.
+#: Assets/Demo/Story/story.ink:29
+msgctxt "ring_013"
+msgid "Tonight you were nearly asleep when the knocking began. Now you lie awake, counting. One... Two..."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ring
+#. previous: Tonight you were nearly asleep when the knocking began. Now you lie awake, counting. One... Two...
+#: Assets/Demo/Story/story.ink:30
+msgctxt "ring_014"
+msgid "Then, just before midnight on Sunday, the phone in the hall starts to ring."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ring
+#. previous: Then, just before midnight on Sunday, the phone in the hall starts to ring.
+#: Assets/Demo/Story/story.ink:31
+msgctxt "ring_015"
+msgid "Nobody has this number: you moved in nine days ago and haven't given it to anyone."
+msgstr ""
+
+#. speaker: narrator
+#. scene: ring
+#. previous: Nobody has this number: you moved in nine days ago and haven't given it to anyone.
+#: Assets/Demo/Story/story.ink:32
+msgctxt "ring_024"
+msgid "The landlord never got the spare keys back from the old tenant..."
+msgstr ""
+
+#. type: choice
+#. scene: ring
+#. previous: The landlord never got the spare keys back from the old tenant...
+#: Assets/Demo/Story/story.ink:33
+msgctxt "ring_016"
+msgid "Answer the phone"
+msgstr ""
+
+#. type: choice
+#. scene: ring
+#. previous: The landlord never got the spare keys back from the old tenant...
+#: Assets/Demo/Story/story.ink:35
+msgctxt "ring_017"
+msgid "Let it ring"
+msgstr ""
+
+#. speaker: narrator
+#. scene: let_it_ring
+#. previous: The landlord never got the spare keys back from the old tenant...
+#: Assets/Demo/Story/story.ink:39
+msgctxt "let_it_ring_001"
+msgid "You pull the blanket over your head."
+msgstr ""
+
+#. speaker: narrator
+#. scene: let_it_ring
+#. previous: You pull the blanket over your head.
+#: Assets/Demo/Story/story.ink:40
+msgctxt "let_it_ring_002"
+msgid "The phone rings on. Upstairs, the scrubbing stops, as if she were listening too."
+msgstr ""
+
+#. speaker: narrator
+#. scene: let_it_ring
+#. previous: The phone rings on. Upstairs, the scrubbing stops, as if she were listening too.
+#: Assets/Demo/Story/story.ink:41
+msgctxt "let_it_ring_006"
+msgid "Then you hear her voice, right above you, screaming questions. What do you want?! Who let you in?!"
+msgstr ""
+
+#. speaker: narrator
+#. scene: let_it_ring
+#. previous: Then you hear her voice, right above you, screaming questions. What do you want?! Who let you in?!
+#: Assets/Demo/Story/story.ink:42
+msgctxt "let_it_ring_003"
+msgid "Twenty rings. Thirty. This flat has no answering machine, so the ringing goes on and on."
+msgstr ""
+
+#. speaker: narrator
+#. scene: let_it_ring
+#. previous: Twenty rings. Thirty. This flat has no answering machine, so the ringing goes on and on.
+#: Assets/Demo/Story/story.ink:43
+msgctxt "let_it_ring_004"
+msgid "Three knocks on the pipe. Faster now, more rhythmic. Impatient."
+msgstr ""
+
+#. speaker: narrator
+#. scene: let_it_ring
+#. previous: Three knocks on the pipe. Faster now, more rhythmic. Impatient.
+#: Assets/Demo/Story/story.ink:44
+msgctxt "let_it_ring_005"
+msgid "You get up."
+msgstr ""
+
+#. speaker: narrator
+#. scene: call
+#. previous: You get up.
+#: Assets/Demo/Story/story.ink:48
+msgctxt "call_001"
+msgid "You lift the receiver. The plastic is cold and damp, as if it had been left outside."
+msgstr ""
+
+#. speaker: narrator
+#. scene: call
+#. previous: You lift the receiver. The plastic is cold and damp, as if it had been left outside.
+#: Assets/Demo/Story/story.ink:49
+msgctxt "call_002"
+msgid "You hear someone breathing on the line. Slow and wet, the way people breathe through a scarf in winter."
+msgstr ""
+
+#. speaker: narrator
+#. scene: call
+#. previous: You hear someone breathing on the line. Slow and wet, the way people breathe through a scarf in winter.
+#: Assets/Demo/Story/story.ink:50
+msgctxt "call_003"
+msgid "Behind the breathing, another sound rises. A brush on a wet floor. Long, hard strokes."
+msgstr ""
+
+#. speaker: narrator
+#. scene: call
+#. previous: Behind the breathing, another sound rises. A brush on a wet floor. Long, hard strokes.
+#: Assets/Demo/Story/story.ink:51
+msgctxt "call_004"
+msgid "The same strokes you can hear through your ceiling. Not similar. The same, stroke for stroke."
+msgstr ""
+
+#. speaker: caller
+#. scene: call
+#. previous: The same strokes you can hear through your ceiling. Not similar. The same, stroke for stroke.
+#: Assets/Demo/Story/story.ink:52
+msgctxt "call_005"
+msgid "{caller_name}? {caller_name}, is that you?"
+msgstr ""
+
+#. speaker: narrator
+#. scene: call
+#. previous: {caller_name}? {caller_name}, is that you?
+#: Assets/Demo/Story/story.ink:53
+msgctxt "call_006"
+msgid "An old woman's voice, rasping, but now and then it cracks like a girl's."
+msgstr ""
+
+#. speaker: narrator
+#. scene: call
+#. previous: An old woman's voice, rasping, but now and then it cracks like a girl's.
+#: Assets/Demo/Story/story.ink:54
+msgctxt "call_007"
+msgid "Overhead, something heavy is dragged across the floor. It stops above the hall. Above you."
+msgstr ""
+
+#. speaker: caller
+#. scene: call
+#. previous: Overhead, something heavy is dragged across the floor. It stops above the hall. Above you.
+#: Assets/Demo/Story/story.ink:55
+msgctxt "call_008"
+msgid "Is she at it again, up there? I can hear her from here."
+msgstr ""
+
+#. type: choice
+#. scene: call
+#. previous: Is she at it again, up there? I can hear her from here.
+#. max length: 40
+#: Assets/Demo/Story/story.ink:56
+msgctxt "call_009"
+msgid "Say you're {caller_name}"
+msgstr ""
+
+#. type: choice
+#. scene: call
+#. previous: Is she at it again, up there? I can hear her from here.
+#. max length: 40
+#: Assets/Demo/Story/story.ink:59
+msgctxt "call_010"
+msgid "Say it's a wrong number"
+msgstr ""
+
+#. speaker: narrator
+#. scene: pretend
+#. previous: Is she at it again, up there? I can hear her from here.
+#: Assets/Demo/Story/story.ink:63
+msgctxt "pretend_001"
+msgid "\"Yes,\" you say. \"It's me.\" Your voice sounds strange in the empty hall."
+msgstr ""
+
+#. speaker: caller
+#. scene: pretend
+#. previous: "Yes," you say. "It's me." Your voice sounds strange in the empty hall.
+#: Assets/Demo/Story/story.ink:64
+msgctxt "pretend_002"
+msgid "Oh, thank God. They told me you'd moved out. I knew you'd never leave that flat."
+msgstr ""
+
+#. speaker: caller
+#. scene: pretend
+#. previous: Oh, thank God. They told me you'd moved out. I knew you'd never leave that flat.
+#: Assets/Demo/Story/story.ink:65
+msgctxt "pretend_003"
+msgid "Are your hands still raw? You always scrubbed until they bled."
+msgstr ""
+
+#. speaker: caller
+#. scene: pretend
+#. previous: Are your hands still raw? You always scrubbed until they bled.
+#: Assets/Demo/Story/story.ink:66
+msgctxt "pretend_004"
+msgid "You sound tired, love. Are you still cleaning? You promised me you'd stop."
+msgstr ""
+
+#. speaker: narrator
+#. scene: pretend
+#. previous: You sound tired, love. Are you still cleaning? You promised me you'd stop.
+#: Assets/Demo/Story/story.ink:67
+msgctxt "pretend_005"
+msgid "Upstairs, a bucket is set down. Water slops over the edge."
+msgstr ""
+
+#. speaker: caller
+#. scene: pretend
+#. previous: Upstairs, a bucket is set down. Water slops over the edge.
+#: Assets/Demo/Story/story.ink:68
+msgctxt "pretend_006"
+msgid "I told you, it doesn't come out of the boards. No matter how long you scrub."
+msgstr ""
+
+#. speaker: caller
+#. scene: pretend
+#. previous: I told you, it doesn't come out of the boards. No matter how long you scrub.
+#: Assets/Demo/Story/story.ink:69
+msgctxt "pretend_011"
+msgid "Remember what you always said? Three knocks is her."
+msgstr ""
+
+#. speaker: caller
+#. scene: pretend
+#. previous: Remember what you always said? Three knocks is her.
+#: Assets/Demo/Story/story.ink:70
+msgctxt "pretend_012"
+msgid "Four is the other one. And when it knocks four times, it is coming for the one below."
+msgstr ""
+
+#. speaker: narrator
+#. scene: pretend
+#. previous: Four is the other one. And when it knocks four times, it is coming for the one below.
+#: Assets/Demo/Story/story.ink:71
+msgctxt "pretend_007"
+msgid "\"What doesn't?\" The question is out before you can stop it."
+msgstr ""
+
+#. speaker: caller
+#. scene: pretend
+#. previous: "What doesn't?" The question is out before you can stop it.
+#: Assets/Demo/Story/story.ink:72
+msgctxt "pretend_008"
+msgid "Don't, love. Don't play games. Not tonight."
+msgstr ""
+
+#. speaker: narrator
+#. scene: pretend
+#. previous: Don't, love. Don't play games. Not tonight.
+#: Assets/Demo/Story/story.ink:73
+msgctxt "pretend_009"
+msgid "The line goes quiet."
+msgstr ""
+
+#. speaker: caller
+#. scene: pretend
+#. previous: The line goes quiet.
+#: Assets/Demo/Story/story.ink:74
+msgctxt "pretend_010"
+msgid "You know what it is, {caller_name}. You were there. We both were."
+msgstr ""
+
+#. speaker: narrator
+#. scene: wrong_number
+#. previous: You know what it is, {caller_name}. You were there. We both were.
+#: Assets/Demo/Story/story.ink:78
+msgctxt "wrong_number_001"
+msgid "\"I'm sorry,\" you say. \"There's no {caller_name} here. You have the wrong number.\""
+msgstr ""
+
+#. speaker: caller
+#. scene: wrong_number
+#. previous: "I'm sorry," you say. "There's no {caller_name} here. You have the wrong number."
+#: Assets/Demo/Story/story.ink:79
+msgctxt "wrong_number_002"
+msgid "No. No, this is her number. I rang it every Sunday for forty years."
+msgstr ""
+
+#. speaker: caller
+#. scene: wrong_number
+#. previous: No. No, this is her number. I rang it every Sunday for forty years.
+#: Assets/Demo/Story/story.ink:80
+msgctxt "wrong_number_003"
+msgid "Which flat are you in?"
+msgstr ""
+
+#. speaker: narrator
+#. scene: wrong_number
+#. previous: Which flat are you in?
+#: Assets/Demo/Story/story.ink:81
+msgctxt "wrong_number_004"
+msgid "Her voice has changed. It is careful now, the way you speak to someone on a ledge."
+msgstr ""
+
+#. speaker: narrator
+#. scene: wrong_number
+#. previous: Her voice has changed. It is careful now, the way you speak to someone on a ledge.
+#: Assets/Demo/Story/story.ink:82
+msgctxt "wrong_number_005"
+msgid "You tell her. The line goes quiet."
+msgstr ""
+
+#. speaker: caller
+#. scene: wrong_number
+#. previous: You tell her. The line goes quiet.
+#: Assets/Demo/Story/story.ink:83
+msgctxt "wrong_number_006"
+msgid "Then you're in her flat, love. Forty years she lived there. Right where you're standing."
+msgstr ""
+
+#. speaker: caller
+#. scene: wrong_number
+#. previous: Then you're in her flat, love. Forty years she lived there. Right where you're standing.
+#: Assets/Demo/Story/story.ink:84
+msgctxt "wrong_number_007"
+msgid "At the end she cleaned day and night. She said the floor would never come clean."
+msgstr ""
+
+#. speaker: caller
+#. scene: wrong_number
+#. previous: At the end she cleaned day and night. She said the floor would never come clean.
+#: Assets/Demo/Story/story.ink:85
+msgctxt "wrong_number_012"
+msgid "Every night she went under the bed with the broom. She said they hid there. She screamed at them for hours."
+msgstr ""
+
+#. speaker: caller
+#. scene: wrong_number
+#. previous: Every night she went under the bed with the broom. She said they hid there. She screamed at them for hours.
+#: Assets/Demo/Story/story.ink:86
+msgctxt "wrong_number_008"
+msgid "The woman upstairs was the only one who heard her. They knocked to each other on the pipe."
+msgstr ""
+
+#. speaker: narrator
+#. scene: wrong_number
+#. previous: The woman upstairs was the only one who heard her. They knocked to each other on the pipe.
+#: Assets/Demo/Story/story.ink:87
+msgctxt "wrong_number_013"
+msgid "Above you, the scrubbing stops."
+msgstr ""
+
+#. speaker: narrator
+#. scene: wrong_number
+#. previous: Above you, the scrubbing stops.
+#: Assets/Demo/Story/story.ink:88
+msgctxt "wrong_number_014"
+msgid "On the line, the caller goes quiet. She heard it too."
+msgstr ""
+
+#. speaker: caller
+#. scene: wrong_number
+#. previous: On the line, the caller goes quiet. She heard it too.
+#: Assets/Demo/Story/story.ink:89
+msgctxt "wrong_number_009"
+msgid "Three knocks, then three again. So each would know the other was still there."
+msgstr ""
+
+#. speaker: caller
+#. scene: wrong_number
+#. previous: Three knocks, then three again. So each would know the other was still there.
+#: Assets/Demo/Story/story.ink:90
+msgctxt "wrong_number_015"
+msgid "She used to say: three knocks is her. Four is the other one."
+msgstr ""
+
+#. speaker: caller
+#. scene: wrong_number
+#. previous: She used to say: three knocks is her. Four is the other one.
+#: Assets/Demo/Story/story.ink:91
+msgctxt "wrong_number_016"
+msgid "And when it knocks four times, it is coming for the one below."
+msgstr ""
+
+#. speaker: caller
+#. scene: wrong_number
+#. previous: And when it knocks four times, it is coming for the one below.
+#: Assets/Demo/Story/story.ink:92
+msgctxt "wrong_number_017"
+msgid "Tell me you never knocked back."
+msgstr ""
+
+#. speaker: narrator
+#. scene: wrong_number
+#. previous: Tell me you never knocked back.
+#: Assets/Demo/Story/story.ink:93
+msgctxt "wrong_number_018"
+msgid "You don't answer."
+msgstr ""
+
+#. speaker: caller
+#. scene: wrong_number
+#. previous: You don't answer.
+#: Assets/Demo/Story/story.ink:94
+msgctxt "wrong_number_010"
+msgid "They took her away in the spring. She never told me what was under the bed."
+msgstr ""
+
+#. speaker: caller
+#. scene: wrong_number
+#. previous: They took her away in the spring. She never told me what was under the bed.
+#: Assets/Demo/Story/story.ink:95
+msgctxt "wrong_number_019"
+msgid "I still ring every Sunday. Nobody ever picks up."
+msgstr ""
+
+#. speaker: narrator
+#. scene: wrong_number
+#. previous: I still ring every Sunday. Nobody ever picks up.
+#: Assets/Demo/Story/story.ink:96
+msgctxt "wrong_number_011"
+msgid "Above your head, someone wrings out a cloth. You hear every drop."
+msgstr ""
+
+#. speaker: caller
+#. scene: the_request
+#. previous: Above your head, someone wrings out a cloth. You hear every drop.
+#: Assets/Demo/Story/story.ink:102
+msgctxt "the_request_001"
+msgid "Do something for me. Go to the radiator and knock on the pipe. Three times."
+msgstr ""
+
+#. speaker: caller
+#. scene: the_request
+#. previous: Do something for me. Go to the radiator and knock on the pipe. Three times.
+#: Assets/Demo/Story/story.ink:103
+msgctxt "the_request_002"
+msgid "Then listen. Just listen, and tell me what you hear."
+msgstr ""
+
+#. speaker: caller
+#. scene: the_request
+#. previous: Then listen. Just listen, and tell me what you hear.
+#: Assets/Demo/Story/story.ink:105
+msgctxt "the_request_011"
+msgid "Do something for me. Go to the radiator and knock on the pipe. Three times."
+msgstr ""
+
+#. speaker: caller
+#. scene: the_request
+#. previous: Do something for me. Go to the radiator and knock on the pipe. Three times.
+#: Assets/Demo/Story/story.ink:106
+msgctxt "the_request_012"
+msgid "Then listen. Just listen, and tell me what you hear."
+msgstr ""
+
+#. speaker: narrator
+#. scene: the_request
+#. previous: Then listen. Just listen, and tell me what you hear.
+#: Assets/Demo/Story/story.ink:108
+msgctxt "the_request_003"
+msgid "You carry the phone into the bedroom, as far as the cord will reach."
+msgstr ""
+
+#. speaker: narrator
+#. scene: the_request
+#. previous: You carry the phone into the bedroom, as far as the cord will reach.
+#: Assets/Demo/Story/story.ink:109
+msgctxt "the_request_004"
+msgid "The radiator is warm under your hand. It shouldn't be. The heating has been off for days."
+msgstr ""
+
+#. speaker: narrator
+#. scene: the_request
+#. previous: The radiator is warm under your hand. It shouldn't be. The heating has been off for days.
+#: Assets/Demo/Story/story.ink:110
+msgctxt "the_request_005"
+msgid "Upstairs, everything has gone still. No brush. No bucket. Someone is waiting."
+msgstr ""
+
+#. speaker: narrator
+#. scene: the_request
+#. previous: Upstairs, everything has gone still. No brush. No bucket. Someone is waiting.
+#: Assets/Demo/Story/story.ink:111
+msgctxt "the_request_010"
+msgid "A single marble rolls across the floor above, slowly, and stops over your head."
+msgstr ""
+
+#. speaker: narrator
+#. scene: the_request
+#. previous: A single marble rolls across the floor above, slowly, and stops over your head.
+#: Assets/Demo/Story/story.ink:112
+msgctxt "the_request_006"
+msgid "The chemical smell is stronger in here. Your eyes water."
+msgstr ""
+
+#. speaker: narrator
+#. scene: the_request
+#. previous: The chemical smell is stronger in here. Your eyes water.
+#: Assets/Demo/Story/story.ink:113
+msgctxt "the_request_007"
+msgid "On the line, the caller is holding her breath. So are you."
+msgstr ""
+
+#. type: choice
+#. scene: the_request
+#. previous: On the line, the caller is holding her breath. So are you.
+#: Assets/Demo/Story/story.ink:114
+msgctxt "the_request_008"
+msgid "Knock on the pipe"
+msgstr ""
+
+#. type: choice
+#. scene: the_request
+#. previous: On the line, the caller is holding her breath. So are you.
+#: Assets/Demo/Story/story.ink:116
+msgctxt "the_request_009"
+msgid "Hang up"
+msgstr ""
+
+#. speaker: narrator
+#. scene: do_it
+#. previous: On the line, the caller is holding her breath. So are you.
+#: Assets/Demo/Story/story.ink:120
+msgctxt "do_it_001"
+msgid "You knock. Three times. The pipe rings under your knuckles."
+msgstr ""
+
+#. speaker: narrator
+#. scene: do_it
+#. previous: You knock. Three times. The pipe rings under your knuckles.
+#: Assets/Demo/Story/story.ink:121
+msgctxt "do_it_002"
+msgid "For a moment, nothing."
+msgstr ""
+
+#. speaker: narrator
+#. scene: do_it
+#. previous: For a moment, nothing.
+#: Assets/Demo/Story/story.ink:122
+msgctxt "do_it_003"
+msgid "Then the answer comes. Four knocks, not three. Not on the pipe. On the floor, right above your head."
+msgstr ""
+
+#. speaker: narrator
+#. scene: do_it
+#. previous: Then the answer comes. Four knocks, not three. Not on the pipe. On the floor, right above your head.
+#: Assets/Demo/Story/story.ink:123
+msgctxt "do_it_004"
+msgid "The ceiling light sways on its cord. Plaster dust drifts down onto your pillow."
+msgstr ""
+
+#. speaker: narrator
+#. scene: do_it
+#. previous: The ceiling light sways on its cord. Plaster dust drifts down onto your pillow.
+#: Assets/Demo/Story/story.ink:125
+msgctxt "do_it_005"
+msgid "\"There you are, {caller_name},\" the voice sighs. It is no longer coming from the phone."
+msgstr ""
+
+#. speaker: narrator
+#. scene: do_it
+#. previous: "There you are, {caller_name}," the voice sighs. It is no longer coming from the phone.
+#: Assets/Demo/Story/story.ink:126
+msgctxt "do_it_006"
+msgid "It is in the room, behind you. And it is so glad you've come home."
+msgstr ""
+
+#. speaker: narrator
+#. scene: do_it
+#. previous: It is in the room, behind you. And it is so glad you've come home.
+#: Assets/Demo/Story/story.ink:127
+msgctxt "do_it_015"
+msgid "It has so many questions to ask you."
+msgstr ""
+
+#. speaker: narrator
+#. scene: do_it
+#. previous: It has so many questions to ask you.
+#: Assets/Demo/Story/story.ink:128
+msgctxt "do_it_007"
+msgid "You don't turn round. You find you don't want to. The floor needs cleaning, after all."
+msgstr ""
+
+#. speaker: narrator
+#. scene: do_it
+#. previous: You don't turn round. You find you don't want to. The floor needs cleaning, after all.
+#: Assets/Demo/Story/story.ink:129
+msgctxt "do_it_008"
+msgid "The scrubbing starts again. Not upstairs this time. Here, under your own hands."
+msgstr ""
+
+#. speaker: narrator
+#. scene: do_it
+#. previous: The scrubbing starts again. Not upstairs this time. Here, under your own hands.
+#: Assets/Demo/Story/story.ink:131
+msgctxt "do_it_017"
+msgid "The caller begins to whisper."
+msgstr ""
+
+#. speaker: caller
+#. scene: do_it
+#. previous: The caller begins to whisper.
+#: Assets/Demo/Story/story.ink:132
+msgctxt "do_it_009"
+msgid "Four. Did you count? Four."
+msgstr ""
+
+#. speaker: caller
+#. scene: do_it
+#. previous: Four. Did you count? Four.
+#: Assets/Demo/Story/story.ink:133
+msgctxt "do_it_010"
+msgid "Then it has found someone new. I'm sorry, love. I'm so sorry."
+msgstr ""
+
+#. speaker: caller
+#. scene: do_it
+#. previous: Then it has found someone new. I'm sorry, love. I'm so sorry.
+#: Assets/Demo/Story/story.ink:134
+msgctxt "do_it_011"
+msgid "Thank you for picking up. Most people don't."
+msgstr ""
+
+#. speaker: narrator
+#. scene: do_it
+#. previous: Thank you for picking up. Most people don't.
+#: Assets/Demo/Story/story.ink:135
+msgctxt "do_it_012"
+msgid "The line goes dead. Above you, a chair is set straight. Footsteps cross the room and stop."
+msgstr ""
+
+#. speaker: narrator
+#. scene: do_it
+#. previous: The line goes dead. Above you, a chair is set straight. Footsteps cross the room and stop.
+#: Assets/Demo/Story/story.ink:136
+msgctxt "do_it_013"
+msgid "In the morning you climb to number twelve. She opens the door, smiling. She remembers nothing."
+msgstr ""
+
+#. speaker: narrator
+#. scene: do_it
+#. previous: In the morning you climb to number twelve. She opens the door, smiling. She remembers nothing.
+#: Assets/Demo/Story/story.ink:137
+msgctxt "do_it_016"
+msgid "Behind her, for the first time, the floor is dry."
+msgstr ""
+
+#. speaker: narrator
+#. scene: do_it
+#. previous: Behind her, for the first time, the floor is dry.
+#: Assets/Demo/Story/story.ink:138
+msgctxt "do_it_018"
+msgid "Later you ask the phone company about the call. There was no call. The line was cut off in the spring."
+msgstr ""
+
+#. speaker: narrator
+#. scene: do_it
+#. previous: Later you ask the phone company about the call. There was no call. The line was cut off in the spring.
+#: Assets/Demo/Story/story.ink:139
+msgctxt "do_it_014"
+msgid "That night, for the first time, the woman upstairs sleeps. Under your bed, something begins to scratch."
+msgstr ""
+
+#. speaker: narrator
+#. scene: hang_up
+#. previous: That night, for the first time, the woman upstairs sleeps. Under your bed, something begins to scratch.
+#: Assets/Demo/Story/story.ink:144
+msgctxt "hang_up_001"
+msgid "You put the receiver down. Upstairs, the silence holds."
+msgstr ""
+
+#. speaker: narrator
+#. scene: hang_up
+#. previous: You put the receiver down. Upstairs, the silence holds.
+#: Assets/Demo/Story/story.ink:145
+msgctxt "hang_up_002"
+msgid "Then it begins. Not scrubbing. Knocking. On the pipes, the floor, the walls, everywhere at once."
+msgstr ""
+
+#. speaker: narrator
+#. scene: hang_up
+#. previous: Then it begins. Not scrubbing. Knocking. On the pipes, the floor, the walls, everywhere at once.
+#: Assets/Demo/Story/story.ink:146
+msgctxt "hang_up_008"
+msgid "Glass marbles pour across the floor above, hundreds of them, all rolling towards the spot above your bed."
+msgstr ""
+
+#. speaker: narrator
+#. scene: hang_up
+#. previous: Glass marbles pour across the floor above, hundreds of them, all rolling towards the spot above your bed.
+#: Assets/Demo/Story/story.ink:147
+msgctxt "hang_up_003"
+msgid "The radiator by your bed shakes in its brackets."
+msgstr ""
+
+#. speaker: narrator
+#. scene: hang_up
+#. previous: The radiator by your bed shakes in its brackets.
+#: Assets/Demo/Story/story.ink:148
+msgctxt "hang_up_004"
+msgid "The phone does not ring again. It doesn't need to. Upstairs, she knows you're alone now."
+msgstr ""
+
+#. speaker: narrator
+#. scene: hang_up
+#. previous: The phone does not ring again. It doesn't need to. Upstairs, she knows you're alone now.
+#: Assets/Demo/Story/story.ink:149
+msgctxt "hang_up_005"
+msgid "Somewhere above, a bucket is kicked over. Water starts to drip through your ceiling."
+msgstr ""
+
+#. speaker: narrator
+#. scene: hang_up
+#. previous: Somewhere above, a bucket is kicked over. Water starts to drip through your ceiling.
+#: Assets/Demo/Story/story.ink:150
+msgctxt "hang_up_006"
+msgid "You cover your ears and wait for morning."
+msgstr ""
+
+#. speaker: narrator
+#. scene: hang_up
+#. previous: You cover your ears and wait for morning.
+#: Assets/Demo/Story/story.ink:151
+msgctxt "hang_up_007"
+msgid "At first light the knocking stops."
+msgstr ""
+
+#. speaker: narrator
+#. scene: hang_up
+#. previous: At first light the knocking stops.
+#: Assets/Demo/Story/story.ink:152
+msgctxt "hang_up_009"
+msgid "Then, in your own hall, a key turns in the lock."
+msgstr ""
+
+#. speaker: narrator
+#. scene: hang_up
+#. previous: Then, in your own hall, a key turns in the lock.
+#: Assets/Demo/Story/story.ink:153
+msgctxt "hang_up_010"
+msgid "Soft footsteps. Something heavy is set down outside your bedroom door."
+msgstr ""
+
+#. speaker: narrator
+#. scene: hang_up
+#. previous: Soft footsteps. Something heavy is set down outside your bedroom door.
+#: Assets/Demo/Story/story.ink:154
+msgctxt "hang_up_011"
+msgid "The handle turns."
+msgstr ""

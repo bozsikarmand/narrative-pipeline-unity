@@ -10,88 +10,135 @@ msgstr ""
 #. Button that opens the settings menu.
 msgctxt "menu.settings"
 msgid "Settings"
-msgstr ""
+msgstr "Beállítások"
 
 #. scene: ui
 #. Title of the settings menu.
 msgctxt "settings.title"
 msgid "Settings"
-msgstr ""
+msgstr "Beállítások"
 
 #. scene: ui
 #. Setting: how fast the text is typed out.
 msgctxt "settings.speed"
 msgid "Text speed"
-msgstr ""
+msgstr "Szövegsebesség"
 
 #. scene: ui
 #. Text speed value.
 msgctxt "settings.speed.slow"
 msgid "Slow"
-msgstr ""
+msgstr "Lassú"
 
 #. scene: ui
 #. Text speed value.
 msgctxt "settings.speed.normal"
 msgid "Normal"
-msgstr ""
+msgstr "Normál"
 
 #. scene: ui
 #. Text speed value.
 msgctxt "settings.speed.fast"
 msgid "Fast"
-msgstr ""
+msgstr "Gyors"
 
 #. scene: ui
 #. Text speed value: the whole line appears at once.
 msgctxt "settings.speed.instant"
 msgid "Instant"
-msgstr ""
+msgstr "Azonnali"
 
 #. scene: ui
 #. Setting: text size (values are percentages).
 msgctxt "settings.size"
 msgid "Text size"
-msgstr ""
+msgstr "Szövegméret"
 
 #. scene: ui
 #. Setting: black and white colours.
 msgctxt "settings.contrast"
 msgid "High contrast"
-msgstr ""
+msgstr "Nagy kontraszt"
 
 #. scene: ui
 #. Value of an on/off setting.
 msgctxt "settings.off"
 msgid "Off"
-msgstr ""
+msgstr "Ki"
 
 #. scene: ui
 #. Value of an on/off setting.
 msgctxt "settings.on"
 msgid "On"
-msgstr ""
+msgstr "Be"
 
 #. scene: ui
 #. Setting: language (values are the language names in their own language).
 msgctxt "settings.language"
 msgid "Language"
-msgstr ""
+msgstr "Nyelv"
 
 #. scene: ui
 #. Button that closes the settings menu.
 msgctxt "settings.close"
 msgid "Close"
-msgstr ""
+msgstr "Bezárás"
 
 #. scene: ui
 #. Shown when the story is over.
 msgctxt "story.end"
 msgid "The End"
-msgstr ""
+msgstr "Vége"
 
 #. scene: ui
 #. Button shown at the end: starts the story from the beginning.
 msgctxt "story.restart"
 msgid "Play again"
-msgstr ""
+msgstr "Újrajátszás"
+
+#. scene: ui
+#. Shown above the list of stories when there is more than one.
+msgctxt "story.choose"
+msgid "Choose a story"
+msgstr "Válassz egy történetet"
+
+#. scene: ui
+#. Button shown at the end when there is more than one story: back to the list.
+msgctxt "story.menu"
+msgid "Choose another story"
+msgstr "Másik történet"
+
+#. scene: story
+#. Title of a story, shown in the story menu when there is more than one story.
+#: Assets/Demo/Story/night_ferry.ink:6
+msgctxt "story.title.night_ferry"
+msgid "Night Ferry"
+msgstr "Éjszakai komp (angol nyelvű)"
+
+#. scene: story
+#. Title of a story, shown in the story menu when there is more than one story.
+#: Assets/Demo/Story/story.ink:3
+msgctxt "story.title.story"
+msgid "The Sunday Caller"
+msgstr "A vasárnapi hívó"
+
+#. scene: speaker
+#. Name of a character, shown above their lines (#speaker:caller). First line: "{caller_name}? {caller_name}, is that you?"
+#: Assets/Demo/Story/story.ink:52
+msgctxt "speaker.caller"
+msgid "Caller"
+msgstr "Hívó"
+
+#. scene: speaker
+#. Name of a character, shown above their lines (#speaker:ferryman). First line: "All aboard, mind the rail."
+#: Assets/Demo/Story/night_ferry.ink:13
+msgctxt "speaker.ferryman"
+msgid "Ferryman"
+msgstr "Révész"
+
+#. scene: speaker
+#. Name of a character, shown above their lines (#speaker:passenger). First line: "Thank you, I hope the water stays calm."
+#: Assets/Demo/Story/night_ferry.ink:15
+msgctxt "speaker.passenger"
+msgid "Passenger"
+msgstr "Utas"

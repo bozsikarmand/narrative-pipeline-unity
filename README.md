@@ -10,6 +10,38 @@ automated branch-coverage playthrough tests, and an offline AI translation QA to
 
 **Reviewers:** the Python part runs without Unity in a minute — see [Running tests locally](#running-tests-locally).
 
+## The demo
+
+![The demo in a browser (WebGL): two lines in English, then the settings menu switches to 150% text, high
+contrast and Hungarian, and the story continues in Hungarian](docs/images/demo.gif)
+
+Two short branching stories, chosen from a story menu and played with the keyboard: *The Sunday Caller*, in English
+and Hungarian, and *Night Ferry*, written by the story generator and not yet translated (in Hungarian its lines fall
+back to English). In the recording the settings menu changes the text size to 150%,
+turns on high contrast and switches to Hungarian; the story continues from the same line in the new language.
+
+| Choices | Settings |
+|---|---|
+| ![Two choices above the dialogue box, the first one focused](docs/images/choices.png) | ![Settings menu: text speed, text size, high contrast, language](docs/images/settings.png) |
+
+The playthrough check plays every branch of every story and writes a map per story into its report
+(`artifacts/playthrough.md`). *The Sunday Caller*:
+Where two endings follow the same scene, the map shows the variable that decides between them:
+
+```mermaid
+flowchart TD
+    start((Start)) --> ring
+    ring -->|"Answer the phone"| call
+    ring -->|"Let it ring"| let_it_ring --> call
+    call -->|"Say you're Myrl"| pretend --> the_request
+    call -->|"Say it's a wrong number"| wrong_number --> the_request
+    the_request -->|"Knock on the pipe"| do_it
+    the_request -->|"Hang up"| hang_up
+    do_it -->|"if played_along = true"| taken(["ending: taken"])
+    do_it -->|"if played_along = false"| hunted(["ending: hunted"])
+    hang_up --> inside(["ending: inside"])
+```
+
 ## Pipeline
 
 ```mermaid
@@ -127,14 +159,30 @@ targets on demand (`.github/workflows/build.yml`).
 
 ## AI translation QA: measurements
 
-The model-assisted checks are measured with `translation-qa eval` on a golden set: deliberately broken variants of
-the real Hungarian translation, each labelled with its problem categories, plus the correct lines to count false
-alarms. The table (precision and recall per category, per model) will be filled in once the story and its
-translation are final; the current test fixture has too few lines to give meaningful numbers.
+The checks are measured with `translation-qa eval` on a golden set (`localization/qa/hu.golden.jsonl`, built by
+`make_golden.py`): all 112 lines of the Hungarian translation as correct items, plus 43 deliberately broken variants,
+each labelled with the problem categories it should trigger. CI rebuilds the set, fails if it no longer matches
+`hu.po`, and measures the deterministic checks on it.
 
-| Category | Model | Precision | Recall |
-|---|---|---|---|
-| — | — | — | — |
+Deterministic checks (no model): every planted glossary, placeholder, untranslated and length problem is found,
+with no false alarms. One punctuation variant is missed by design: the check compares only the final `?`/`!`, and
+`call_008` loses a question mark in the middle of the line.
+
+Model-assisted checks, `qwen3:8b` (Q4_K_M, Ollama, thinking off, temperature 0; 15 min on a Radeon RX 5500 XT):
+
+| Category | Labelled | Found | False alarms | Precision | Recall |
+|---|---|---|---|---|---|
+| address | 9 | 6 | 13 | 32% | 67% |
+| omission | 5 | 0 | 3 | 0% | 0% |
+| addition | 4 | 2 | 0 | 100% | 50% |
+| mistranslation | 7 | 1 | 20 | 5% | 14% |
+| tone | 4 | 0 | 4 | 0% | 0% |
+
+27 of the 112 correct lines were flagged. An 8B local model is not good enough for this job: it labelled the
+informal lines of a whole scene as formal, and most of its mistranslation reports are correct, literal
+translations (`vödröt` for "bucket"). The deterministic checks are the reliable part. The model checks only report
+and never rewrite, so their output is a reading list for a human reviewer. `translation-qa eval --json` lists every
+missed problem and false alarm per line, so a larger model can be compared on the same set.
 
 ## Own work and third-party parts
 
@@ -146,7 +194,8 @@ documentation under the author's direction; the author made the decisions and re
 The demo story, *The Sunday Caller*, was also drafted with the assistant under the author's direction, then edited
 by the author. The translation QA tool's model only reports problems; it never writes a translation. The story
 generator ([tools/story-gen](tools/story-gen)) makes a model's part explicit: a generated story records the model,
-the brief and the date in its header ([ADR 0010](docs/adr/0010-story-generator-gated-by-the-pipeline.md)).
+the brief and the date in its header ([ADR 0010](docs/adr/0010-story-generator-gated-by-the-pipeline.md)). The
+demo's second story, *Night Ferry*, is such a generated story (`openai/gpt-oss-120b`, from the sample brief in `tools/story-gen/briefs/`).
 
 **Third-party parts**, each under its own licence:
 

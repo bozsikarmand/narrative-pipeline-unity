@@ -4,12 +4,16 @@ using System.Linq;
 
 namespace NarrativePipeline.Editor
 {
-    /// <summary>The UI catalog: the dialogue UI's texts (<see cref="UiText.Defaults"/>) and one display name per speaker.</summary>
+    /// <summary>
+    /// The UI catalog: the dialogue UI's texts (<see cref="UiText.Defaults"/>), the stories' titles and one display name
+    /// per speaker.
+    /// </summary>
     public static class UiStringCatalog
     {
-        public static List<SourceString> Build(IEnumerable<SourceString> storyStrings)
+        public static List<SourceString> Build(IEnumerable<SourceString> storyStrings, IEnumerable<SourceString> titles = null)
         {
             var list = UiText.Defaults.Select(e => new SourceString { Key = e.Key, Text = e.English, Scene = "ui", Note = e.Note }).ToList();
+            if (titles != null) list.AddRange(titles.OrderBy(t => t.Key, StringComparer.Ordinal));
             foreach (var g in storyStrings.Where(s => !string.IsNullOrEmpty(s.Speaker) && s.Speaker != UiText.NarratorId)
                          .GroupBy(s => s.Speaker).OrderBy(g => g.Key, StringComparer.Ordinal))
             {
