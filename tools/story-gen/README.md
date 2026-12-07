@@ -4,8 +4,8 @@ Generates an Ink story from a brief with a language model. Code checks every ste
 made. Design and alternatives: [ADR 0010](../../docs/adr/0010-story-generator-gated-by-the-pipeline.md).
 
 **Status:** first slice. Outline, scenes, review, Ink output and the repair loop work and are tested with a fake model.
-Not yet: the Ink compile in the repair loop, the web search for originality, an end-to-end run through the
-pipeline. Trial runs and their results: [ADR 0010](../../docs/adr/0010-story-generator-gated-by-the-pipeline.md#first-slice-2026-12-07).
+The written story is compiled with inklecate. Not yet: the web search for originality, the Hungarian translation
+and build of a generated story. Trial runs and their results: [ADR 0010](../../docs/adr/0010-story-generator-gated-by-the-pipeline.md#first-slice-2026-12-07).
 
 ## How it works
 
@@ -42,6 +42,11 @@ pipeline. Trial runs and their results: [ADR 0010](../../docs/adr/0010-story-gen
    title in the demo's story menu). `--knot-prefix` puts a prefix on every knot name, so the line keys the tagger
    derives from them cannot collide with another story's. The header records the generator
    version, the model, the brief's hash and the date. Line keys are left to the pipeline's tagger.
+7. **Compile:** the written story is compiled with [inklecate](https://github.com/inkle/ink/releases), the Ink
+   command-line compiler, so a story Ink rejects fails the run (exit code 1; the file is kept for inspection).
+   inklecate is found through `--inklecate`, `$INKLECATE` or the `PATH`; without it the step is skipped with a note.
+   The compile is a gate, not part of the repair loop: the model returns lines, not Ink, so a compile error would be
+   a bug in the renderer, not something to send back to the model.
 
 ## Usage
 
@@ -50,6 +55,7 @@ cd tools/story-gen
 uv run story-gen outline briefs/sample.toml -o outline.json --model qwen3:8b               # plan only
 uv run story-gen write briefs/sample.toml -o story.ink --model qwen3:8b                    # whole story
 uv run story-gen write briefs/sample.toml -o story.ink --outline outline.json --model ...  # keep an edited outline
+uv run story-gen compile story.ink -o story.json                                          # compile check only
 
 # Groq: keep the key in a file outside the repository (a line GROQ_API_KEY=...) and load it into the shell
 set -a; . ~/.config/story-gen/groq.env; set +a
@@ -59,10 +65,15 @@ uv run story-gen write briefs/sample.toml -o story.ink --llm groq --model openai
 
 The model client is the one in `translation-qa`, plus `--temperature` (default 0.7) and `--seed` (default 1).
 Answers are cached on disk (`--cache`, default `~/.cache/story-gen`), so the same brief, model and settings give the
-same story again without new requests. Exit code 1 when a step fails after its last round, 2 on bad input.
+same story again without new requests. Exit code 1 when a step fails after its last round or the story does not
+compile, 2 on bad input.
 
 ## Tests
 
 ```bash
 uv run pytest
 ```
+
+The test that compiles a generated story with the real inklecate is skipped unless `$INKLECATE` or the `PATH` finds
+it. `ci/story-gen.sh` downloads a pinned release (checked against its SHA-256), runs every test and compiles every
+generated story in `Assets/Demo/Story/`.

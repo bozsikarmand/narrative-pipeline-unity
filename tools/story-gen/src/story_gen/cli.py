@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from .brief import BriefError, load_brief
+from .compile import compile_ink, find_inklecate
 from .generate import GenerationError, generate, make_outline
 from .llm import LlmError, OpenAICompatibleClient
 from .outline import parse_outline
@@ -42,6 +43,12 @@ def main(argv: list[str] | None = None) -> int:
         s.add_argument("--rounds", type=int, default=3, help="attempts per step, including repairs (default 3)")
         s.add_argument("--cache", default=str(Path.home() / ".cache" / "story-gen"))
         s.add_argument("--no-cache", action="store_true")
+    sub.choices["write"].add_argument("--inklecate",
+                                      help="inklecate binary for the compile check (default: $INKLECATE or the PATH)")
+    c = sub.add_parser("compile", help="compile an .ink file with inklecate and report its errors")
+    c.add_argument("ink", help="Ink file")
+    c.add_argument("-o", "--out", help="also write the compiled JSON here")
+    c.add_argument("--inklecate", help="inklecate binary (default: $INKLECATE or the PATH)")
     sub.choices["write"].add_argument("--outline", help="use this outline (JSON) instead of planning a new one")
     sub.choices["write"].add_argument("--no-review", action="store_true",
                                       help="skip the reviewer call that checks speakers and repeated events")
@@ -55,6 +62,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.choices["write"].add_argument("--review-max-tokens", type=int, default=6000,
                                       help="answer limit for the reviewer call, reasoning included (default 6000)")
     args = p.parse_args(argv)
+    if args.command == "compile":
+        return _compile_file(args)
 
     try:
         brief = load_brief(args.brief)
@@ -81,13 +90,51 @@ def main(argv: list[str] | None = None) -> int:
         for problems in run.warnings.values():
             for p in problems:
                 print(f"warning: {p}", file=sys.stderr)
-        return 0
+        return _compile_check(run.ink, out.name, args.inklecate)
     except (BriefError, OSError, ValueError) as e:
         print(f"story-gen: {e}", file=sys.stderr)
         return 2
     except (GenerationError, LlmError) as e:
         print(f"story-gen: {e}", file=sys.stderr)
         return 1
+
+
+def _report(result, label: str) -> int:
+    for w in result.warnings:
+        print(f"{label}: inklecate warning: {w}", file=sys.stderr)
+    for e in result.errors:
+        print(f"{label}: inklecate error: {e}", file=sys.stderr)
+    return 0 if result.ok else 1
+
+
+def _compile_check(ink: str, name: str, explicit: str | None) -> int:
+    """Compiles the written story; a story Ink rejects fails the run (the file is kept for inspection)."""
+    inklecate = find_inklecate(explicit)
+    if inklecate is None:
+        print(f"{name}: not compiled: inklecate not found (--inklecate, $INKLECATE or the PATH)", file=sys.stderr)
+        return 0
+    result = compile_ink(ink, inklecate, name)
+    if result.ok:
+        print(f"{name}: compiled with inklecate")
+    return _report(result, name)
+
+
+def _compile_file(args) -> int:
+    inklecate = find_inklecate(args.inklecate)
+    if inklecate is None:
+        print("story-gen: inklecate not found (--inklecate, $INKLECATE or the PATH)", file=sys.stderr)
+        return 2
+    path = Path(args.ink)
+    try:
+        result = compile_ink(path.read_text(encoding="utf-8"), inklecate, path.name)
+    except OSError as e:
+        print(f"story-gen: {e}", file=sys.stderr)
+        return 2
+    if result.ok:
+        if args.out:
+            Path(args.out).write_text(result.json, encoding="utf-8")
+        print(f"{path}: compiled with inklecate" + (f" to {args.out}" if args.out else ""))
+    return _report(result, str(path))
 
 
 if __name__ == "__main__":

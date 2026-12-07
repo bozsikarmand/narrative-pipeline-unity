@@ -535,3 +535,68 @@ def test_a_knot_prefix_namespaces_every_knot_and_divert():
     ink = generate(BRIEF, client, "m", knot_prefix="t").ink
     assert "-> t_gate\n" in ink and "== t_road ==" in ink and "    -> t_inside" in ink and "-> t_dawn" in ink
     assert not re.search(r"(==|->) (gate|inside|road|dawn)\b", ink)
+
+
+# --- compile with inklecate ---
+
+from story_gen.cli import main
+from story_gen.compile import compile_ink, find_inklecate, parse_output
+
+
+def test_inklecate_errors_and_warnings_are_read_from_its_output():
+    errors, warnings = parse_output("ERROR: 'a.ink' line 4: Divert target not found: '-> nowhere'\n"
+                                    "WARNING: 'a.ink' line 2: Apparent loose end\nTODO: later\n")
+    assert errors == ["'a.ink' line 4: Divert target not found: '-> nowhere'"]
+    assert warnings == ["'a.ink' line 2: Apparent loose end"]
+
+
+def fake_inklecate(tmp_path, body: str) -> str:
+    """A stand-in for inklecate: a shell script with the same arguments (-o <out> <ink>)."""
+    script = tmp_path / "inklecate"
+    script.write_text("#!/bin/sh\n" + body, encoding="utf-8")
+    script.chmod(0o755)
+    return str(script)
+
+
+def test_a_compile_error_fails_and_returns_no_json(tmp_path):
+    bad = fake_inklecate(tmp_path, "echo \"ERROR: 'story.ink' line 3: Divert target not found\"\nexit 1\n")
+    result = compile_ink("-> nowhere\n", bad)
+    assert not result.ok and result.json is None
+    assert result.errors == ["'story.ink' line 3: Divert target not found"]
+
+
+def test_a_clean_compile_returns_the_json(tmp_path):
+    good = fake_inklecate(tmp_path, 'printf \'\\357\\273\\277{"inkVersion":21}\' > "$2"\n')
+    result = compile_ink("Hello.\n", good)
+    assert result.ok and result.json == '{"inkVersion":21}', "the byte order mark inklecate writes is dropped"
+
+
+def test_the_compile_command_reports_errors_with_exit_code_1(tmp_path, capsys):
+    bad = fake_inklecate(tmp_path, "echo \"ERROR: 'x.ink' line 1: Unexpected token\"\nexit 1\n")
+    ink = tmp_path / "x.ink"
+    ink.write_text("{\n", encoding="utf-8")
+    assert main(["compile", str(ink), "--inklecate", bad]) == 1
+    assert "inklecate error: 'x.ink' line 1: Unexpected token" in capsys.readouterr().err
+
+
+def test_inklecate_is_found_through_the_environment(tmp_path, monkeypatch):
+    binary = fake_inklecate(tmp_path, "exit 0\n")
+    monkeypatch.setenv("INKLECATE", binary)
+    assert find_inklecate() == binary
+    monkeypatch.setenv("INKLECATE", str(tmp_path / "missing"))
+    assert find_inklecate() is None
+
+
+@pytest.mark.skipif(find_inklecate() is None, reason="inklecate is not installed (set INKLECATE or put it on the PATH)")
+def test_a_generated_story_compiles_with_the_real_inklecate():
+    client = FakeClient(
+        json.dumps(OUTLINE),
+        lines(("narrator", "The gate is shut."), ("guard", "State your business.")),
+        lines(("narrator", "The door closes behind you.")),
+        lines(("narrator", "The road is long.")),
+        lines(("narrator", "The sun comes up. You are alone.")),
+    )
+    run = generate(BRIEF, client, "fake-model", knot_prefix="t")
+    result = compile_ink(run.ink, find_inklecate())
+    assert result.ok, result.errors
+    assert json.loads(result.json)["inkVersion"] >= 20

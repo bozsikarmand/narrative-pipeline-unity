@@ -64,7 +64,10 @@ The Hungarian translation stays a human task; the translation QA checks it as be
 What was built differs from the decision in four places:
 
 - **The model never writes Ink.** It returns lines with a speaker as JSON; code renders the Ink. Invalid Ink syntax
-  cannot occur, so the Ink compiler is not yet part of the repair loop (step 4 above is still open).
+  cannot occur, so the Ink compiler is not part of the repair loop. It runs once, on the finished story, as a gate:
+  inklecate (the Ink command-line compiler, chosen over batch-mode Unity because it needs no licence and runs in
+  seconds) fails the run on any error. CI downloads a pinned inklecate release and compiles every generated story
+  in the demo.
 - **More line checks in code:** full sentences, a minimum length, no repeated or nearly repeated line (stemmed word
   overlap, or a six-word phrase taken over), no character line that reads as narration, no narrator line in the first
   person. Each message names the way out, because small models otherwise oscillate between two failures.

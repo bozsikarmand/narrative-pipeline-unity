@@ -57,3 +57,6 @@ __pycache__/
 *.bck.meta
 /localization/*.mo
 /localization/*_script.txt
+
+# Tools downloaded by the CI scripts (inklecate)
+/.cache/
