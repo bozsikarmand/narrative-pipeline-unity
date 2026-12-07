@@ -21,13 +21,18 @@ for po in "$root"/localization/*.po "$root"/localization/ui/*.po; do
 done
 
 # Golden sets: must match their catalog, then the deterministic checks are measured on them.
+# Compared with a copy taken before the rebuild, not with git: the CI image has no git.
+snapshot="$(mktemp -d)"
+for golden in "$root"/localization/qa/*.golden.jsonl; do
+  [ -e "$golden" ] && cp "$golden" "$snapshot/"
+done
 for maker in "$root"/localization/qa/make_golden*.py; do
   [ -e "$maker" ] || continue
   uv run --locked python "$maker"
 done
 for golden in "$root"/localization/qa/*.golden.jsonl; do
   [ -e "$golden" ] || continue
-  git -C "$root" diff --exit-code -- "$golden" || { echo "$golden is out of date: run its make_golden script"; status=1; }
+  cmp -s "$golden" "$snapshot/$(basename "$golden")" || { echo "$golden is out of date: run its make_golden script"; status=1; }
   lang="$(basename "$golden" .golden.jsonl)"
   uv run --locked translation-qa eval "$golden" --config "$root/localization/qa/$lang.toml" \
     --markdown "$root/artifacts/qa/$lang-golden.md" || status=1
