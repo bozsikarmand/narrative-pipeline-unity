@@ -210,5 +210,6 @@ The demo has no graphics or music beyond the font.
 
 ## Licence
 
-Code: MIT, see [LICENSE](LICENSE). The story text's licence will be decided when it is final.
+Code: MIT, see [LICENSE](LICENSE). The demo stories and their translations: CC BY-NC 4.0, see
+[LICENSE-STORY.md](LICENSE-STORY.md), which lists the files it covers.
 Third-party parts keep their own licences (above).

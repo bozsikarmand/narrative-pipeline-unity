@@ -262,7 +262,7 @@ Design and alternatives: [ADR 0010](adr/0010-story-generator-gated-by-the-pipeli
 
 ## Open decisions
 - Package id: `dev.armands.narrative-pipeline` (from the domain) – keep?
-- Licence: code MIT; the story text separately (e.g. CC BY-NC 4.0)?
+- Licence: code MIT; the story text CC BY-NC 4.0 (decided 2026-12-07, `LICENSE-STORY.md`).
 - Primary exchange format: PO (Poedit-friendly) recommended, XLIFF secondary.
 - WebGL demo location: itch.io or armands.dev.
 - Render pipeline: Built-in (simpler, smaller WebGL) recommended over URP.
