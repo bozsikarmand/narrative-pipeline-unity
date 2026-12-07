@@ -60,3 +60,11 @@ translation-qa:
     expire_in: 2 weeks
     paths:
       - artifacts/qa/
+
+# story-gen unit tests with a fake model client: no model, no Unity licence.
+story-gen:
+  stage: test
+  image: ghcr.io/astral-sh/uv:python3.13-bookworm-slim
+  interruptible: true
+  script:
+    - ci/story-gen.sh

@@ -1,0 +1,91 @@
+"""story-gen command line."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from .brief import BriefError, load_brief
+from .generate import GenerationError, generate, make_outline
+from .llm import LlmError, OpenAICompatibleClient
+from .outline import parse_outline
+
+
+def _client(args, reasoning_effort: str | None = None, max_tokens: int | None = None) -> OpenAICompatibleClient:
+    options = dict(timeout=args.timeout, temperature=args.temperature, seed=args.seed,
+                   reasoning_effort=reasoning_effort or args.reasoning_effort, max_tokens=max_tokens)
+    cache = None if args.no_cache else args.cache
+    if args.base_url:
+        import os
+        return OpenAICompatibleClient(args.base_url, args.model, os.environ.get(args.api_key_env, ""), cache, **options)
+    return OpenAICompatibleClient.from_preset(args.llm, args.model, cache, **options)
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(prog="story-gen", description="Generate an Ink story from a brief.")
+    sub = p.add_subparsers(dest="command", required=True)
+    for name, help_text in (("outline", "plan the scene graph only, as JSON"),
+                            ("write", "write the whole story as Ink")):
+        s = sub.add_parser(name, help=help_text)
+        s.add_argument("brief", help="brief file (TOML)")
+        s.add_argument("-o", "--out", required=True, help="output file")
+        s.add_argument("--llm", default="ollama", help="server preset: ollama or groq (default: ollama)")
+        s.add_argument("--base-url", help="any OpenAI-compatible server instead of a preset")
+        s.add_argument("--api-key-env", default="OPENAI_API_KEY", help="environment variable with the key for --base-url")
+        s.add_argument("--model", required=True)
+        s.add_argument("--temperature", type=float, default=0.7)
+        s.add_argument("--seed", type=int, default=1)
+        s.add_argument("--reasoning-effort", help="e.g. none, to turn thinking off on reasoning models")
+        s.add_argument("--timeout", type=float, default=300.0, help="seconds per request (default 300)")
+        s.add_argument("--rounds", type=int, default=3, help="attempts per step, including repairs (default 3)")
+        s.add_argument("--cache", default=str(Path.home() / ".cache" / "story-gen"))
+        s.add_argument("--no-cache", action="store_true")
+    sub.choices["write"].add_argument("--outline", help="use this outline (JSON) instead of planning a new one")
+    sub.choices["write"].add_argument("--no-review", action="store_true",
+                                      help="skip the reviewer call that checks speakers and repeated events")
+    sub.choices["write"].add_argument("--review-reasoning-effort",
+                                      help="reasoning effort for the reviewer call (default: --reasoning-effort)")
+    # 6000 leaves room to reason and answer, yet with the prompt stays under Groq's free-tier limit of 8000 tokens per
+    # minute, which counts the requested limit too (a larger one is refused with HTTP 413).
+    sub.choices["write"].add_argument("--review-max-tokens", type=int, default=6000,
+                                      help="answer limit for the reviewer call, reasoning included (default 6000)")
+    args = p.parse_args(argv)
+
+    try:
+        brief = load_brief(args.brief)
+        client = _client(args)
+        out = Path(args.out)
+        if args.command == "outline":
+            outline, rounds = make_outline(brief, client, args.rounds)
+            out.write_text(json.dumps(outline.to_json(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f"{out}: {len(outline.scenes)} scenes, outline accepted in round {rounds}")
+            return 0
+        outline = parse_outline(json.loads(Path(args.outline).read_text(encoding="utf-8"))) if args.outline else None
+        review_client, reviewer = None, "the same model"
+        if not args.no_review:
+            review_client = _client(args, args.review_reasoning_effort, args.review_max_tokens)
+            if args.review_reasoning_effort and args.review_reasoning_effort != args.reasoning_effort:
+                reviewer = f"the same model at reasoning effort {args.review_reasoning_effort}"
+        run = generate(brief, client, args.model, args.rounds, outline, review=not args.no_review,
+                       review_client=review_client, reviewer=reviewer)
+        out.write_text(run.ink, encoding="utf-8")
+        lines = sum(len(v) for v in run.lines.values())
+        repaired = {k: v for k, v in run.rounds.items() if v > 1}
+        print(f"{out}: {len(run.outline.scenes)} scenes, {lines} lines"
+              + (f"; repaired: {', '.join(f'{k} ({v} rounds)' for k, v in repaired.items())}" if repaired else ""))
+        for problems in run.warnings.values():
+            for p in problems:
+                print(f"warning: {p}", file=sys.stderr)
+        return 0
+    except (BriefError, OSError, ValueError) as e:
+        print(f"story-gen: {e}", file=sys.stderr)
+        return 2
+    except (GenerationError, LlmError) as e:
+        print(f"story-gen: {e}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

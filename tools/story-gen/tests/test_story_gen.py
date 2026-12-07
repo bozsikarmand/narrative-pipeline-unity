@@ -1,0 +1,521 @@
+import datetime as dt
+import json
+from pathlib import Path
+
+import pytest
+
+from story_gen.brief import BriefError, load_brief, parse_brief
+from story_gen.generate import GenerationError, generate, make_outline
+from story_gen.ink import Line, validate_lines
+from story_gen.outline import parse_outline, validate_outline
+
+SAMPLE = Path(__file__).parents[1] / "briefs" / "sample.toml"
+
+BRIEF = parse_brief("""
+[story]
+title = "Test"
+premise = "A test."
+[[characters]]
+id = "guard"
+description = "a guard"
+[shape]
+scenes = [3, 5]
+lines_per_scene = [1, 3]
+choice_points = 1
+endings = 2
+[avoid]
+phrases = ["suddenly"]
+""")
+
+OUTLINE = {"scenes": [
+    {"id": "gate", "summary": "You reach the gate.",
+     "choices": [{"text": "Knock", "to": "inside"}, {"text": "Walk away", "to": "road"}]},
+    {"id": "inside", "summary": "The guard lets you in.", "ending": "inside"},
+    {"id": "road", "summary": "You walk the road.", "next": "dawn"},
+    {"id": "dawn", "summary": "Dawn comes.", "ending": "alone"},
+]}
+
+
+def lines(*pairs):
+    return json.dumps({"lines": [{"speaker": s, "text": t} for s, t in pairs]})
+
+
+class FakeClient:
+    """Answers with scripted replies in order and records every request."""
+
+    def __init__(self, *replies):
+        self.replies = list(replies)
+        self.requests = []
+
+    def complete(self, messages):
+        self.requests.append(messages)
+        return self.replies.pop(0)
+
+
+def test_sample_brief_loads():
+    brief = load_brief(SAMPLE)
+    assert brief.title == "Night Ferry"
+    assert brief.speakers == ["narrator", "ferryman", "passenger"]
+    assert brief.endings == 2 and brief.scenes == (5, 8)
+    assert "suddenly" in brief.stock_phrases
+    assert len(brief.digest) == 12
+
+
+def test_brief_errors():
+    with pytest.raises(BriefError, match="premise"):
+        parse_brief('[story]\ntitle = "x"\n')
+    with pytest.raises(BriefError, match="narrator"):
+        parse_brief('[story]\ntitle = "x"\npremise = "y"\n[[characters]]\nid = "narrator"\n')
+
+
+def test_valid_outline_has_no_problems():
+    assert validate_outline(parse_outline(OUTLINE), BRIEF) == []
+
+
+def test_outline_problems_are_reported_in_words():
+    bad = {"scenes": [
+        {"id": "gate", "summary": "s", "choices": [{"text": "Go", "to": "nowhere"}]},
+        {"id": "lost", "summary": "s", "next": "lost"},
+        {"id": "Bad Id", "summary": "s", "ending": "end", "next": "gate"},
+    ]}
+    problems = validate_outline(parse_outline(bad), BRIEF)
+    assert any("unknown scene 'nowhere'" in p for p in problems)
+    assert any("lower_snake_case" in p for p in problems)
+    assert any("exactly one of" in p for p in problems)
+
+
+def test_a_single_choice_is_allowed_but_is_not_a_choice_point():
+    single = {"scenes": [
+        {"id": "a", "summary": "s", "choices": [{"text": "Say nothing", "to": "b"}]},
+        {"id": "b", "summary": "s", "ending": "one"},
+        {"id": "c", "summary": "s", "ending": "two"},
+    ]}
+    problems = validate_outline(parse_outline(single), BRIEF)
+    assert any(p.startswith("the story has 0 scene(s) whose choices lead to different scenes; "
+                            "the brief asks for at least 1.") for p in problems)
+    assert not any("choice" in p and "single" in p for p in problems)
+
+
+def test_unreachable_scene_loop_and_counts():
+    looped = {"scenes": [
+        {"id": "a", "summary": "s", "choices": [{"text": "x", "to": "b"}, {"text": "y", "to": "c"}]},
+        {"id": "b", "summary": "s", "next": "b2"},
+        {"id": "b2", "summary": "s", "next": "b"},
+        {"id": "c", "summary": "s", "ending": "end"},
+        {"id": "orphan", "summary": "s", "ending": "other"},
+    ]}
+    problems = validate_outline(parse_outline(looped), BRIEF)
+    assert "scene 'orphan' cannot be reached from the start scene 'a'" in problems
+    assert "scene 'b' never leads to an ending (a loop with no exit?)" in problems
+
+
+def test_lines_are_checked_for_ink_syntax_length_speaker_and_stock_phrases():
+    problems = validate_lines([
+        Line("guard", "Halt. -> Who goes there?"),
+        Line("ghost", "Boo."),
+        Line("narrator", "Suddenly, " + "x" * 120),
+        Line("narrator", "* a bullet"),
+    ], BRIEF, "gate")
+    text = "\n".join(problems)
+    assert "has 4 lines; write 1 to 3" in text
+    assert "line 1: do not use" in text
+    assert "unknown speaker 'ghost'" in text
+    assert "line 3:" in text and "keep it under 100" in text
+    assert "stock phrase 'suddenly'" in text
+    assert "line 4: do not use" in text
+
+
+def test_outline_repair_round_sends_the_problems_back():
+    broken = json.dumps({"scenes": [{"id": "gate", "summary": "s", "ending": "only"}]})
+    client = FakeClient("Here you go: " + broken, json.dumps(OUTLINE))
+    outline, rounds = make_outline(BRIEF, client)
+    assert rounds == 2
+    retry = client.requests[1]
+    assert retry[2] == {"role": "assistant", "content": "Here you go: " + broken}
+    assert "1 ending(s); the brief asks for 2" in retry[3]["content"]
+    assert "whose choices lead to different scenes; the brief asks for at least 1. Make another scene branch" \
+        in retry[3]["content"]
+    assert [s.id for s in outline.scenes] == ["gate", "inside", "road", "dawn"]
+
+
+def test_outline_gives_up_after_the_last_round():
+    bad = json.dumps({"scenes": [{"id": "gate", "summary": "s", "ending": "only"}]})
+    with pytest.raises(GenerationError) as e:
+        make_outline(BRIEF, FakeClient(bad, bad), rounds=2)
+    assert e.value.step == "outline"
+
+
+def test_generate_renders_ink_in_the_pipeline_conventions():
+    client = FakeClient(
+        json.dumps(OUTLINE),
+        lines(("narrator", "The gate is shut."), ("guard", "State your business.")),          # gate
+        lines(("narrator", "The door closes behind you.")),                                   # inside
+        lines(("narrator", "You take the road -> away."), ("narrator", "The road is long.")),  # road: syntax
+        lines(("narrator", "The road is long.")),                                             # road, repaired
+        lines(("narrator", "The sun comes up. You are alone.")),                              # dawn
+    )
+    run = generate(BRIEF, client, "fake-model", today=dt.date(2026, 12, 7))
+    assert run.rounds == {"outline": 1, "gate": 1, "inside": 1, "road": 2, "dawn": 1}
+    assert run.ink == """// Test
+// Generated by story-gen 0.1.0 with model fake-model from brief %s on 2026-12-07.
+// Line keys (#id:) are added by the pipeline's tagger.
+
+-> gate
+
+== gate ==
+The gate is shut. #speaker:narrator
+State your business. #speaker:guard
+* [Knock #maxlen:40]
+    -> inside
+* [Walk away #maxlen:40]
+    -> road
+
+== inside ==
+The door closes behind you. #speaker:narrator #ending:inside
+-> END
+
+== road ==
+The road is long. #speaker:narrator
+-> dawn
+
+== dawn ==
+The sun comes up. You are alone. #speaker:narrator #ending:alone
+-> END
+""" % BRIEF.digest
+
+
+def test_scene_prompt_carries_the_previous_scene():
+    client = FakeClient(
+        json.dumps(OUTLINE),
+        lines(("guard", "Who is there?")),
+        lines(("narrator", "Warm light.")),
+        lines(("narrator", "Cold wind.")),
+        lines(("narrator", "Morning comes.")),
+    )
+    generate(BRIEF, client, "m")
+    road_prompt = client.requests[3][1]["content"]
+    assert "Write scene 'road'" in road_prompt
+    assert "guard: Who is there?" in road_prompt  # road follows the gate scene
+
+
+BEATS = parse_brief("""
+[story]
+title = "Test"
+premise = "A test."
+beats = ["the gate is locked", "the guard lies"]
+[shape]
+scenes = [3, 5]
+lines_per_scene = [1, 3]
+choice_points = 1
+endings = 2
+""")
+
+
+def test_sample_brief_has_beats():
+    assert len(load_brief(SAMPLE).beats) == 2
+
+
+def test_every_beat_must_be_shown_by_a_scene_in_range():
+    outline = json.loads(json.dumps(OUTLINE))
+    outline["scenes"][0]["beats"] = [1, 3]
+    problems = validate_outline(parse_outline(outline), BEATS)
+    assert "scene 'gate' lists beat 3; the brief has beats 1 to 2" in problems
+    assert any(p.startswith("no scene shows beat 2 ('the guard lies')") for p in problems)
+    outline["scenes"][0]["beats"] = [1]
+    outline["scenes"][1]["beats"] = [2]
+    assert validate_outline(parse_outline(outline), BEATS) == []
+
+
+def test_beats_must_be_numbers():
+    outline = json.loads(json.dumps(OUTLINE))
+    outline["scenes"][0]["beats"] = ["the gate is locked"]
+    with pytest.raises(Exception, match="beats must be a list of beat numbers"):
+        parse_outline(outline)
+
+
+def test_prompts_carry_the_beats():
+    from story_gen.generate import outline_prompt, scene_prompt
+    assert "1. the gate is locked" in outline_prompt(BEATS)
+    outline = json.loads(json.dumps(OUTLINE))
+    outline["scenes"][0]["beats"] = [2]
+    prompt = scene_prompt(BEATS, parse_outline(outline), "gate", None)
+    assert "This scene must show: the guard lies" in prompt
+
+
+def test_lines_must_be_full_sentences_of_some_length():
+    problems = validate_lines([
+        Line("narrator", "The water was cold and"),
+        Line("narrator", "Silence."),
+        Line("guard", "Who goes there?”"),
+    ], BRIEF, "gate")
+    text = "\n".join(problems)
+    assert "line 1: write a full sentence" in text
+    assert "line 2: too short; at least 2 words" in text
+    assert "line 3" not in text
+
+
+def test_lines_may_not_repeat_within_or_across_scenes():
+    earlier = ["The fog rolls in."]
+    problems = validate_lines([
+        Line("narrator", "the fog  rolls in!"),
+        Line("guard", "Stay where you are."),
+        Line("guard", "Stay where you are..."),
+    ], BRIEF, "gate", earlier)
+    assert [p.split(":")[0] for p in problems] == ["scene 'gate', line 1", "scene 'gate', line 3"]
+    assert all("repeats an earlier line" in p for p in problems)
+
+
+def test_generate_rejects_a_line_from_an_earlier_scene():
+    client = FakeClient(
+        json.dumps(OUTLINE),
+        lines(("narrator", "The gate is shut.")),
+        lines(("narrator", "The door closes behind you.")),
+        lines(("narrator", "The gate is shut.")),          # road repeats gate
+        lines(("narrator", "The road is long.")),
+        lines(("narrator", "The sun comes up.")),
+    )
+    run = generate(BRIEF, client, "m")
+    assert run.rounds["road"] == 2
+    assert "repeats an earlier line ('The gate is shut.')" in client.requests[4][3]["content"]
+
+
+def test_unknown_target_names_the_way_out():
+    full = {"scenes": [
+        {"id": f"s{i}", "summary": "s", "next": f"s{i + 1}"} for i in range(4)
+    ] + [{"id": "s4", "summary": "s", "next": "gone"}]}
+    problems = validate_outline(parse_outline(full), BRIEF)  # BRIEF allows 3 to 5 scenes
+    assert "scene 's4' leads to unknown scene 'gone'; the story already has the most scenes allowed, " \
+           "so point it to one of: s0, s1, s2, s3, s4" in problems
+    full["scenes"] = full["scenes"][3:]
+    problems = validate_outline(parse_outline(full), BRIEF)
+    assert "scene 's4' leads to unknown scene 'gone'; add a scene 'gone' or point it to one of: s3, s4" in problems
+
+
+def test_nearly_repeated_lines_are_rejected():
+    earlier = ["The radio crackles, a faint voice speaking in a language you don't recognize."]
+    problems = validate_lines([
+        Line("narrator", "The radio crackles, a voice speaking in a language you don't recognize."),  # 11 of 12 words
+        Line("narrator", "The radio falls silent, and the lake is still again."),                    # different
+        Line("guard", "It's not for you."),                                                           # short
+    ], BRIEF, "gate", earlier + ["It's not the first time."])                                          # shares 2 of 7
+    assert len(problems) == 1
+    assert problems[0].startswith("scene 'gate', line 1: says nearly the same as an earlier line (\"The radio")
+
+
+def test_overlap_limit_comes_from_the_brief():
+    loose = parse_brief('[story]\ntitle = "x"\npremise = "y"\n[limits]\nmax_overlap = 0.95\n')
+    assert loose.max_overlap == 0.95
+    earlier = ["The radio crackles, a faint voice drifting over the cold water."]
+    line = Line("narrator", "A faint voice crackles on the old radio by the water.")  # 5 of 6 content words, no phrase
+    assert not any("nearly" in p for p in validate_lines([line], loose, "gate", earlier))
+    assert any("nearly" in p for p in validate_lines([line], BRIEF, "gate", earlier))
+
+
+def test_choices_to_the_same_scene_are_allowed_but_are_not_a_choice_point():
+    same = json.loads(json.dumps(OUTLINE))
+    same["scenes"][0]["choices"][1]["to"] = "inside"   # gate: both choices go inside; road and dawn become orphans
+    same["scenes"][1] = {"id": "inside", "summary": "s", "next": "road"}
+    problems = validate_outline(parse_outline(same), BRIEF)
+    assert any(p.startswith("the story has 0 scene(s) whose choices lead to different scenes; "
+                            "the brief asks for at least 1.") for p in problems)
+    assert not any("same scene" in p for p in problems)
+
+
+def test_repair_requests_differ_even_when_the_answer_does_not():
+    bad = json.dumps({"scenes": [{"id": "gate", "summary": "s", "ending": "only"}]})
+    client = FakeClient(bad, bad, bad)
+    with pytest.raises(GenerationError):
+        make_outline(BRIEF, client, rounds=3)
+    second, third = client.requests[1][3]["content"], client.requests[2][3]["content"]
+    assert second.startswith("Attempt 2. Fix these problems")
+    assert third.startswith("Attempt 3. Your answer still has the same problems as before")
+
+
+def test_a_line_contained_in_an_earlier_one_or_reworded_by_inflection_is_a_repeat():
+    from story_gen.ink import stem
+    assert stem("speaks") == stem("speaking") == stem("speak")
+    assert stem("crackles") == stem("crackled") == stem("crackle")
+    earlier = ["A faint hum fills the air, as if the lake is holding its breath.",
+               "A static-filled voice speaks in a language you don't recognize."]
+    problems = validate_lines([
+        Line("narrator", "A faint hum fills the air."),
+        Line("narrator", "The radio crackles, a voice speaking in a language you don't recognize."),
+        Line("narrator", "The water grows still, and the silence holds."),
+    ], BRIEF, "gate", earlier)
+    assert [p.split(":")[0] for p in problems] == ["scene 'gate', line 1", "scene 'gate', line 2"]
+
+
+def test_lines_that_share_only_function_words_are_not_repeats():
+    earlier = ["The radio crackles, a voice speaking of a place you’ve never heard."]
+    assert not any("nearly" in p for p in validate_lines(
+        [Line("narrator", "The voice speaks of a name you’ve never known.")], BRIEF, "gate", earlier))
+    assert any("repeats" in p for p in validate_lines(
+        [Line("narrator", "The radio crackles, a voice speaking of a place you've never heard!")], BRIEF, "gate", earlier))
+
+
+# --- reviewer -------------------------------------------------------------------------------------------------------
+
+from story_gen.review import ReviewUnreadable, ancestors, parse_review, review_prompt  # noqa: E402
+
+
+def review(*items):
+    """Reviewer reply; each item is (line number, quoted text, kind, fix)."""
+    return json.dumps({"problems": [{"line": n, "quote": q, "kind": k, "fix": f} for n, q, k, f in items]})
+
+
+NO_PROBLEMS = review()
+
+
+def test_parse_review_keeps_valid_items_only():
+    scene = [Line("narrator", "The gate is shut."), Line("guard", "The guard frowns."), Line("guard", "Go away.")]
+    reply = json.dumps({"problems": [
+        {"line": 2, "quote": "The guard frowns.", "kind": "speaker", "fix": "Give this line to the narrator."},
+        {"line": 9, "quote": "Go away.", "kind": "speaker", "fix": "out of range"},
+        {"line": 1, "quote": "The gate is shut.", "kind": "style", "fix": "not a kind we ask for"},
+        {"line": 1, "quote": "the gate is shut", "kind": "repeat"},
+        {"line": 3, "quote": "The gate is shut.", "kind": "speaker", "fix": "quote is another line"},
+        {"line": 3, "kind": "speaker", "fix": "no quote"},
+        "junk",
+    ]})
+    assert parse_review(reply, "gate", scene) == [
+        "scene 'gate', line 2: reviewer: wrong speaker; Give this line to the narrator.",
+        "scene 'gate', line 1: reviewer: repeats an earlier event",
+    ]
+    with pytest.raises(ReviewUnreadable):
+        parse_review("I think it is fine.", "gate", scene)
+
+
+def test_review_sees_only_the_scenes_on_the_way():
+    outline = parse_outline(OUTLINE)
+    assert ancestors(outline, "dawn") == {"gate", "road"}
+    assert ancestors(outline, "inside") == {"gate"}
+    assert ancestors(outline, "gate") == set()
+    prompt = review_prompt(BRIEF, "road", [Line("guard", "He walks away.")], [Line("narrator", "The gate is shut.")])
+    assert "guard: a guard; only what they say aloud" in prompt
+    assert '"My hands tighten around the suitcase." and "It\'s fine,' in prompt
+    assert "would this character say the sentence aloud to someone on the spot?" in prompt
+    assert "narrator: The gate is shut." in prompt and "1. guard: He walks away." in prompt
+
+
+def test_generate_with_review_repairs_what_the_reviewer_finds():
+    client = FakeClient(
+        json.dumps(OUTLINE),
+        lines(("narrator", "The gate is shut."), ("guard", "The guard frowns at you.")),     # gate
+        review((2, "The guard frowns at you.", "speaker", "Give it to the narrator.")),
+        lines(("narrator", "The gate is shut."), ("narrator", "The guard frowns at you.")),  # gate, repaired
+        NO_PROBLEMS,
+        lines(("narrator", "The door closes behind you.")), NO_PROBLEMS,                  # inside
+        lines(("narrator", "The road is long and empty.")), NO_PROBLEMS,                  # road
+        lines(("narrator", "The sun comes up over the hills.")), NO_PROBLEMS,             # dawn
+    )
+    run = generate(BRIEF, client, "m", review=True, today=dt.date(2026, 12, 7))
+    assert run.rounds["gate"] == 2 and run.warnings == {}
+    repair = client.requests[3][3]["content"]
+    assert "scene 'gate', line 2: reviewer: wrong speaker; Give it to the narrator." in repair
+    dawn_review = client.requests[-1][1]["content"]
+    assert "The road is long and empty." in dawn_review and "The door closes" not in dawn_review
+    assert "// Each scene was reviewed by the same model for speakers and repeated events." in run.ink
+
+
+def test_review_problems_left_after_the_last_round_become_warnings():
+    client = FakeClient(
+        json.dumps(OUTLINE),
+        lines(("narrator", "The gate is shut.")), review((1, "The gate is shut.", "repeat", "Already shut.")),
+        lines(("narrator", "The gate is shut again.")),
+        review((1, "The gate is shut again.", "repeat", "The gate was already shut.")),
+        lines(("narrator", "Syntax -> here.")),                                             # last round fails code checks
+        lines(("narrator", "The door closes behind you.")), "not json at all",            # inside: unreadable review
+        lines(("narrator", "The road is long and empty.")), NO_PROBLEMS,
+        lines(("narrator", "The sun comes up over the hills.")), NO_PROBLEMS,
+    )
+    run = generate(BRIEF, client, "m", review=True)
+    assert [l.text for l in run.lines["gate"]] == ["The gate is shut again."] and run.rounds["gate"] == 3
+    assert run.warnings["gate"] == ["scene 'gate', line 1: reviewer: repeats an earlier event; The gate was already shut."]
+    assert "could not be read" in run.warnings["inside"][0]
+
+
+def test_a_character_line_that_reads_as_narration_is_rejected():
+    problems = validate_lines([
+        Line("guard", "She presses the suitcase tighter, her fingers white."),
+        Line("guard", "He shifts his weight, the lantern trembling."),
+        Line("narrator", "She looks away from the gate."),                # the narrator may
+    ], BRIEF, "gate")
+    assert [p.split(":")[0] for p in problems] == ["scene 'gate', line 1", "scene 'gate', line 2"]
+    assert "reads as narration (it opens with 'she'" in problems[0]
+    for spoken in ("She's lying to you.", "He never came back, I know it.", "They won't let us leave."):
+        assert validate_lines([Line("guard", spoken)], BRIEF, "gate") == []
+
+
+def test_the_reviewer_can_use_its_own_client():
+    writer = FakeClient(
+        json.dumps(OUTLINE),
+        lines(("narrator", "The gate is shut.")),
+        lines(("narrator", "The door closes behind you.")),
+        lines(("narrator", "The road is long and empty.")),
+        lines(("narrator", "The sun comes up over the hills.")),
+    )
+    reviewer = FakeClient(*[NO_PROBLEMS] * 4)
+    run = generate(BRIEF, writer, "m", review=True, review_client=reviewer,
+                   reviewer="the same model at reasoning effort high")
+    assert len(reviewer.requests) == 4 and len(writer.requests) == 5
+    assert "// Each scene was reviewed by the same model at reasoning effort high for speakers" in run.ink
+
+
+def test_an_empty_answer_is_retried_and_never_cached(tmp_path, monkeypatch):
+    import io
+    from story_gen import llm
+
+    answers = [{"choices": [{"message": {"content": ""}, "finish_reason": "stop"}]},
+               {"choices": [{"message": {"content": "ok"}, "finish_reason": "stop"}]}]
+    monkeypatch.setattr(llm.urllib.request, "urlopen",
+                        lambda request, timeout: io.BytesIO(json.dumps(answers.pop(0)).encode()))
+    monkeypatch.setattr(llm.time, "sleep", lambda s: None)
+    client = llm.OpenAICompatibleClient("http://x/v1", "m", "", tmp_path)
+    assert client.complete([{"role": "user", "content": "hi"}]) == "ok"
+    assert [json.loads(p.read_text())["content"] for p in tmp_path.iterdir()] == ["ok"]
+
+
+def test_max_tokens_goes_into_the_request_and_the_cache_key(tmp_path, monkeypatch):
+    import io
+    from story_gen import llm
+
+    sent = []
+
+    def urlopen(request, timeout):
+        sent.append(json.loads(request.data))
+        return io.BytesIO(json.dumps({"choices": [{"message": {"content": "ok"}, "finish_reason": "stop"}]}).encode())
+
+    monkeypatch.setattr(llm.urllib.request, "urlopen", urlopen)
+    messages = [{"role": "user", "content": "hi"}]
+    llm.OpenAICompatibleClient("http://x/v1", "m", "", tmp_path).complete(messages)
+    llm.OpenAICompatibleClient("http://x/v1", "m", "", tmp_path, max_tokens=16384).complete(messages)
+    assert "max_tokens" not in sent[0] and sent[1]["max_tokens"] == 16384
+    assert len(list(tmp_path.iterdir())) == 2
+
+
+def test_the_narrator_never_speaks_in_the_first_person_outside_quotes():
+    problems = validate_lines([
+        Line("narrator", "The lake holds its breath with us."),
+        Line("narrator", 'The radio says, "We are coming for you." Then it is silent.'),
+        Line("narrator", "You hold your breath as the lights go out."),
+    ], BRIEF, "gate")
+    assert len(problems) == 1
+    assert problems[0].startswith("scene 'gate', line 1: the narrator speaks to the player as 'you', never in the "
+                                  "first person (us)")
+
+
+def test_a_long_rate_limit_wait_stops_with_a_clear_error(tmp_path, monkeypatch):
+    import email.message
+    import urllib.error
+    from story_gen import llm
+
+    def urlopen(request, timeout):
+        headers = email.message.Message()
+        headers["retry-after"] = "3600"
+        raise urllib.error.HTTPError("http://x/v1", 429, "Too Many Requests", headers, None)
+
+    monkeypatch.setattr(llm.urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr(llm.time, "sleep", lambda s: pytest.fail("must not sleep for an hour"))
+    client = llm.OpenAICompatibleClient("http://x/v1", "m", "", tmp_path)
+    with pytest.raises(llm.LlmError, match="asks to wait 3600 s, more than 120 s"):
+        client.complete([{"role": "user", "content": "hi"}])

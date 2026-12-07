@@ -28,3 +28,15 @@ jobs:
           name: translation-qa
           path: artifacts/qa/
           if-no-files-found: ignore
+
+  story-gen:
+    name: story-gen (no model)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          working-directory: tools/story-gen
+
+      - run: ci/story-gen.sh

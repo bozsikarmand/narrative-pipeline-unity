@@ -1,0 +1,37 @@
+# A sample brief. Everything except [story] title and premise has a default.
+
+[story]
+title = "Night Ferry"
+premise = """
+The last ferry of the night crosses a wide, dark lake. The player is one of three passengers. Halfway across, the
+engine stops, and the radio picks up a message meant for someone on board.
+"""
+tone = "quiet, uneasy, no gore; the strangeness is never fully explained"
+beats = [                  # turns the story must show; each needs a scene
+    "the engine stops halfway across",
+    "the radio picks up a message meant for someone on board",
+]
+
+[[characters]]
+id = "ferryman"
+description = "the ferryman, an old man of few words"
+
+[[characters]]
+id = "passenger"
+description = "a young woman travelling alone, carrying a heavy suitcase"
+
+[shape]
+scenes = [5, 8]            # how many scenes
+lines_per_scene = [4, 9]   # lines in each scene
+choice_points = 2          # at least this many scenes end in a choice
+endings = 2                # exactly this many endings
+
+[limits]
+max_line_length = 100      # characters; longer lines overflow the dialogue box at 150% text size
+max_choice_length = 40
+min_words = 2              # shorter lines are fragments
+max_overlap = 0.8          # a line of 5+ words is a repeat when an earlier one has this share of its words
+
+[avoid]
+themes = ["resemblance to any existing book, film or game", "stereotypes about mental illness"]
+phrases = ["a pause, three more", "little did", "suddenly", "blood ran cold"]

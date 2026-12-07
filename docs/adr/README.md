@@ -17,7 +17,7 @@ A record is not rewritten when a decision changes; a new record supersedes it.
 | [0007](0007-ai-translation-qa-reports-only.md) | AI translation QA that only reports, runs offline and is measured | Accepted |
 | [0008](0008-localizer-tolerates-unloaded-tables.md) | Localization survives unloaded String Tables in player builds | Accepted |
 | [0009](0009-ci-on-two-hosts-with-one-licence.md) | CI on GitHub and GitLab with one Unity licence seat | Accepted |
-| [0010](0010-story-generator-gated-by-the-pipeline.md) | A story generator whose output is gated by the pipeline | Proposed |
+| [0010](0010-story-generator-gated-by-the-pipeline.md) | A story generator whose output is gated by the pipeline | Accepted |
 
 ## Template
 

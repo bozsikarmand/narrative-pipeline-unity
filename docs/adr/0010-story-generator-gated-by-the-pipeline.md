@@ -1,7 +1,7 @@
 # 0010. A story generator whose output is gated by the pipeline
 
-- **Status:** Proposed
-- **Decided:** —
+- **Status:** Accepted
+- **Decided:** 2026-12-07
 - **Recorded:** 2026-12-07
 
 **In short:** A separate tool, `tools/story-gen`, writes an Ink story from a brief with a language model; the existing
@@ -27,7 +27,7 @@ reports; here it writes, and machines check everything it writes.
 | One-shot generation with a chat model | Fast. | No structure guarantees, no repeatability; the result is checked by hand or not at all. |
 | **A generator with a structured process, gated by the pipeline's checks** | Repeatable from a brief; every result is compiled, explored and length-checked; provenance is recorded. | A new tool to build and maintain; quality depends on the model. |
 
-## Decision (proposed)
+## Decision
 
 Build `tools/story-gen`, a Python tool in the style of `translation-qa`: standard library only, any
 OpenAI-compatible server, temperature and seed settings, an on-disk answer cache.
@@ -58,3 +58,21 @@ The Hungarian translation stays a human task; the translation QA checks it as be
 - Small local models wrote poor labels in the translation QA measurement; a usable story probably needs a larger
   model. The default backend is an open decision.
 - The demo can show the whole chain: brief → generated story → keys → translation → checks → build.
+
+## First slice (2026-12-07)
+
+What was built differs from the decision in four places:
+
+- **The model never writes Ink.** It returns lines with a speaker as JSON; code renders the Ink. Invalid Ink syntax
+  cannot occur, so the Ink compiler is not yet part of the repair loop (step 4 above is still open).
+- **More line checks in code:** full sentences, a minimum length, no repeated or nearly repeated line (stemmed word
+  overlap, or a six-word phrase taken over), no character line that reads as narration, no narrator line in the first
+  person. Each message names the way out, because small models otherwise oscillate between two failures.
+- **A reviewer call** reads each scene for what code cannot see: a line that does not fit its speaker, an event shown
+  twice. It advises but does not gate; what it still reports after the last round is printed as a warning.
+- **Not yet built:** the web search for originality (step 5) and the end-to-end run through the pipeline.
+
+Trial runs with the sample brief: `qwen3:8b` (local) often could not follow a repair message, such as shortening a
+103-character line, within five rounds. `openai/gpt-oss-120b` on Groq, writing at low and reviewing at high reasoning
+effort, produced a complete story in which two or three lines of about 40 still needed a human edit. The Groq free
+tier allows 200,000 tokens a day for that model, about three to five full runs with the reviewer.

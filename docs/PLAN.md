@@ -244,15 +244,17 @@ Every step ends with green CI and a commit. ✋ marks the author's own work (wri
    Ink, the Unity packages, the font and GameCI are third-party, with licences; the role of the AI assistant.
 
 ### 11. Story generator (`tools/story-gen`)
-Design and alternatives: [ADR 0010](adr/0010-story-generator-gated-by-the-pipeline.md) (proposed).
-1. Brief format (TOML) and a sample brief; the Ink conventions the output must follow, written down once.
-2. Outline step: scene graph as JSON, validated in code (reachability, endings, choice count) before any prose.
-3. Scene step: Ink per scene with `#speaker:`, `#ending:`, `#maxlen:`; keys left to the tagger.
-4. Checks without Unity: Ink compile (inklecate or batch-mode Unity, to be decided), structure and length checks;
-   a repair loop that returns the errors to the model, with a round limit.
-5. Originality: exact-phrase web search for distinctive sentences, a stock-phrase list.
-6. Provenance header in the `.ink` (generator version, model, brief hash, date); answer cache for repeatable runs.
-7. Tests with a fake model client, as in `translation-qa`; CI runs them without a model.
+Design and alternatives: [ADR 0010](adr/0010-story-generator-gated-by-the-pipeline.md).
+1. ✅ Brief format (TOML) with required beats, and a sample brief; the Ink conventions live in the renderer.
+2. ✅ Outline step: scene graph as JSON, validated in code (reachability, endings, branches, beats) before any prose.
+3. ✅ Scene step: the model returns lines with a speaker as JSON; code renders Ink with `#speaker:`, `#ending:`,
+   `#maxlen:`; keys left to the tagger.
+4. Checks without Unity: ✅ structure, length, sentence, repetition and speaker checks, a reviewer call, and a
+   repair loop that returns the problems to the model with a round limit. Still open: the Ink compile (inklecate or
+   batch-mode Unity).
+5. Originality: ✅ a stock-phrase list. Still open: exact-phrase web search for distinctive sentences.
+6. ✅ Provenance header in the `.ink` (generator version, model, brief hash, date, reviewer); answer cache.
+7. ✅ Tests with a fake model client, as in `translation-qa`; CI runs them without a model (`ci/story-gen.sh`).
 8. End to end: brief → story → tagger → export → Hungarian translation (✋) → checks → WebGL build.
    README: what is generated, what is the author's, and the measured cost and time of a run.
 

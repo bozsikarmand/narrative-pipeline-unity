@@ -1,0 +1,66 @@
+# story-gen
+
+Generates an Ink story from a brief with a language model. Code checks every step, and the story records how it was
+made. Design and alternatives: [ADR 0010](../../docs/adr/0010-story-generator-gated-by-the-pipeline.md).
+
+**Status:** first slice. Outline, scenes, review, Ink output and the repair loop work and are tested with a fake model.
+Not yet: the Ink compile in the repair loop, the web search for originality, an end-to-end run through the
+pipeline. Trial runs and their results: [ADR 0010](../../docs/adr/0010-story-generator-gated-by-the-pipeline.md#first-slice-2026-12-07).
+
+## How it works
+
+1. **Brief** (TOML, see [briefs/sample.toml](briefs/sample.toml)): premise, tone, the beats the story must show,
+   characters, how many scenes, choice points and endings, line limits, themes and stock phrases to avoid.
+2. **Outline:** the model proposes a scene graph as JSON. Code checks it before any prose is written: valid ids,
+   exactly one exit per scene (choices, next scene or ending), every scene reachable, every path ends, the requested
+   number of choice points (scenes whose choices lead to at least two different scenes; a single choice, or choices
+   that all lead to the same scene, are allowed but do not count)
+   and endings, choice texts within the length limit, and every beat of the brief listed by at least one scene.
+3. **Scenes:** written one at a time, in story order, with the outline and the end of the previous scene as context.
+   The model returns plain lines with a speaker as JSON; it never writes Ink syntax. Code checks each line: known
+   speaker, length, no characters Ink would read as syntax, a full sentence ending in `. ! ?` or `…`, at least
+   `min_words` words, no repeat of a line in the same or an earlier scene, no stock phrases, and no character line
+   that reads as narration (opens with he/she/his/her/they/their and has no I, me, you, we or the like), and no
+   narrator line in the first person outside quoted speech (the narrator speaks to the player as "you"). A repeat is the same
+   words (case and punctuation ignored) or, for lines of five or more words, an earlier line that has at least
+   `max_overlap` of the shorter line's content words (default 0.8; function words such as "the" or "you" are left
+   out, and words are stemmed, so "speaks" matches "speaking"), or a phrase of six words in a row taken over.
+4. **Review:** after a scene passes the code checks, a second call to the same model reads it and reports two kinds
+   of problem code cannot see: a line that does not fit its speaker (narration given to a character, a character
+   speaking of themselves in the third person) and an event shown again that already happened on the way to the
+   scene. Each problem must quote its line; code drops a problem whose quote is not that line. Its problems go into
+   the repair loop like any other. The reviewer advises but does not gate: if only its
+   problems are left after the last round, the last version that passed the code checks is kept and the problems are
+   printed as warnings. An unreadable review is a warning too. `--no-review` skips the step;
+   `--review-reasoning-effort` gives the reviewer its own reasoning effort (on reasoning models a low effort writes
+   well but reviews poorly), and `--review-max-tokens` (default 6000) leaves it room to think and still answer. On
+   Groq's free tier the prompt and this limit together must stay under 8000 tokens per minute.
+5. **Repair loop:** when a check fails, the problems go back to the model with its last answer, up to `--rounds`
+   attempts per step (default 3). A step that still fails stops the run and prints the problems.
+6. **Ink:** code renders the story in the pipeline's conventions: `#speaker:`, `#ending:` on the last line of an
+   ending, `#maxlen:` on choices, one text per line, diverts on their own line. The header records the generator
+   version, the model, the brief's hash and the date. Line keys are left to the pipeline's tagger.
+
+## Usage
+
+```bash
+cd tools/story-gen
+uv run story-gen outline briefs/sample.toml -o outline.json --model qwen3:8b               # plan only
+uv run story-gen write briefs/sample.toml -o story.ink --model qwen3:8b                    # whole story
+uv run story-gen write briefs/sample.toml -o story.ink --outline outline.json --model ...  # keep an edited outline
+
+# Groq: keep the key in a file outside the repository (a line GROQ_API_KEY=...) and load it into the shell
+set -a; . ~/.config/story-gen/groq.env; set +a
+uv run story-gen write briefs/sample.toml -o story.ink --llm groq --model openai/gpt-oss-120b \
+    --reasoning-effort low --review-reasoning-effort high
+```
+
+The model client is the one in `translation-qa`, plus `--temperature` (default 0.7) and `--seed` (default 1).
+Answers are cached on disk (`--cache`, default `~/.cache/story-gen`), so the same brief, model and settings give the
+same story again without new requests. Exit code 1 when a step fails after its last round, 2 on bad input.
+
+## Tests
+
+```bash
+uv run pytest
+```
