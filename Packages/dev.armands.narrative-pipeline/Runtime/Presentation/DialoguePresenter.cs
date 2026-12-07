@@ -223,7 +223,16 @@ namespace NarrativePipeline
             settingsMenu.Open(Settings, view ? view.TextScaleSteps : null, Locales);
         }
 
-        void OnMenuClosed() => blockedFrame = Time.frameCount;
+        void OnMenuClosed()
+        {
+            blockedFrame = Time.frameCount;
+            // A language change redraws the buttons while the menu is open, so the button that had the focus is gone
+            // and the menu cannot give it back. Without this, the keyboard has nothing to act on (story menu, end screen).
+            var es = EventSystem.current;
+            if (es == null || view == null || (es.currentSelectedGameObject && es.currentSelectedGameObject.activeInHierarchy)) return;
+            var first = view.ChoiceButtons.FirstOrDefault(b => b && b.gameObject.activeInHierarchy);
+            if (first) es.SetSelectedGameObject(first.gameObject);
+        }
 
         void OnSettingsChanged(ReaderSettings changed)
         {

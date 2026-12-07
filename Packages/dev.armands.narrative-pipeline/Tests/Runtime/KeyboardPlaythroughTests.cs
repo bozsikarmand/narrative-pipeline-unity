@@ -249,5 +249,23 @@ Another morning. #id:other_001
             Assert.AreSame(first, runner.CompiledStory, "a number key picks a story");
             Assert.AreEqual("intro_001", presenter.CurrentLine.Key);
         }
+
+        [UnityTest]
+        public IEnumerator AfterALanguageChangeInTheSettingsTheStoryMenuKeepsTheKeyboardFocus()
+        {
+            presenter.SetStories(new[] { new StoryOption("first", new TextAsset(storyJson)), new StoryOption("other", new TextAsset(Compile(SecondStory))) });
+            presenter.ShowStoryMenu();
+            yield return null;
+
+            yield return Tap(keyboard.escapeKey);
+            Assert.IsTrue(presenter.IsMenuOpen);
+            presenter.UiText = (key, fallback) => fallback; // what a language change does: the box's buttons are redrawn
+            yield return Tap(keyboard.escapeKey);
+            Assert.IsFalse(presenter.IsMenuOpen);
+            Assert.AreEqual(ui.Box.ChoiceButtons[0].gameObject, Selected, "the first story has the focus again");
+
+            yield return Tap(keyboard.enterKey);
+            Assert.IsFalse(presenter.IsShowingStoryMenu, "Enter starts the focused story");
+        }
     }
 }

@@ -13,4 +13,6 @@
   stories, *Choose another story* on the end screen; story titles from the global `# title:` tag exported as
   `story.title.<id>` UI strings; `DialogueRunner.StartAutomatically`.
 - Fix: the settings menu's rows link only to each other, so the arrow keys cannot reach the dialogue buttons behind it.
+- Fix: after a language change in the settings menu, the dialogue box's first button gets the focus back when the
+  menu closes (the redraw had destroyed the focused button, and the keyboard had nothing to act on).
 - Fix: switching language in a player build threw a `NullReferenceException` (the previous locale's tables are unloaded); `StringTableLineLocalizer.IsAlive`, and `LocalizedDialogue` applies the UI table together with the dialogue table.
