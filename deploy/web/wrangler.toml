@@ -1,0 +1,11 @@
+# The WebGL demo on narrative.armands.dev: a Cloudflare Worker that only serves static assets.
+# Deploy with ci/deploy-web.sh after a WebGL build (builds/ is not in git).
+name = "narrative-pipeline-demo"
+compatibility_date = "2026-12-07"
+
+[assets]
+directory = "../../builds/WebGL/NarrativePipelineDemo"
+
+[[routes]]
+pattern = "narrative.armands.dev"
+custom_domain = true

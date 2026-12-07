@@ -12,6 +12,8 @@ automated branch-coverage playthrough tests, and an offline AI translation QA to
 
 ## The demo
 
+**Play it in the browser:** [narrative.armands.dev](https://narrative.armands.dev).
+
 ![The demo in a browser (WebGL): two lines in English, then the settings menu switches to 150% text, high
 contrast and Hungarian, and the story continues in Hungarian](docs/images/demo.gif)
 
@@ -155,6 +157,10 @@ Linux: `-buildTarget Linux64 ... -customBuildTarget StandaloneLinux64`; Windows:
 scripts after the build method returns. Add `-development` for a development build with full stack traces.
 Output goes to `builds/<target>/`. In the editor: *Tools → Narrative Pipeline Demo → Build*. CI builds all three
 targets on demand (`.github/workflows/build.yml`).
+
+The WebGL build is served from [narrative.armands.dev](https://narrative.armands.dev) by a Cloudflare Worker with
+static assets (`deploy/web/wrangler.toml`). After a WebGL build, `ci/deploy-web.sh` deploys it; it needs a wrangler
+login or `CLOUDFLARE_API_TOKEN`.
 
 ## AI translation QA: measurements
 

@@ -232,7 +232,8 @@ Every step ends with green CI and a commit. ✋ marks the author's own work (wri
    unloaded dialogue table. The editor never unloads tables, so the PlayMode test could not see it. Fixed in
    `StringTableLineLocalizer` (an unloaded table falls back to the source text) and `LocalizedDialogue` (the UI
    table waits for the dialogue table, so both switch at once), with a regression test.
-4. WebGL deployment: itch.io (butler, ✋ `BUTLER_API_KEY`) or armands.dev (static upload); with the final story.
+4. ✅ WebGL deployment: [narrative.armands.dev](https://narrative.armands.dev), a Cloudflare Worker with static assets
+   (`deploy/web/wrangler.toml`, `ci/deploy-web.sh`), linked from the labs.armands.dev experiment cards.
 5. Manual acceptance: every ending can be played in English and Hungarian, with the keyboard too.
 
 ### 10. Documentation
@@ -264,7 +265,7 @@ Design and alternatives: [ADR 0010](adr/0010-story-generator-gated-by-the-pipeli
 - Package id: `dev.armands.narrative-pipeline` (from the domain) – keep?
 - Licence: code MIT; the story text CC BY-NC 4.0 (decided 2026-12-07, `LICENSE-STORY.md`).
 - Primary exchange format: PO (Poedit-friendly) recommended, XLIFF secondary.
-- WebGL demo location: itch.io or armands.dev.
+- WebGL demo location: decided narrative.armands.dev (2026-12-07), like the other demos on armands.dev subdomains.
 - Render pipeline: Built-in (simpler, smaller WebGL) recommended over URP.
 - Story generator (step 11): default model or service. Decided: inklecate compiles generated stories outside Unity.
   Decided: the generated story sits next to the demo story, chosen from a story menu.
