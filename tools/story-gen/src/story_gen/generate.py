@@ -182,7 +182,7 @@ def write_scene(brief: Brief, outline: Outline, scene_id: str, previous: list[Li
 
 def generate(brief: Brief, client: ChatClient, model: str, rounds: int = 3,
              outline: Outline | None = None, today: dt.date | None = None, review: bool = False,
-             review_client: ChatClient | None = None, reviewer: str = "the same model") -> Run:
+             review_client: ChatClient | None = None, reviewer: str = "the same model", knot_prefix: str = "") -> Run:
     used: dict[str, int] = {}
     if outline is None:
         outline, used["outline"] = make_outline(brief, client, rounds)
@@ -215,7 +215,7 @@ def generate(brief: Brief, client: ChatClient, model: str, rounds: int = 3,
     ]
     if review:
         provenance.insert(1, f"Each scene was reviewed by {reviewer} for speakers and repeated events.")
-    return Run(outline, lines, render(outline, lines, brief, provenance), used, warnings)
+    return Run(outline, lines, render(outline, lines, brief, provenance, knot_prefix), used, warnings)
 
 
 def _story_order(outline: Outline):

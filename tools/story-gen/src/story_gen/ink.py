@@ -139,10 +139,17 @@ def validate_lines(lines: list[Line], brief: Brief, scene_id: str, earlier: Sequ
     return problems
 
 
-def render(outline: Outline, lines: dict[str, list[Line]], brief: Brief, provenance: list[str]) -> str:
-    out = [f"// {brief.title}"] + [f"// {p}" for p in provenance] + ["", f"-> {outline.start}", ""]
+def render(outline: Outline, lines: dict[str, list[Line]], brief: Brief, provenance: list[str],
+           knot_prefix: str = "") -> str:
+    """The story as Ink. ``knot_prefix`` goes in front of every knot name, so the line keys the tagger derives from
+    them (``<knot>_001``) cannot collide with another story's in the same string table."""
+    def knot(scene_id: str) -> str:
+        return f"{knot_prefix}_{scene_id}" if knot_prefix else scene_id
+
+    out = ([f"// {brief.title}"] + [f"// {p}" for p in provenance]
+           + ["", f"# title: {brief.title}", "", f"-> {knot(outline.start)}", ""])
     for scene in outline.scenes:
-        out.append(f"== {scene.id} ==")
+        out.append(f"== {knot(scene.id)} ==")
         scene_lines = lines[scene.id]
         for i, line in enumerate(scene_lines):
             tags = f"#speaker:{line.speaker}"
@@ -150,9 +157,9 @@ def render(outline: Outline, lines: dict[str, list[Line]], brief: Brief, provena
                 tags += f" #ending:{scene.ending}"
             out.append(f"{line.text.strip()} {tags}")
         for c in scene.choices:
-            out += [f"* [{c.text} #maxlen:{brief.max_choice_length}]", f"    -> {c.to}"]
+            out += [f"* [{c.text} #maxlen:{brief.max_choice_length}]", f"    -> {knot(c.to)}"]
         if scene.next:
-            out.append(f"-> {scene.next}")
+            out.append(f"-> {knot(scene.next)}")
         if scene.ending:
             out.append("-> END")
         out.append("")

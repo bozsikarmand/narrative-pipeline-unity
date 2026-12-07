@@ -38,7 +38,9 @@ pipeline. Trial runs and their results: [ADR 0010](../../docs/adr/0010-story-gen
 5. **Repair loop:** when a check fails, the problems go back to the model with its last answer, up to `--rounds`
    attempts per step (default 3). A step that still fails stops the run and prints the problems.
 6. **Ink:** code renders the story in the pipeline's conventions: `#speaker:`, `#ending:` on the last line of an
-   ending, `#maxlen:` on choices, one text per line, diverts on their own line. The header records the generator
+   ending, `#maxlen:` on choices, one text per line, diverts on their own line, and a global `# title:` tag (the
+   title in the demo's story menu). `--knot-prefix` puts a prefix on every knot name, so the line keys the tagger
+   derives from them cannot collide with another story's. The header records the generator
    version, the model, the brief's hash and the date. Line keys are left to the pipeline's tagger.
 
 ## Usage

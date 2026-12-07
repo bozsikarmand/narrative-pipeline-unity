@@ -45,6 +45,9 @@ def main(argv: list[str] | None = None) -> int:
     sub.choices["write"].add_argument("--outline", help="use this outline (JSON) instead of planning a new one")
     sub.choices["write"].add_argument("--no-review", action="store_true",
                                       help="skip the reviewer call that checks speakers and repeated events")
+    sub.choices["write"].add_argument("--knot-prefix", default="",
+                                      help="put this in front of every knot name (e.g. ferry), so line keys cannot "
+                                           "collide with another story's")
     sub.choices["write"].add_argument("--review-reasoning-effort",
                                       help="reasoning effort for the reviewer call (default: --reasoning-effort)")
     # 6000 leaves room to reason and answer, yet with the prompt stays under Groq's free-tier limit of 8000 tokens per
@@ -69,7 +72,7 @@ def main(argv: list[str] | None = None) -> int:
             if args.review_reasoning_effort and args.review_reasoning_effort != args.reasoning_effort:
                 reviewer = f"the same model at reasoning effort {args.review_reasoning_effort}"
         run = generate(brief, client, args.model, args.rounds, outline, review=not args.no_review,
-                       review_client=review_client, reviewer=reviewer)
+                       review_client=review_client, reviewer=reviewer, knot_prefix=args.knot_prefix)
         out.write_text(run.ink, encoding="utf-8")
         lines = sum(len(v) for v in run.lines.values())
         repaired = {k: v for k, v in run.rounds.items() if v > 1}
