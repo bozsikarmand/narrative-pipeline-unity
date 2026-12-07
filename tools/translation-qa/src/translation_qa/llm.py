@@ -10,6 +10,7 @@ import hashlib
 import json
 import os
 import re
+import sys
 import time
 import urllib.error
 import urllib.request
@@ -34,7 +35,8 @@ class LlmError(RuntimeError):
 
 class OpenAICompatibleClient:
     def __init__(self, base_url: str, model: str, api_key: str = "", cache_dir: str | Path | None = None,
-                 timeout: float = 300.0, retries: int = 3, reasoning_effort: str | None = None):
+                 timeout: float = 300.0, retries: int = 3, reasoning_effort: str | None = None,
+                 max_wait: float = 120.0):
         self.base_url = base_url.rstrip("/")
         self.model = model
         self.api_key = api_key
@@ -43,6 +45,8 @@ class OpenAICompatibleClient:
         self.retries = retries
         # "none" turns thinking off on reasoning models (Qwen3, DeepSeek-R1, ...): much faster, same labels.
         self.reasoning_effort = reasoning_effort
+        # Longest rate-limit wait to sit out; a daily limit asks for minutes or hours.
+        self.max_wait = max_wait
 
     @classmethod
     def from_preset(cls, preset: str, model: str, cache_dir: str | Path | None = None,
@@ -91,11 +95,25 @@ class OpenAICompatibleClient:
             try:
                 with urllib.request.urlopen(request, timeout=self.timeout) as response:
                     data = json.load(response)
-                return data["choices"][0]["message"]["content"]
+                choice = data["choices"][0]
+                content = choice["message"].get("content")
+                if content:
+                    return content
+                # Reasoning models now and then answer with an empty content. Asking again usually works; an empty
+                # answer must never reach the cache, or every later run would replay it.
+                if attempt < self.retries:
+                    time.sleep(2 ** (attempt + 1))
+                    continue
+                raise LlmError(f"empty answer from {self.base_url} (finish reason: {choice.get('finish_reason')})")
             except urllib.error.HTTPError as e:
                 # 429: rate limited (free tiers); 5xx: transient. Anything else is a real error.
                 if attempt < self.retries and (e.code == 429 or e.code >= 500):
-                    time.sleep(float(e.headers.get("retry-after") or 2 ** (attempt + 1)))
+                    wait = float(e.headers.get("retry-after") or 2 ** (attempt + 1))
+                    if wait > self.max_wait:
+                        raise LlmError(f"HTTP {e.code} from {self.base_url}: the server asks to wait {wait:.0f} s, "
+                                       f"more than {self.max_wait:.0f} s; try again later") from e
+                    print(f"translation-qa: HTTP {e.code}, waiting {wait:.0f} s before asking again", file=sys.stderr)
+                    time.sleep(wait)
                     continue
                 raise LlmError(f"HTTP {e.code} from {self.base_url}: {e.read()[:300]!r}") from e
             except urllib.error.URLError as e:

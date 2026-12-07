@@ -139,3 +139,34 @@ def test_ollama_preset_follows_ollama_host(monkeypatch):
     assert OpenAICompatibleClient.from_preset("ollama", "m").base_url == "http://127.0.0.1:11435/v1"
     monkeypatch.delenv("OLLAMA_HOST")
     assert OpenAICompatibleClient.from_preset("ollama", "m").base_url == "http://localhost:11434/v1"
+
+
+def test_an_empty_answer_is_retried_and_never_cached(tmp_path, monkeypatch):
+    import io
+    from translation_qa import llm
+
+    answers = [{"choices": [{"message": {"content": ""}, "finish_reason": "stop"}]},
+               {"choices": [{"message": {"content": "ok"}, "finish_reason": "stop"}]}]
+    monkeypatch.setattr(llm.urllib.request, "urlopen",
+                        lambda request, timeout: io.BytesIO(json.dumps(answers.pop(0)).encode()))
+    monkeypatch.setattr(llm.time, "sleep", lambda s: None)
+    client = OpenAICompatibleClient("http://x/v1", "m", "", tmp_path)
+    assert client.complete([{"role": "user", "content": "hi"}]) == "ok"
+    assert [json.loads(p.read_text())["content"] for p in tmp_path.iterdir()] == ["ok"]
+
+
+def test_a_long_rate_limit_wait_stops_with_a_clear_error(tmp_path, monkeypatch):
+    import email.message
+    import urllib.error
+    from translation_qa import llm
+
+    def urlopen(request, timeout):
+        headers = email.message.Message()
+        headers["retry-after"] = "3600"
+        raise urllib.error.HTTPError("http://x/v1", 429, "Too Many Requests", headers, None)
+
+    monkeypatch.setattr(llm.urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr(llm.time, "sleep", lambda s: pytest.fail("must not sleep for an hour"))
+    client = OpenAICompatibleClient("http://x/v1", "m", "", tmp_path)
+    with pytest.raises(LlmError, match="asks to wait 3600 s, more than 120 s"):
+        client.complete([{"role": "user", "content": "hi"}])
