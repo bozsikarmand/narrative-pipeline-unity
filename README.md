@@ -1,10 +1,12 @@
+**English** · [Magyar](README.hu.md)
+
 # narrative-pipeline-unity
 
 Text pipeline for a narrative Unity game, from script to localized, tested build:
 Ink dialogue with stable line keys, PO/XLIFF localization round-trip, TextMeshPro render validation,
 automated branch-coverage playthrough tests, and an offline AI translation QA tool.
 
-**Status:** pipeline ready, story in progress. See [docs/DESIGN.md](docs/DESIGN.md) for the design and its
+**Status:** active (2026); pipeline ready, story in progress. See [docs/DESIGN.md](docs/DESIGN.md) for the design and its
 [decision records](docs/adr/README.md), [docs/PLAN.md](docs/PLAN.md) for the roadmap and
 [docs/WRITING.md](docs/WRITING.md) for the write → translate → check workflow.
 
@@ -71,7 +73,11 @@ Every step runs from the command line, and CI runs all of them except the build 
 | `Assets/Demo/` | Sample project: a short playable story that exercises the pipeline |
 | `localization/` | PO files (source of truth for translation) and the QA configuration |
 | `tools/translation-qa/` | Offline AI-assisted translation QA (Python). Details in its [README](tools/translation-qa/README.md). |
-| `ci/` | Shell scripts the GitLab jobs run |
+| `tools/story-gen/` | Story generator: an Ink story from a brief, gated by code checks (Python). Details in its [README](tools/story-gen/README.md). |
+| `ci/` | Shell scripts the GitLab jobs run; the GitHub QA workflow runs the translation QA and story generator scripts too |
+| `.github/workflows/`, `.gitlab-ci.yml` | CI on GitHub Actions and GitLab CI |
+| `deploy/web/` | Cloudflare Worker configuration for the WebGL demo |
+| `docs/` | Design, decision records, plan, writing workflow, CI setup, images |
 
 ## Installing the package
 
@@ -203,6 +209,21 @@ and never rewrite, so their output is a reading list for a human reviewer. `tran
 missed problem and false alarm per line. Larger models have not been measured yet; the same set and report allow a
 direct comparison.
 
+## Configuration
+
+Environment variables, names only; keys are kept outside the repository.
+
+| Variable | Used by |
+|---|---|
+| `UNITY_LICENSE`, `UNITY_EMAIL`, `UNITY_PASSWORD`, `UNITY_SERIAL` | CI: Unity licence activation (see [docs/CI.md](docs/CI.md)) |
+| `CLOUDFLARE_API_TOKEN` | `ci/deploy-web.sh`, when there is no wrangler login |
+| `OLLAMA_HOST` | translation-qa and story-gen: address of the Ollama server |
+| `GROQ_API_KEY` | translation-qa and story-gen: key for Groq-hosted models (optional) |
+| `ANTHROPIC_API_KEY` | story-gen: key for Claude through the Anthropic API (optional) |
+| `OPENAI_API_KEY` | story-gen: default key variable for an OpenAI-compatible `--base-url` (optional) |
+| `BRAVE_API_KEY` | story-gen: web search for a story's distinctive clauses (optional) |
+| `INKLECATE`, `INKLECATE_DIR` | story-gen and `ci/story-gen.sh`: where the Ink compiler is |
+
 ## Own work and third-party parts
 
 **Author's own work:** the design of the pipeline, the package and the demo code, the tests, the CI setup, the
@@ -236,3 +257,7 @@ The demo has no graphics or music beyond the font.
 Code: MIT, see [LICENSE](LICENSE). The demo stories and their translations: CC BY-NC 4.0, see
 [LICENSE-STORY.md](LICENSE-STORY.md), which lists the files it covers.
 Third-party parts keep their own licences (above).
+
+## Author
+
+Armand Viktor Bozsik
