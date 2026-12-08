@@ -106,6 +106,10 @@ MonoBehaviour:
     m_Localized: Utas
     m_Metadata:
       m_Items: []
+  - m_Id: 1761927797198848
+    m_Localized: Idegen
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

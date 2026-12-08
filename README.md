@@ -200,7 +200,9 @@ The demo story, *The Sunday Caller*, was also drafted with the assistant under t
 by the author. The translation QA tool's model only reports problems; it never writes a translation. The story
 generator ([tools/story-gen](tools/story-gen)) makes a model's part explicit: a generated story records the model,
 the brief and the date in its header ([ADR 0010](docs/adr/0010-story-generator-gated-by-the-pipeline.md)). The
-demo's second story, *Night Ferry*, is such a generated story (`openai/gpt-oss-120b`, from the sample brief in `tools/story-gen/briefs/`).
+demo's second story, *Night Ferry*, is such a generated story (`claude-opus-5-5` through the Anthropic API, from
+[briefs/night-ferry.toml](tools/story-gen/briefs/night-ferry.toml), a brief the AI assistant drafted and the author
+reviewed). Four lines were edited by hand afterwards by the assistant at the author's request; the header says so.
 Its Hungarian translation was written by the AI coding assistant at the author's request and passes the
 pipeline's checks; it is not part of the QA golden set, which holds only the author's translation.
 

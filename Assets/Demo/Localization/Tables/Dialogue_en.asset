@@ -466,176 +466,336 @@ MonoBehaviour:
     m_Localized: Later you ask the phone company about the call. There was no call. The line was cut off in the spring.
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187593285632
-    m_Localized: You step onto the ferry, the lake a black sheet beneath the moon.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1399187622645760
-    m_Localized: The old ferryman nods once, his lantern casting a thin circle of light on the deck.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1399187622645761
-    m_Localized: All aboard, mind the rail.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1399187622645762
-    m_Localized: A young woman with a heavy suitcase finds the seat opposite you, her shoulders tense.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1399187622645763
-    m_Localized: Thank you, I hope the water stays calm.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1399187622645764
-    m_Localized: The ferry pulls away, the engine humming low as the shore fades into darkness.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1399187622645765
-    m_Localized: Halfway across the lake the engine shudders and then falls silent.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1399187622645766
-    m_Localized: The ferry drifts, a black void surrounding you, and the lanterns flicker weakly.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1399187622645767
-    m_Localized: Seems we've lost power, hold steady.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1399187622645768
-    m_Localized: The water feels colder now.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1399187622645769
-    m_Localized: A thin mist rises from the lake, wrapping the deck in a hushed veil.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1399187622645770
-    m_Localized: You hear the faint hum of the radio as it comes to life on its own.
-    m_Metadata:
-      m_Items: []
   - m_Id: 1399187622645771
-    m_Localized: A thin crackle erupts from the old radio, filling the cold air with static.
+    m_Localized: Then the radio by the wheel crackles, loud in the quiet.
     m_Metadata:
       m_Items: []
   - m_Id: 1399187622645772
-    m_Localized: Through the hiss, a voice falters, distorted but urgent, repeating a name.
+    m_Localized: A tired voice from the harbour office says it has a message for the sister on the last boat.
     m_Metadata:
       m_Items: []
   - m_Id: 1399187622645773
-    m_Localized: '"...Elena... don''t open the suitcase..." the words loop, as if meant for someone aboard.'
+    m_Localized: 'The words come slowly, as if read from a slip of paper: ''It''s paid. Don''t bring it across.'''
     m_Metadata:
       m_Items: []
   - m_Id: 1399187622645774
-    m_Localized: I won't open it, I promise.
+    m_Localized: 'After a hiss of static, the voice adds: ''You can still put it back.'''
     m_Metadata:
       m_Items: []
   - m_Id: 1399187622645775
-    m_Localized: The lantern flickers, casting long shadows over the deck.
+    m_Localized: Across from you, the young woman goes very still.
     m_Metadata:
       m_Items: []
   - m_Id: 1399187622645776
-    m_Localized: Listen closely
+    m_Localized: Her hand moves to the suitcase handle and closes around it, and it stays there.
     m_Metadata:
       m_Items: []
   - m_Id: 1399187622645777
-    m_Localized: Ignore the static
+    m_Localized: Harbour office. They'll say it again if nobody answers.
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187622645778
-    m_Localized: The static crackles louder, a harsh hiss that rattles the cabin.
+  - m_Id: 1761928745111552
+    m_Localized: You step onto the last ferry of the night, and the dock lights shrink behind you.
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187622645779
-    m_Localized: I won't let it out.
+  - m_Id: 1761928778665984
+    m_Localized: A young woman lifts a suitcase over the step with both hands, her arms trembling with the weight.
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187622645780
-    m_Localized: A cold wind howls over the water, and the deck wood moans beneath your feet.
+  - m_Id: 1761928778665985
+    m_Localized: "From her coat zip swings a small brass key on a green tag stamped OFFICE \u2013 LAKESIDE HOTEL."
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187622645781
-    m_Localized: Do not touch the suitcase.
+  - m_Id: 1761928778665986
+    m_Localized: Sit where you like. It's a long way across tonight.
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187622645782
-    m_Localized: The lake presses close, the ferry's hull creaking in the night.
+  - m_Id: 1761928778665987
+    m_Localized: The boat rocks off the dock, and inside her suitcase something slides and knocks like a metal box.
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187622645783
-    m_Localized: Ask her about the suitcase
+  - m_Id: 1761928778665988
+    m_Localized: Sorry. It's heavier than it looks.
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187622645784
-    m_Localized: Stay silent
+  - m_Id: 1761928778665989
+    m_Localized: A quiet man in a grey coat takes the bench across from her and nods politely to you.
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187622645785
-    m_Localized: You turn away from the radio, the static fading into the night.
+  - m_Id: 1761928778665990
+    m_Localized: Cold night for a crossing. I hope nobody's in a hurry.
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187622645786
-    m_Localized: Do you need any assistance, traveler?
+  - m_Id: 1761928778665991
+    m_Localized: Halfway across, the shore lights are gone, and the water is black on every side.
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187626840064
-    m_Localized: The old man's lantern swings, casting long shadows that dance over the water.
+  - m_Id: 1761928778665992
+    m_Localized: The engine coughs once, then falls silent, and the ferry begins to drift.
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187626840065
-    m_Localized: Hold steady, the engine is coughing back to life.
+  - m_Id: 1761928778665993
+    m_Localized: What was that? Why have we stopped?
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187626840066
-    m_Localized: A low rumble spreads through the hull as the propeller turns again.
+  - m_Id: 1761928778665994
+    m_Localized: Engine's failed.
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187626840067
-    m_Localized: "Thank you, I think we\u2019ll be all right."
+  - m_Id: 1761928778665995
+    m_Localized: He does not open the engine cover or reach for the starter. He just sits down on his stool.
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187626840068
-    m_Localized: The ferry glides forward, the lake swallowing the darkness behind you.
+  - m_Id: 1761928778665996
+    m_Localized: One hand rests close to a small red valve on the fuel line, and it stays there.
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187626840069
-    m_Localized: "It\u2019s a memory I\u2019m not ready to carry, hidden in this weight."
+  - m_Id: 1761928778665997
+    m_Localized: Will it take long to fix, do you think?
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187626840070
-    m_Localized: You feel the cold air tighten around the ferry as the lake swallows the horizon.
+  - m_Id: 1761928778665998
+    m_Localized: Can't say.
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187626840071
-    m_Localized: Leave it locked, let the darkness keep its secret.
+  - m_Id: 1761928778665999
+    m_Localized: The young woman pulls her suitcase closer, and the only sound is water lapping at the hull.
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187626840072
-    m_Localized: The ferryman watches the water, his eyes reflecting the moonlit waves.
+  - m_Id: 1761928778666000
+    m_Localized: Go and look at the engine
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187626840073
-    m_Localized: Silence settles, and the night closes over the ferry, quiet and resigned.
+  - m_Id: 1761928782860288
+    m_Localized: Sit down near the young woman
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187626840074
-    m_Localized: The radio clicks on briefly, a single note echoing through the cabin.
+  - m_Id: 1761928782860289
+    m_Localized: You cross the deck and crouch beside the engine housing.
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187626840075
-    m_Localized: Engine's back, hold fast.
+  - m_Id: 1761928782860290
+    m_Localized: The metal still ticks as it cools, and warmth rises from it against your face.
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187626840076
-    m_Localized: A low hum spreads, pushing the darkness back toward the lake.
+  - m_Id: 1761928782860291
+    m_Localized: You breathe in, but there is no smoke and no smell of burning oil, only cold lake air.
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187626840077
-    m_Localized: I... I thought it would never stop.
+  - m_Id: 1761928782860292
+    m_Localized: You look up and ask the ferryman what went wrong with it.
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187626840078
-    m_Localized: The ferry lurches forward, lights steadier now, and the night fades behind you.
+  - m_Id: 1761928782860293
+    m_Localized: Harbour office was busy on the radio before we left.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860294
+    m_Localized: He says nothing more. His eyes go to the radio set above the wheel, then back to the water.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860295
+    m_Localized: Behind you, the young woman shifts on her bench, and her suitcase scrapes once on the boards.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860296
+    m_Localized: That can't be for anyone on this boat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860297
+    m_Localized: The man in the grey coat says nothing, but he shifts on his bench and glances your way.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860298
+    m_Localized: He gets up, steps over a coil of wet rope, and lowers himself onto the end of your bench.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860299
+    m_Localized: Cold night to be stuck out here. Do you know her at all, the young lady with the case?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860300
+    m_Localized: I only wonder where she's come from so late. She looks like she's had a long evening.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860301
+    m_Localized: A matchbook pokes from his breast pocket, printed in gold with the words Lakeside Hotel.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860302
+    m_Localized: "Your eyes go from his gold letters to the green tag on her zip: OFFICE \u2013 LAKESIDE HOTEL."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860303
+    m_Localized: All the while he talks, his eyes never go to the black water, only to her suitcase.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860304
+    m_Localized: You came aboard just after her, I think. Did she say anything to you on the dock?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860305
+    m_Localized: He waits for your answer, smiling a little, as if it hardly matters to him at all.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860306
+    m_Localized: Tell him nothing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860307
+    m_Localized: Tell him about the key tag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860308
+    m_Localized: You shake your head, and he nods as if that were answer enough.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860309
+    m_Localized: A slow swell lifts the ferry, and something heavy slides inside her suitcase.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860310
+    m_Localized: It knocks against the side with a dull sound, like a metal box.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860311
+    m_Localized: She takes the case in both hands to drag it upright, and the old catch springs open.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860312
+    m_Localized: For a moment you see a white hotel towel, and under it the grey corner of a metal box.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860313
+    m_Localized: She presses the lid down hard, and her eyes find yours across the deck.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860314
+    m_Localized: It's only my things. The catch is old, that's all.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860315
+    m_Localized: The bench creaks as your neighbour rises to his feet, buttoning his coat with careful fingers.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860316
+    m_Localized: The lid lifts again under her fingers, and she cannot hold both corners at once.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860317
+    m_Localized: Help her close the suitcase
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860318
+    m_Localized: Look away and say nothing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860319
+    m_Localized: You kneel and press your palm flat on the far corner, and together you hold the lid shut.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860320
+    m_Localized: The ferryman has not touched the engine cover. His hand still rests by a small red valve.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860321
+    m_Localized: You ask him, quietly, whether the engine was ever broken.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860322
+    m_Localized: No. I shut the valve myself. Would you like to go back, miss?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860323
+    m_Localized: She looks down at the case, then back into the dark where the hotel shore lies, and she nods.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860324
+    m_Localized: Your neighbour stops halfway across the deck, then sits back down without a word.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860325
+    m_Localized: Back it is. Nobody on this boat saw anything worth telling.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860326
+    m_Localized: The red valve turns, the engine catches, and the bow swings slowly toward the hotel shore.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860327
+    m_Localized: By morning the cash box sits in the office safe again, and only the three of you know it left.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860328
+    m_Localized: You nod toward the brass key hanging from her coat and tell him what its tag says.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860329
+    m_Localized: Thank you. That's a great help.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860330
+    m_Localized: Eyes on her case, never the water, he crosses and shows her the gold matchbook like a card.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860331
+    m_Localized: The owner would like it back tonight, miss. No police, if it's all there.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860332
+    m_Localized: The ferryman sighs, and his hand moves the last inch onto the small red valve.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860333
+    m_Localized: I shut her off myself, so the radio could reach you first. I'd hoped that would be enough.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860334
+    m_Localized: The engine catches at once, and he swings the bow back toward the hotel lights.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860335
+    m_Localized: At the dock the man carries her suitcase up the hotel path, and she walks beside him to explain.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860336
+    m_Localized: She never once looks back, and you are left alone on the wet dock.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860337
+    m_Localized: You turn to the black water and say nothing, and behind you the catch clicks shut.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860338
+    m_Localized: Your neighbour stands a moment longer, then sits again and lays his gloves across his knee.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860339
+    m_Localized: It's already paid. Then what am I still carrying this for?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860340
+    m_Localized: At last the ferryman gives the red valve a quarter turn and wipes his hand on his trousers.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860341
+    m_Localized: Shut her off myself, out there. Thought somebody might hear that radio and want to go home.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860342
+    m_Localized: The motor coughs into life, and soon a single lamp on a wooden post comes up out of the dark.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860343
+    m_Localized: She hauls the suitcase ashore with both hands and walks into the dark without looking back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860344
+    m_Localized: Coat buttoned to the chin, your neighbour steps onto the jetty and follows a few paces behind her.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860345
+    m_Localized: The ferry pulls away, and by the time the lamp is a speck, you cannot tell which way they went.
     m_Metadata:
       m_Items: []
   references:

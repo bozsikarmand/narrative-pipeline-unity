@@ -110,7 +110,7 @@ msgstr "Másik történet"
 
 #. scene: story
 #. Title of a story, shown in the story menu when there is more than one story.
-#: Assets/Demo/Story/night_ferry.ink:6
+#: Assets/Demo/Story/night_ferry.ink:8
 msgctxt "story.title.night_ferry"
 msgid "Night Ferry"
 msgstr "Éjszakai komp"
@@ -130,15 +130,22 @@ msgid "Caller"
 msgstr "Hívó"
 
 #. scene: speaker
-#. Name of a character, shown above their lines (#speaker:ferryman). First line: "All aboard, mind the rail."
-#: Assets/Demo/Story/night_ferry.ink:13
+#. Name of a character, shown above their lines (#speaker:ferryman). First line: "Sit where you like. It's a long way across tonight."
+#: Assets/Demo/Story/night_ferry.ink:16
 msgctxt "speaker.ferryman"
 msgid "Ferryman"
 msgstr "Révész"
 
 #. scene: speaker
-#. Name of a character, shown above their lines (#speaker:passenger). First line: "Thank you, I hope the water stays calm."
-#: Assets/Demo/Story/night_ferry.ink:15
+#. Name of a character, shown above their lines (#speaker:passenger). First line: "Sorry. It's heavier than it looks."
+#: Assets/Demo/Story/night_ferry.ink:18
 msgctxt "speaker.passenger"
 msgid "Passenger"
 msgstr "Utas"
+
+#. scene: speaker
+#. Name of a character, shown above their lines (#speaker:stranger). First line: "Cold night for a crossing. I hope nobody's in a hurry."
+#: Assets/Demo/Story/night_ferry.ink:20
+msgctxt "speaker.stranger"
+msgid "Stranger"
+msgstr "Idegen"

@@ -255,11 +255,14 @@ Design and alternatives: [ADR 0010](adr/0010-story-generator-gated-by-the-pipeli
 5. Originality: ✅ a stock-phrase list. Still open: exact-phrase web search for distinctive sentences.
 5a. ✅ Story bible: an optional `secret` in the brief; the model writes the truth, clues, characters' aims and
    ending meanings first; the outline assigns them to scenes, every scene is written with them, and the reviewer
-   reports contradictions. Next: regenerate *Night Ferry* from the richer `briefs/night-ferry.toml`.
+   reports contradictions; ending scenes are also checked against what they mean.
+5b. ✅ A second backend: Claude through the Anthropic API (`--llm anthropic`), and `--fallback-llm` to finish a run
+   on it when Groq reports its daily limit; the header names every model that wrote part of the story.
 6. ✅ Provenance header in the `.ink` (generator version, model, brief hash, date, reviewer); answer cache.
 7. ✅ Tests with a fake model client, as in `translation-qa`; CI runs them without a model (`ci/story-gen.sh`).
 8. End to end: brief → story → tagger → export → Hungarian translation (✋) → checks → WebGL build.
-   So far: *Night Ferry* (`openai/gpt-oss-120b` on Groq, `--knot-prefix ferry`) is the demo's second story, next to
+   So far: *Night Ferry* (`claude-opus-5-5`, from `briefs/night-ferry.toml` with a story bible, `--knot-prefix ferry`;
+   the first version, by `openai/gpt-oss-120b` without a bible, did not add up) is the demo's second story, next to
    *The Sunday Caller*, chosen from a story menu; keyed, exported, compiled with inklecate, checked and played through, and
    built for WebGL. Hungarian translation: a draft by the AI assistant (not reviewed, kept out of the golden set).
    README: what is generated, what is the author's, and the measured cost and time of a run.

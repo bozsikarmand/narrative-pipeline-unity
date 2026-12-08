@@ -106,6 +106,10 @@ MonoBehaviour:
     m_Localized: Passenger
     m_Metadata:
       m_Items: []
+  - m_Id: 1761927797198848
+    m_Localized: Stranger
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

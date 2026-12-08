@@ -466,176 +466,336 @@ MonoBehaviour:
     m_Localized: "K\xE9s\u0151bb r\xE1k\xE9rdezel a telefont\xE1rsas\xE1gn\xE1l. Nem volt h\xEDv\xE1s. A vonalat tavasszal kikapcsolt\xE1k."
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187593285632
-    m_Localized: "Fell\xE9psz a kompra. A t\xF3 fekete lepelk\xE9nt ter\xFCl el a hold alatt."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1399187622645760
-    m_Localized: "Az \xF6reg r\xE9v\xE9sz egyszer biccent, a l\xE1mp\xE1sa v\xE9kony f\xE9nyk\xF6rt vet a fed\xE9lzetre."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1399187622645761
-    m_Localized: "Besz\xE1ll\xE1s, vigy\xE1zzanak a korl\xE1tra."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1399187622645762
-    m_Localized: "Egy fiatal n\u0151 neh\xE9z b\u0151r\xF6nddel le\xFCl a veled szemk\xF6zti helyre. A v\xE1lla fesz\xFClt."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1399187622645763
-    m_Localized: "K\xF6sz\xF6n\xF6m. Rem\xE9lem, nyugodt marad a v\xEDz."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1399187622645764
-    m_Localized: "A komp elindul, a motor m\xE9lyen z\xFAg, a part lassan beleolvad a s\xF6t\xE9tbe."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1399187622645765
-    m_Localized: "A t\xF3 k\xF6zep\xE9n a motor megr\xE1zk\xF3dik, azt\xE1n elhallgat."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1399187622645766
-    m_Localized: "A komp sodr\xF3dik, k\xF6r\xFCl\xF6tted fekete \xFCress\xE9g, a l\xE1mp\xE1k er\u0151tlen\xFCl pisl\xE1kolnak."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1399187622645767
-    m_Localized: "\xDAgy t\u0171nik, elment az \xE1ram. Kapaszkodjanak meg."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1399187622645768
-    m_Localized: "Mintha hidegebb lenne most a v\xEDz."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1399187622645769
-    m_Localized: "V\xE9kony k\xF6d sz\xE1ll fel a t\xF3r\xF3l, \xE9s n\xE9ma f\xE1tyolba burkolja a fed\xE9lzetet."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1399187622645770
-    m_Localized: "Halkan felz\xFAg a r\xE1di\xF3: mag\xE1t\xF3l kapcsolt be."
-    m_Metadata:
-      m_Items: []
   - m_Id: 1399187622645771
-    m_Localized: "Az \xF6reg r\xE1di\xF3b\xF3l v\xE9kony recseg\xE9s t\xF6r el\u0151, \xE9s sisterg\xE9s t\xF6lti be a hideg leveg\u0151t."
+    m_Localized: "Azt\xE1n a korm\xE1ny melletti r\xE1di\xF3 megreccsen, hangosan a csendben."
     m_Metadata:
       m_Items: []
   - m_Id: 1399187622645772
-    m_Localized: "A z\xFAg\xE1son \xE1t egy hang sz\xF3l, akadozva, torzan, de s\xFCrget\u0151en, \xE9s egy nevet ism\xE9telget."
+    m_Localized: "Egy f\xE1radt hang a kik\xF6t\u0151i irod\xE1b\xF3l azt mondja, \xFCzenete van a n\u0151v\xE9rnek az utols\xF3 haj\xF3n."
     m_Metadata:
       m_Items: []
   - m_Id: 1399187622645773
-    m_Localized: "\u201E...Elena... ne nyisd ki a b\u0151r\xF6nd\xF6t...\u201D A szavak \xFAjra \xE9s \xFAjra visszat\xE9rnek, mintha valakinek sz\xF3ln\xE1nak a fed\xE9lzeten."
+    m_Localized: "A szavak lassan j\xF6nnek, mintha cetlir\u0151l olvasn\xE1k: \xBBKi van fizetve. Ne vidd \xE1t.\xAB"
     m_Metadata:
       m_Items: []
   - m_Id: 1399187622645774
-    m_Localized: "Nem nyitom ki, \xEDg\xE9rem."
+    m_Localized: "Serceg\xE9s, azt\xE1n a hang m\xE9g hozz\xE1teszi: \xBBM\xE9g visszateheted.\xAB"
     m_Metadata:
       m_Items: []
   - m_Id: 1399187622645775
-    m_Localized: "A l\xE1mp\xE1s megrebben, hossz\xFA \xE1rny\xE9kokat vet a fed\xE9lzetre."
+    m_Localized: "Veled szemben a fiatal n\u0151 eg\xE9szen mozdulatlann\xE1 dermed."
     m_Metadata:
       m_Items: []
   - m_Id: 1399187622645776
-    m_Localized: Figyelmesen hallgatom
+    m_Localized: "A keze a b\u0151r\xF6nd foganty\xFAj\xE1ra cs\xFAszik, r\xE1szorul, \xE9s ott is marad."
     m_Metadata:
       m_Items: []
   - m_Id: 1399187622645777
-    m_Localized: "Nem t\xF6r\u0151d\xF6m a sisterg\xE9ssel"
+    m_Localized: "Kik\xF6t\u0151i iroda. Elmondj\xE1k m\xE9g egyszer, ha senki sem felel."
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187622645778
-    m_Localized: "A sisterg\xE9s feler\u0151s\xF6dik, \xE9les z\xFAg\xE1sa megr\xE1zza a kabint."
+  - m_Id: 1761928745111552
+    m_Localized: "Fell\xE9psz az \xE9jszaka utols\xF3 kompj\xE1ra, \xE9s m\xF6g\xF6tted \xF6sszezsugorodnak a kik\xF6t\u0151 f\xE9nyei."
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187622645779
-    m_Localized: Nem engedem ki.
+  - m_Id: 1761928778665984
+    m_Localized: "Egy fiatal n\u0151 k\xE9t k\xE9zzel emel \xE1t egy b\u0151r\xF6nd\xF6t a l\xE9pcs\u0151n; remeg a karja a s\xFAly\xE1t\xF3l."
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187622645780
-    m_Localized: "Hideg sz\xE9l s\xFCv\xEDt v\xE9gig a v\xEDzen, a fed\xE9lzet deszk\xE1i ny\xF6gnek a l\xE1bad alatt."
+  - m_Id: 1761928778665985
+    m_Localized: "A kab\xE1tja cipz\xE1rj\xE1n kis s\xE1rgar\xE9z kulcs l\xF3g, z\xF6ld c\xEDmk\xE9j\xE9n: IRODA \u2013 LAKESIDE HOTEL."
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187622645781
-    m_Localized: "Ne ny\xFAljon a b\u0151r\xF6ndh\xF6z."
+  - m_Id: 1761928778665986
+    m_Localized: "\xDClj\xF6n, ahov\xE1 tetszik. Hossz\xFA az \xFAt ma \xE9jjel."
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187622645782
-    m_Localized: "A t\xF3 eg\xE9szen k\xF6zel nyomul, a komp teste recseg az \xE9jszak\xE1ban."
+  - m_Id: 1761928778665987
+    m_Localized: "A haj\xF3 elbillen a m\xF3l\xF3t\xF3l, \xE9s a n\u0151 b\u0151r\xF6ndj\xE9ben valami elcs\xFAszik, koppan, mint egy f\xE9mdoboz."
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187622645783
-    m_Localized: "Megk\xE9rdezem a b\u0151r\xF6ndr\u0151l"
+  - m_Id: 1761928778665988
+    m_Localized: "Bocs\xE1nat. Nehezebb, mint amilyennek l\xE1tszik."
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187622645784
-    m_Localized: Csendben maradok
+  - m_Id: 1761928778665989
+    m_Localized: "Egy csendes, sz\xFCrke kab\xE1tos f\xE9rfi le\xFCl a vele szemk\xF6zti padra, \xE9s udvariasan biccent fel\xE9d."
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187622645785
-    m_Localized: "Elfordulsz a r\xE1di\xF3t\xF3l, a sisterg\xE9s elhal az \xE9jszak\xE1ban."
+  - m_Id: 1761928778665990
+    m_Localized: "Hideg \xE9jszaka egy \xE1tkel\xE9shez. Rem\xE9lem, senki sem siet."
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187622645786
-    m_Localized: "Sz\xFCks\xE9ge van seg\xEDts\xE9gre, utaz\xF3?"
+  - m_Id: 1761928778665991
+    m_Localized: "F\xE9l\xFAton a part f\xE9nyei m\xE1r elt\u0171ntek, \xE9s a v\xEDz minden oldalon fekete."
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187626840064
-    m_Localized: "Az \xF6reg l\xE1mp\xE1sa meglend\xFCl, hossz\xFA \xE1rny\xE9kai t\xE1ncolnak a v\xEDzen."
+  - m_Id: 1761928778665992
+    m_Localized: "A motor egyet k\xF6h\xF6g, azt\xE1n elhallgat, \xE9s a komp sodr\xF3dni kezd."
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187626840065
-    m_Localized: "Kapaszkodjanak meg, a motor k\xF6h\xF6gve \xFAjra\xE9led."
+  - m_Id: 1761928778665993
+    m_Localized: "Mi volt ez? Mi\xE9rt \xE1lltunk meg?"
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187626840066
-    m_Localized: "M\xE9ly d\xFCb\xF6rg\xE9s fut v\xE9gig a haj\xF3testen, ahogy a haj\xF3csavar \xFAjra forogni kezd."
+  - m_Id: 1761928778665994
+    m_Localized: "Le\xE1llt a motor."
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187626840067
-    m_Localized: "K\xF6sz\xF6n\xF6m. Azt hiszem, nem lesz semmi baj."
+  - m_Id: 1761928778665995
+    m_Localized: "Nem nyitja fel a motorh\xE1zat, az ind\xEDt\xF3hoz sem ny\xFAl. Csak le\xFCl a s\xE1mlij\xE1ra."
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187626840068
-    m_Localized: "A komp tovasiklik, a t\xF3 elnyeli m\xF6g\xF6tted a s\xF6t\xE9ts\xE9get."
+  - m_Id: 1761928778665996
+    m_Localized: "Egyik keze az \xFCzemanyagcs\u0151 kis piros szelepe mellett pihen, \xE9s ott is marad."
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187626840069
-    m_Localized: "Egy eml\xE9k, amit m\xE9g nem tudok cipelni. Ebben a s\xFAlyban rejt\u0151zik."
+  - m_Id: 1761928778665997
+    m_Localized: "Sok\xE1ig tart majd megjav\xEDtani, mit gondol?"
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187626840070
-    m_Localized: "\xC9rzed, ahogy a hideg leveg\u0151 egyre szorosabban \xF6leli k\xF6r\xFCl a kompot, a t\xF3 pedig elnyeli a l\xE1that\xE1rt."
+  - m_Id: 1761928778665998
+    m_Localized: Nem tudom.
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187626840071
-    m_Localized: "Maradjon z\xE1rva. Hadd \u0151rizze a s\xF6t\xE9ts\xE9g a titk\xE1t."
+  - m_Id: 1761928778665999
+    m_Localized: "A fiatal n\u0151 k\xF6zelebb h\xFAzza a b\u0151r\xF6ndj\xE9t, \xE9s csak a haj\xF3testet nyaldos\xF3 v\xEDz hallatszik."
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187626840072
-    m_Localized: "A r\xE9v\xE9sz a vizet figyeli, a szem\xE9ben a holdf\xE9nyes hull\xE1mok t\xFCkr\xF6z\u0151dnek."
+  - m_Id: 1761928778666000
+    m_Localized: "Megn\xE9zed a motort"
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187626840073
-    m_Localized: "Lesz\xE1ll a csend, \xE9s az \xE9jszaka n\xE9m\xE1n, belet\xF6r\u0151dve z\xE1rul \xF6ssze a komp f\xF6l\xF6tt."
+  - m_Id: 1761928782860288
+    m_Localized: "Le\xFClsz a fiatal n\u0151 k\xF6zel\xE9be"
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187626840074
-    m_Localized: "A r\xE1di\xF3 egy pillanatra bekapcsol, egyetlen hang visszhangzik a kabinban."
+  - m_Id: 1761928782860289
+    m_Localized: "\xC1tv\xE1gsz a fed\xE9lzeten, \xE9s leguggolsz a motorh\xE1z mell\xE9."
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187626840075
-    m_Localized: "\xDAjra megy a motor, kapaszkodjanak."
+  - m_Id: 1761928782860290
+    m_Localized: "A f\xE9m m\xE9g pattog, ahogy h\u0171l, \xE9s meleg \xE1rad bel\u0151le az arcodba."
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187626840076
-    m_Localized: "Halk z\xFAg\xE1s terjed sz\xE9t, \xE9s visszaszor\xEDtja a s\xF6t\xE9ts\xE9get a t\xF3 fel\xE9."
+  - m_Id: 1761928782860291
+    m_Localized: "Beleszippantasz a leveg\u0151be, de nincs f\xFCst, \xE9gett olajszag sincs, csak hideg tavi leveg\u0151."
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187626840077
-    m_Localized: Azt... azt hittem, sosem hallgat el.
+  - m_Id: 1761928782860292
+    m_Localized: "Feln\xE9zel, \xE9s megk\xE9rdezed a r\xE9v\xE9szt, mi baja lett."
     m_Metadata:
       m_Items: []
-  - m_Id: 1399187626840078
-    m_Localized: "A komp megl\xF3dul, a l\xE1mp\xE1k m\xE1r nyugodtabban \xE9gnek, \xE9s az \xE9jszaka elmarad m\xF6g\xF6tted."
+  - m_Id: 1761928782860293
+    m_Localized: "Indul\xE1s el\u0151tt sokat besz\xE9lt a kik\xF6t\u0151i iroda a r\xE1di\xF3ban."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860294
+    m_Localized: "T\xF6bbet nem mond. A tekintete a korm\xE1ny f\xF6l\xF6tti r\xE1di\xF3ra siklik, azt\xE1n vissza a v\xEDzre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860295
+    m_Localized: "M\xF6g\xF6tted a fiatal n\u0151 f\xE9szkel\u0151dik a padj\xE1n, \xE9s a b\u0151r\xF6ndje egyszer v\xE9gigkarcolja a deszk\xE1kat."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860296
+    m_Localized: "Ez nem sz\xF3lhat senkinek ezen a haj\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860297
+    m_Localized: "A sz\xFCrke kab\xE1tos f\xE9rfi nem sz\xF3l, de megmozdul a padon, \xE9s r\xE1d pillant."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860298
+    m_Localized: "Fel\xE1ll, \xE1tl\xE9p egy nedves k\xF6t\xE9lcsom\xF3n, \xE9s leereszkedik a padod v\xE9g\xE9re."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860299
+    m_Localized: "Hideg \xE9jszaka ahhoz, hogy itt rekedj\xFCnk. Ismeri valamennyire a b\u0151r\xF6nd\xF6s kisasszonyt?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860300
+    m_Localized: "Csak azon t\u0171n\u0151d\xF6m, honnan j\xF6het ilyen k\xE9s\u0151n. \xDAgy fest, hossz\xFA est\xE9je volt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860301
+    m_Localized: "A mell\xE9nyzseb\xE9b\u0151l gyuf\xE1sdoboz kandik\xE1l ki, rajta aranybet\u0171kkel: Lakeside Hotel."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860302
+    m_Localized: "A pillant\xE1sod az aranybet\u0171kr\u0151l a n\u0151 cipz\xE1rj\xE1n l\xF3g\xF3 z\xF6ld c\xEDmk\xE9re v\xE1ndorol: IRODA \u2013 LAKESIDE HOTEL."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860303
+    m_Localized: "Am\xEDg besz\xE9l, a szeme egyszer sem t\xE9ved a fekete v\xEDzre, csak a n\u0151 b\u0151r\xF6ndj\xE9re."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860304
+    m_Localized: "Ha j\xF3l l\xE1tom, k\xF6zvetlen\xFCl ut\xE1na sz\xE1llt fel. Mondott mag\xE1nak valamit a m\xF3l\xF3n?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860305
+    m_Localized: "Mosolyogva v\xE1rja a v\xE1laszt, mintha alig sz\xE1m\xEDtana neki."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860306
+    m_Localized: Nem mondasz neki semmit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860307
+    m_Localized: "Elmondod neki, mi \xE1ll a c\xEDmk\xE9n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860308
+    m_Localized: "Megr\xE1zod a fejed, \u0151 pedig biccent, mintha ez is el\xE9g v\xE1lasz volna."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860309
+    m_Localized: "Lass\xFA hull\xE1m emeli meg a kompot, \xE9s a n\u0151 b\u0151r\xF6ndj\xE9ben valami neh\xE9z elcs\xFAszik."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860310
+    m_Localized: "Tomp\xE1n koppan a b\u0151r\xF6nd oldal\xE1n, mint egy f\xE9mdoboz."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860311
+    m_Localized: "K\xE9t k\xE9zzel ragadja meg, hogy fel\xE1ll\xEDtsa, \xE9s a r\xE9gi z\xE1r felpattan."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860312
+    m_Localized: "Egy pillanatra feh\xE9r sz\xE1llodai t\xF6r\xF6lk\xF6z\u0151t l\xE1tsz, alatta egy sz\xFCrke f\xE9mdoboz sark\xE1t."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860313
+    m_Localized: "Er\u0151sen lenyomja a fedelet, \xE9s a tekintete a fed\xE9lzet t\xFAloldal\xE1n megtal\xE1lja a ti\xE9det."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860314
+    m_Localized: "Csak a holmim. R\xE9gi a z\xE1r, ennyi az eg\xE9sz."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860315
+    m_Localized: "Megnyikordul a pad: a szomsz\xE9dod fel\xE1ll, \xE9s gondos ujjakkal begombolja a kab\xE1tj\xE1t."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860316
+    m_Localized: "A fed\xE9l \xFAjra megemelkedik az ujjai alatt; a k\xE9t sark\xE1t egyszerre nem b\xEDrja lefogni."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860317
+    m_Localized: "Seg\xEDtesz becsukni a b\u0151r\xF6nd\xF6t"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860318
+    m_Localized: "Elfordulsz, \xE9s nem sz\xF3lsz semmit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860319
+    m_Localized: "Let\xE9rdelsz, tenyered a t\xFAls\xF3 sarokra sim\xEDtod, \xE9s egy\xFCtt lefogj\xE1tok a fedelet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860320
+    m_Localized: "A r\xE9v\xE9sz nem ny\xFAlt a motorh\xE1zhoz. A keze m\xE9g mindig a kis piros szelep mellett nyugszik."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860321
+    m_Localized: "Halkan megk\xE9rdezed t\u0151le, elromlott-e egy\xE1ltal\xE1n a motor."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860322
+    m_Localized: "Nem. \xC9n z\xE1rtam el a szelepet. Visszamenne, kisasszony?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860323
+    m_Localized: "A n\u0151 len\xE9z a b\u0151r\xF6ndre, azt\xE1n vissza a s\xF6t\xE9tbe, a sz\xE1lloda partja fel\xE9, \xE9s b\xF3lint."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860324
+    m_Localized: "A szomsz\xE9dod f\xE9l\xFAton meg\xE1ll a fed\xE9lzeten, azt\xE1n sz\xF3 n\xE9lk\xFCl vissza\xFCl."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860325
+    m_Localized: "Akkor vissza. Ezen a haj\xF3n senki sem l\xE1tott semmi eml\xEDt\xE9sre m\xE9lt\xF3t."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860326
+    m_Localized: "A piros szelep elfordul, a motor beindul, \xE9s az orr lassan a sz\xE1lloda partja fel\xE9 fordul."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860327
+    m_Localized: "Reggelre a p\xE9nzkazetta \xFAjra az iroda sz\xE9fj\xE9ben \xE1ll, \xE9s csak h\xE1rman tudj\xE1tok, hogy elhagyta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860328
+    m_Localized: "A n\u0151 kab\xE1tj\xE1n l\xF3g\xF3 s\xE1rgar\xE9z kulcs fel\xE9 biccentesz, \xE9s elmondod neki, mi \xE1ll a c\xEDmk\xE9n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860329
+    m_Localized: "K\xF6sz\xF6n\xF6m. Sokat seg\xEDtett."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860330
+    m_Localized: "A b\u0151r\xF6nd\xF6t n\xE9zi, sosem a vizet; odamegy, \xE9s n\xE9vjegyk\xE9nt mutatja fel a gyuf\xE1sdobozt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860331
+    m_Localized: "A tulajdonos m\xE9g ma \xE9jjel vissza szeretn\xE9 kapni, kisasszony. Rend\u0151rs\xE9g n\xE9lk\xFCl, ha minden megvan."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860332
+    m_Localized: "A r\xE9v\xE9sz s\xF3hajt, \xE9s a keze megteszi az utols\xF3 centit a kis piros szelepig."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860333
+    m_Localized: "\xC9n \xE1ll\xEDtottam le, hogy el\u0151bb a r\xE1di\xF3 \xE9rje el mag\xE1t. Rem\xE9ltem, hogy ez el\xE9g lesz."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860334
+    m_Localized: "A motor azonnal beindul, \xE9s a r\xE9v\xE9sz visszaford\xEDtja az orrot a sz\xE1lloda f\xE9nyei fel\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860335
+    m_Localized: "A m\xF3l\xF3n a f\xE9rfi viszi fel a b\u0151r\xF6nd\xF6t a sz\xE1llod\xE1hoz; a n\u0151 mellette megy, magyar\xE1zkodik."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860336
+    m_Localized: "Egyszer sem n\xE9z vissza, te pedig egyed\xFCl maradsz a nedves m\xF3l\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860337
+    m_Localized: "A fekete v\xEDz fel\xE9 fordulsz, nem sz\xF3lsz semmit, \xE9s m\xF6g\xF6tted kattanva becsuk\xF3dik a z\xE1r."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860338
+    m_Localized: "A szomsz\xE9dod m\xE9g \xE1ll egy pillanatig, azt\xE1n vissza\xFCl, \xE9s a t\xE9rd\xE9re fekteti a keszty\u0171j\xE9t."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860339
+    m_Localized: "M\xE1r ki van fizetve. Akkor minek viszem m\xE9g mindig?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860340
+    m_Localized: "V\xE9g\xFCl a r\xE9v\xE9sz negyedet ford\xEDt a piros szelepen, \xE9s a nadr\xE1gj\xE1ba t\xF6rli a kez\xE9t."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860341
+    m_Localized: "\xC9n \xE1ll\xEDtottam le, odakint. Gondoltam, valaki meghallja a r\xE1di\xF3t, \xE9s haza akar menni."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860342
+    m_Localized: "A motor k\xF6h\xF6gve \xE9letre kel, \xE9s nemsok\xE1ra egy faoszlopon \xE1ll\xF3 l\xE1mpa bukkan el\u0151 a s\xF6t\xE9tb\u0151l."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860343
+    m_Localized: "A n\u0151 k\xE9t k\xE9zzel vonszolja partra a b\u0151r\xF6nd\xF6t, \xE9s visszan\xE9z\xE9s n\xE9lk\xFCl bes\xE9t\xE1l a s\xF6t\xE9tbe."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860344
+    m_Localized: "\xC1llig begombolt kab\xE1tban a szomsz\xE9dod is kil\xE9p a st\xE9gre, \xE9s n\xE9h\xE1ny l\xE9p\xE9ssel m\xF6g\xF6tte k\xF6veti."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761928782860345
+    m_Localized: "A komp elindul, \xE9s mire a l\xE1mpa csak egy pont, m\xE1r nem tudod, merre mentek."
     m_Metadata:
       m_Items: []
   references:

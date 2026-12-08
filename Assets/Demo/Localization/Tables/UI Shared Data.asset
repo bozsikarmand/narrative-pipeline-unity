@@ -125,6 +125,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 4388005941155201072
+  - m_Id: 1761927797198848
+    m_Key: speaker.stranger
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462796
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
@@ -219,8 +224,12 @@ MonoBehaviour:
     - rid: 4388005941155201071
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: 'scene: speaker; Name of a character, shown above their lines (#speaker:ferryman). First line: "All aboard, mind the rail."'
+        m_CommentText: 'scene: speaker; Name of a character, shown above their lines (#speaker:ferryman). First line: "Sit where you like. It''s a long way across tonight."'
     - rid: 4388005941155201072
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: 'scene: speaker; Name of a character, shown above their lines (#speaker:passenger). First line: "Thank you, I hope the water stays calm."'
+        m_CommentText: 'scene: speaker; Name of a character, shown above their lines (#speaker:passenger). First line: "Sorry. It''s heavier than it looks."'
+    - rid: 4388005963826462796
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'scene: speaker; Name of a character, shown above their lines (#speaker:stranger). First line: "Cold night for a crossing. I hope nobody''s in a hurry."'

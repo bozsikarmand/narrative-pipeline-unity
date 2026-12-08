@@ -12,351 +12,673 @@ msgstr ""
 "Language-Team: \n"
 
 #. speaker: narrator
-#. scene: ferry_start
-#: Assets/Demo/Story/night_ferry.ink:11
-msgctxt "ferry_start_001"
-msgid "You step onto the ferry, the lake a black sheet beneath the moon."
-msgstr "Fellépsz a kompra. A tó fekete lepelként terül el a hold alatt."
-
-#. speaker: narrator
-#. scene: ferry_start
-#. previous: You step onto the ferry, the lake a black sheet beneath the moon.
-#: Assets/Demo/Story/night_ferry.ink:12
-msgctxt "ferry_start_002"
-msgid "The old ferryman nods once, his lantern casting a thin circle of light on the deck."
-msgstr "Az öreg révész egyszer biccent, a lámpása vékony fénykört vet a fedélzetre."
-
-#. speaker: ferryman
-#. scene: ferry_start
-#. previous: The old ferryman nods once, his lantern casting a thin circle of light on the deck.
+#. scene: ferry_boarding
 #: Assets/Demo/Story/night_ferry.ink:13
-msgctxt "ferry_start_003"
-msgid "All aboard, mind the rail."
-msgstr "Beszállás, vigyázzanak a korlátra."
+msgctxt "ferry_boarding_001"
+msgid "You step onto the last ferry of the night, and the dock lights shrink behind you."
+msgstr "Fellépsz az éjszaka utolsó kompjára, és mögötted összezsugorodnak a kikötő fényei."
 
 #. speaker: narrator
-#. scene: ferry_start
-#. previous: All aboard, mind the rail.
+#. scene: ferry_boarding
+#. previous: You step onto the last ferry of the night, and the dock lights shrink behind you.
 #: Assets/Demo/Story/night_ferry.ink:14
-msgctxt "ferry_start_004"
-msgid "A young woman with a heavy suitcase finds the seat opposite you, her shoulders tense."
-msgstr "Egy fiatal nő nehéz bőrönddel leül a veled szemközti helyre. A válla feszült."
+msgctxt "ferry_boarding_002"
+msgid "A young woman lifts a suitcase over the step with both hands, her arms trembling with the weight."
+msgstr "Egy fiatal nő két kézzel emel át egy bőröndöt a lépcsőn; remeg a karja a súlyától."
 
-#. speaker: passenger
-#. scene: ferry_start
-#. previous: A young woman with a heavy suitcase finds the seat opposite you, her shoulders tense.
+#. speaker: narrator
+#. scene: ferry_boarding
+#. previous: A young woman lifts a suitcase over the step with both hands, her arms trembling with the weight.
 #: Assets/Demo/Story/night_ferry.ink:15
-msgctxt "ferry_start_005"
-msgid "Thank you, I hope the water stays calm."
-msgstr "Köszönöm. Remélem, nyugodt marad a víz."
+msgctxt "ferry_boarding_003"
+msgid "From her coat zip swings a small brass key on a green tag stamped OFFICE – LAKESIDE HOTEL."
+msgstr "A kabátja cipzárján kis sárgaréz kulcs lóg, zöld címkéjén: IRODA – LAKESIDE HOTEL."
 
-#. speaker: narrator
-#. scene: ferry_start
-#. previous: Thank you, I hope the water stays calm.
+#. speaker: ferryman
+#. scene: ferry_boarding
+#. previous: From her coat zip swings a small brass key on a green tag stamped OFFICE – LAKESIDE HOTEL.
 #: Assets/Demo/Story/night_ferry.ink:16
-msgctxt "ferry_start_006"
-msgid "The ferry pulls away, the engine humming low as the shore fades into darkness."
-msgstr "A komp elindul, a motor mélyen zúg, a part lassan beleolvad a sötétbe."
+msgctxt "ferry_boarding_004"
+msgid "Sit where you like. It's a long way across tonight."
+msgstr "Üljön, ahová tetszik. Hosszú az út ma éjjel."
 
 #. speaker: narrator
-#. scene: ferry_cross_halfway
-#. previous: The ferry pulls away, the engine humming low as the shore fades into darkness.
+#. scene: ferry_boarding
+#. previous: Sit where you like. It's a long way across tonight.
+#: Assets/Demo/Story/night_ferry.ink:17
+msgctxt "ferry_boarding_005"
+msgid "The boat rocks off the dock, and inside her suitcase something slides and knocks like a metal box."
+msgstr "A hajó elbillen a mólótól, és a nő bőröndjében valami elcsúszik, koppan, mint egy fémdoboz."
+
+#. speaker: passenger
+#. scene: ferry_boarding
+#. previous: The boat rocks off the dock, and inside her suitcase something slides and knocks like a metal box.
+#: Assets/Demo/Story/night_ferry.ink:18
+msgctxt "ferry_boarding_006"
+msgid "Sorry. It's heavier than it looks."
+msgstr "Bocsánat. Nehezebb, mint amilyennek látszik."
+
+#. speaker: narrator
+#. scene: ferry_boarding
+#. previous: Sorry. It's heavier than it looks.
+#: Assets/Demo/Story/night_ferry.ink:19
+msgctxt "ferry_boarding_007"
+msgid "A quiet man in a grey coat takes the bench across from her and nods politely to you."
+msgstr "Egy csendes, szürke kabátos férfi leül a vele szemközti padra, és udvariasan biccent feléd."
+
+#. speaker: stranger
+#. scene: ferry_boarding
+#. previous: A quiet man in a grey coat takes the bench across from her and nods politely to you.
 #: Assets/Demo/Story/night_ferry.ink:20
-msgctxt "ferry_cross_halfway_001"
-msgid "Halfway across the lake the engine shudders and then falls silent."
-msgstr "A tó közepén a motor megrázkódik, aztán elhallgat."
+msgctxt "ferry_boarding_008"
+msgid "Cold night for a crossing. I hope nobody's in a hurry."
+msgstr "Hideg éjszaka egy átkeléshez. Remélem, senki sem siet."
 
 #. speaker: narrator
-#. scene: ferry_cross_halfway
-#. previous: Halfway across the lake the engine shudders and then falls silent.
-#: Assets/Demo/Story/night_ferry.ink:21
-msgctxt "ferry_cross_halfway_002"
-msgid "The ferry drifts, a black void surrounding you, and the lanterns flicker weakly."
-msgstr "A komp sodródik, körülötted fekete üresség, a lámpák erőtlenül pislákolnak."
-
-#. speaker: ferryman
-#. scene: ferry_cross_halfway
-#. previous: The ferry drifts, a black void surrounding you, and the lanterns flicker weakly.
-#: Assets/Demo/Story/night_ferry.ink:22
-msgctxt "ferry_cross_halfway_003"
-msgid "Seems we've lost power, hold steady."
-msgstr "Úgy tűnik, elment az áram. Kapaszkodjanak meg."
-
-#. speaker: passenger
-#. scene: ferry_cross_halfway
-#. previous: Seems we've lost power, hold steady.
-#: Assets/Demo/Story/night_ferry.ink:23
-msgctxt "ferry_cross_halfway_004"
-msgid "The water feels colder now."
-msgstr "Mintha hidegebb lenne most a víz."
-
-#. speaker: narrator
-#. scene: ferry_cross_halfway
-#. previous: The water feels colder now.
+#. scene: ferry_engine_stops
+#. previous: Cold night for a crossing. I hope nobody's in a hurry.
 #: Assets/Demo/Story/night_ferry.ink:24
-msgctxt "ferry_cross_halfway_005"
-msgid "A thin mist rises from the lake, wrapping the deck in a hushed veil."
-msgstr "Vékony köd száll fel a tóról, és néma fátyolba burkolja a fedélzetet."
+msgctxt "ferry_engine_stops_001"
+msgid "Halfway across, the shore lights are gone, and the water is black on every side."
+msgstr "Félúton a part fényei már eltűntek, és a víz minden oldalon fekete."
 
 #. speaker: narrator
-#. scene: ferry_cross_halfway
-#. previous: A thin mist rises from the lake, wrapping the deck in a hushed veil.
+#. scene: ferry_engine_stops
+#. previous: Halfway across, the shore lights are gone, and the water is black on every side.
 #: Assets/Demo/Story/night_ferry.ink:25
-msgctxt "ferry_cross_halfway_006"
-msgid "You hear the faint hum of the radio as it comes to life on its own."
-msgstr "Halkan felzúg a rádió: magától kapcsolt be."
+msgctxt "ferry_engine_stops_002"
+msgid "The engine coughs once, then falls silent, and the ferry begins to drift."
+msgstr "A motor egyet köhög, aztán elhallgat, és a komp sodródni kezd."
+
+#. speaker: passenger
+#. scene: ferry_engine_stops
+#. previous: The engine coughs once, then falls silent, and the ferry begins to drift.
+#: Assets/Demo/Story/night_ferry.ink:26
+msgctxt "ferry_engine_stops_003"
+msgid "What was that? Why have we stopped?"
+msgstr "Mi volt ez? Miért álltunk meg?"
+
+#. speaker: ferryman
+#. scene: ferry_engine_stops
+#. previous: What was that? Why have we stopped?
+#: Assets/Demo/Story/night_ferry.ink:27
+msgctxt "ferry_engine_stops_004"
+msgid "Engine's failed."
+msgstr "Leállt a motor."
 
 #. speaker: narrator
-#. scene: ferry_radio_message
-#. previous: You hear the faint hum of the radio as it comes to life on its own.
+#. scene: ferry_engine_stops
+#. previous: Engine's failed.
+#: Assets/Demo/Story/night_ferry.ink:28
+msgctxt "ferry_engine_stops_005"
+msgid "He does not open the engine cover or reach for the starter. He just sits down on his stool."
+msgstr "Nem nyitja fel a motorházat, az indítóhoz sem nyúl. Csak leül a sámlijára."
+
+#. speaker: narrator
+#. scene: ferry_engine_stops
+#. previous: He does not open the engine cover or reach for the starter. He just sits down on his stool.
 #: Assets/Demo/Story/night_ferry.ink:29
-msgctxt "ferry_radio_message_001"
-msgid "A thin crackle erupts from the old radio, filling the cold air with static."
-msgstr "Az öreg rádióból vékony recsegés tör elő, és sistergés tölti be a hideg levegőt."
+msgctxt "ferry_engine_stops_006"
+msgid "One hand rests close to a small red valve on the fuel line, and it stays there."
+msgstr "Egyik keze az üzemanyagcső kis piros szelepe mellett pihen, és ott is marad."
 
-#. speaker: narrator
-#. scene: ferry_radio_message
-#. previous: A thin crackle erupts from the old radio, filling the cold air with static.
+#. speaker: stranger
+#. scene: ferry_engine_stops
+#. previous: One hand rests close to a small red valve on the fuel line, and it stays there.
 #: Assets/Demo/Story/night_ferry.ink:30
-msgctxt "ferry_radio_message_002"
-msgid "Through the hiss, a voice falters, distorted but urgent, repeating a name."
-msgstr "A zúgáson át egy hang szól, akadozva, torzan, de sürgetően, és egy nevet ismételget."
+msgctxt "ferry_engine_stops_007"
+msgid "Will it take long to fix, do you think?"
+msgstr "Sokáig tart majd megjavítani, mit gondol?"
 
-#. speaker: narrator
-#. scene: ferry_radio_message
-#. previous: Through the hiss, a voice falters, distorted but urgent, repeating a name.
+#. speaker: ferryman
+#. scene: ferry_engine_stops
+#. previous: Will it take long to fix, do you think?
 #: Assets/Demo/Story/night_ferry.ink:31
-msgctxt "ferry_radio_message_003"
-msgid "\"...Elena... don't open the suitcase...\" the words loop, as if meant for someone aboard."
-msgstr "„...Elena... ne nyisd ki a bőröndöt...” A szavak újra és újra visszatérnek, mintha valakinek szólnának a fedélzeten."
+msgctxt "ferry_engine_stops_008"
+msgid "Can't say."
+msgstr "Nem tudom."
 
-#. speaker: passenger
-#. scene: ferry_radio_message
-#. previous: "...Elena... don't open the suitcase..." the words loop, as if meant for someone aboard.
+#. speaker: narrator
+#. scene: ferry_engine_stops
+#. previous: Can't say.
 #: Assets/Demo/Story/night_ferry.ink:32
-msgctxt "ferry_radio_message_004"
-msgid "I won't open it, I promise."
-msgstr "Nem nyitom ki, ígérem."
+msgctxt "ferry_engine_stops_009"
+msgid "The young woman pulls her suitcase closer, and the only sound is water lapping at the hull."
+msgstr "A fiatal nő közelebb húzza a bőröndjét, és csak a hajótestet nyaldosó víz hallatszik."
 
-#. speaker: narrator
-#. scene: ferry_radio_message
-#. previous: I won't open it, I promise.
+#. type: choice
+#. scene: ferry_engine_stops
+#. previous: The young woman pulls her suitcase closer, and the only sound is water lapping at the hull.
+#. max length: 40
 #: Assets/Demo/Story/night_ferry.ink:33
-msgctxt "ferry_radio_message_005"
-msgid "The lantern flickers, casting long shadows over the deck."
-msgstr "A lámpás megrebben, hosszú árnyékokat vet a fedélzetre."
+msgctxt "ferry_engine_stops_010"
+msgid "Go and look at the engine"
+msgstr "Megnézed a motort"
 
 #. type: choice
-#. scene: ferry_radio_message
-#. previous: The lantern flickers, casting long shadows over the deck.
+#. scene: ferry_engine_stops
+#. previous: The young woman pulls her suitcase closer, and the only sound is water lapping at the hull.
 #. max length: 40
-#: Assets/Demo/Story/night_ferry.ink:34
-msgctxt "ferry_radio_message_006"
-msgid "Listen closely"
-msgstr "Figyelmesen hallgatom"
-
-#. type: choice
-#. scene: ferry_radio_message
-#. previous: The lantern flickers, casting long shadows over the deck.
-#. max length: 40
-#: Assets/Demo/Story/night_ferry.ink:36
-msgctxt "ferry_radio_message_007"
-msgid "Ignore the static"
-msgstr "Nem törődöm a sistergéssel"
+#: Assets/Demo/Story/night_ferry.ink:35
+msgctxt "ferry_engine_stops_011"
+msgid "Sit down near the young woman"
+msgstr "Leülsz a fiatal nő közelébe"
 
 #. speaker: narrator
-#. scene: ferry_listen
-#. previous: The lantern flickers, casting long shadows over the deck.
+#. scene: ferry_engine_check
+#. previous: The young woman pulls her suitcase closer, and the only sound is water lapping at the hull.
+#: Assets/Demo/Story/night_ferry.ink:39
+msgctxt "ferry_engine_check_001"
+msgid "You cross the deck and crouch beside the engine housing."
+msgstr "Átvágsz a fedélzeten, és leguggolsz a motorház mellé."
+
+#. speaker: narrator
+#. scene: ferry_engine_check
+#. previous: You cross the deck and crouch beside the engine housing.
 #: Assets/Demo/Story/night_ferry.ink:40
-msgctxt "ferry_listen_001"
-msgid "The static crackles louder, a harsh hiss that rattles the cabin."
-msgstr "A sistergés felerősödik, éles zúgása megrázza a kabint."
+msgctxt "ferry_engine_check_002"
+msgid "The metal still ticks as it cools, and warmth rises from it against your face."
+msgstr "A fém még pattog, ahogy hűl, és meleg árad belőle az arcodba."
 
-#. speaker: passenger
-#. scene: ferry_listen
-#. previous: The static crackles louder, a harsh hiss that rattles the cabin.
+#. speaker: narrator
+#. scene: ferry_engine_check
+#. previous: The metal still ticks as it cools, and warmth rises from it against your face.
 #: Assets/Demo/Story/night_ferry.ink:41
-msgctxt "ferry_listen_002"
-msgid "I won't let it out."
-msgstr "Nem engedem ki."
+msgctxt "ferry_engine_check_003"
+msgid "You breathe in, but there is no smoke and no smell of burning oil, only cold lake air."
+msgstr "Beleszippantasz a levegőbe, de nincs füst, égett olajszag sincs, csak hideg tavi levegő."
 
 #. speaker: narrator
-#. scene: ferry_listen
-#. previous: I won't let it out.
+#. scene: ferry_engine_check
+#. previous: You breathe in, but there is no smoke and no smell of burning oil, only cold lake air.
 #: Assets/Demo/Story/night_ferry.ink:42
-msgctxt "ferry_listen_003"
-msgid "A cold wind howls over the water, and the deck wood moans beneath your feet."
-msgstr "Hideg szél süvít végig a vízen, a fedélzet deszkái nyögnek a lábad alatt."
+msgctxt "ferry_engine_check_004"
+msgid "You look up and ask the ferryman what went wrong with it."
+msgstr "Felnézel, és megkérdezed a révészt, mi baja lett."
 
 #. speaker: ferryman
-#. scene: ferry_listen
-#. previous: A cold wind howls over the water, and the deck wood moans beneath your feet.
+#. scene: ferry_engine_check
+#. previous: You look up and ask the ferryman what went wrong with it.
 #: Assets/Demo/Story/night_ferry.ink:43
-msgctxt "ferry_listen_004"
-msgid "Do not touch the suitcase."
-msgstr "Ne nyúljon a bőröndhöz."
+msgctxt "ferry_engine_check_005"
+msgid "Harbour office was busy on the radio before we left."
+msgstr "Indulás előtt sokat beszélt a kikötői iroda a rádióban."
 
 #. speaker: narrator
-#. scene: ferry_listen
-#. previous: Do not touch the suitcase.
+#. scene: ferry_engine_check
+#. previous: Harbour office was busy on the radio before we left.
 #: Assets/Demo/Story/night_ferry.ink:44
-msgctxt "ferry_listen_005"
-msgid "The lake presses close, the ferry's hull creaking in the night."
-msgstr "A tó egészen közel nyomul, a komp teste recseg az éjszakában."
+msgctxt "ferry_engine_check_006"
+msgid "He says nothing more. His eyes go to the radio set above the wheel, then back to the water."
+msgstr "Többet nem mond. A tekintete a kormány fölötti rádióra siklik, aztán vissza a vízre."
 
-#. type: choice
-#. scene: ferry_listen
-#. previous: The lake presses close, the ferry's hull creaking in the night.
-#. max length: 40
+#. speaker: narrator
+#. scene: ferry_engine_check
+#. previous: He says nothing more. His eyes go to the radio set above the wheel, then back to the water.
 #: Assets/Demo/Story/night_ferry.ink:45
-msgctxt "ferry_listen_006"
-msgid "Ask her about the suitcase"
-msgstr "Megkérdezem a bőröndről"
+msgctxt "ferry_engine_check_007"
+msgid "Behind you, the young woman shifts on her bench, and her suitcase scrapes once on the boards."
+msgstr "Mögötted a fiatal nő fészkelődik a padján, és a bőröndje egyszer végigkarcolja a deszkákat."
+
+#. speaker: narrator
+#. scene: ferry_radio_message
+#. previous: Behind you, the young woman shifts on her bench, and her suitcase scrapes once on the boards.
+#: Assets/Demo/Story/night_ferry.ink:49
+msgctxt "ferry_radio_message_001"
+msgid "Then the radio by the wheel crackles, loud in the quiet."
+msgstr "Aztán a kormány melletti rádió megreccsen, hangosan a csendben."
+
+#. speaker: narrator
+#. scene: ferry_radio_message
+#. previous: Then the radio by the wheel crackles, loud in the quiet.
+#: Assets/Demo/Story/night_ferry.ink:50
+msgctxt "ferry_radio_message_002"
+msgid "A tired voice from the harbour office says it has a message for the sister on the last boat."
+msgstr "Egy fáradt hang a kikötői irodából azt mondja, üzenete van a nővérnek az utolsó hajón."
+
+#. speaker: narrator
+#. scene: ferry_radio_message
+#. previous: A tired voice from the harbour office says it has a message for the sister on the last boat.
+#: Assets/Demo/Story/night_ferry.ink:51
+msgctxt "ferry_radio_message_003"
+msgid "The words come slowly, as if read from a slip of paper: 'It's paid. Don't bring it across.'"
+msgstr "A szavak lassan jönnek, mintha cetliről olvasnák: »Ki van fizetve. Ne vidd át.«"
+
+#. speaker: narrator
+#. scene: ferry_radio_message
+#. previous: The words come slowly, as if read from a slip of paper: 'It's paid. Don't bring it across.'
+#: Assets/Demo/Story/night_ferry.ink:52
+msgctxt "ferry_radio_message_004"
+msgid "After a hiss of static, the voice adds: 'You can still put it back.'"
+msgstr "Sercegés, aztán a hang még hozzáteszi: »Még visszateheted.«"
+
+#. speaker: narrator
+#. scene: ferry_radio_message
+#. previous: After a hiss of static, the voice adds: 'You can still put it back.'
+#: Assets/Demo/Story/night_ferry.ink:53
+msgctxt "ferry_radio_message_005"
+msgid "Across from you, the young woman goes very still."
+msgstr "Veled szemben a fiatal nő egészen mozdulatlanná dermed."
+
+#. speaker: narrator
+#. scene: ferry_radio_message
+#. previous: Across from you, the young woman goes very still.
+#: Assets/Demo/Story/night_ferry.ink:54
+msgctxt "ferry_radio_message_006"
+msgid "Her hand moves to the suitcase handle and closes around it, and it stays there."
+msgstr "A keze a bőrönd fogantyújára csúszik, rászorul, és ott is marad."
+
+#. speaker: ferryman
+#. scene: ferry_radio_message
+#. previous: Her hand moves to the suitcase handle and closes around it, and it stays there.
+#: Assets/Demo/Story/night_ferry.ink:55
+msgctxt "ferry_radio_message_007"
+msgid "Harbour office. They'll say it again if nobody answers."
+msgstr "Kikötői iroda. Elmondják még egyszer, ha senki sem felel."
+
+#. speaker: passenger
+#. scene: ferry_radio_message
+#. previous: Harbour office. They'll say it again if nobody answers.
+#: Assets/Demo/Story/night_ferry.ink:56
+msgctxt "ferry_radio_message_008"
+msgid "That can't be for anyone on this boat."
+msgstr "Ez nem szólhat senkinek ezen a hajón."
+
+#. speaker: narrator
+#. scene: ferry_radio_message
+#. previous: That can't be for anyone on this boat.
+#: Assets/Demo/Story/night_ferry.ink:57
+msgctxt "ferry_radio_message_009"
+msgid "The man in the grey coat says nothing, but he shifts on his bench and glances your way."
+msgstr "A szürke kabátos férfi nem szól, de megmozdul a padon, és rád pillant."
+
+#. speaker: narrator
+#. scene: ferry_stranger_asks
+#. previous: The man in the grey coat says nothing, but he shifts on his bench and glances your way.
+#: Assets/Demo/Story/night_ferry.ink:61
+msgctxt "ferry_stranger_asks_001"
+msgid "He gets up, steps over a coil of wet rope, and lowers himself onto the end of your bench."
+msgstr "Feláll, átlép egy nedves kötélcsomón, és leereszkedik a padod végére."
+
+#. speaker: stranger
+#. scene: ferry_stranger_asks
+#. previous: He gets up, steps over a coil of wet rope, and lowers himself onto the end of your bench.
+#: Assets/Demo/Story/night_ferry.ink:62
+msgctxt "ferry_stranger_asks_002"
+msgid "Cold night to be stuck out here. Do you know her at all, the young lady with the case?"
+msgstr "Hideg éjszaka ahhoz, hogy itt rekedjünk. Ismeri valamennyire a bőröndös kisasszonyt?"
+
+#. speaker: stranger
+#. scene: ferry_stranger_asks
+#. previous: Cold night to be stuck out here. Do you know her at all, the young lady with the case?
+#: Assets/Demo/Story/night_ferry.ink:63
+msgctxt "ferry_stranger_asks_003"
+msgid "I only wonder where she's come from so late. She looks like she's had a long evening."
+msgstr "Csak azon tűnődöm, honnan jöhet ilyen későn. Úgy fest, hosszú estéje volt."
+
+#. speaker: narrator
+#. scene: ferry_stranger_asks
+#. previous: I only wonder where she's come from so late. She looks like she's had a long evening.
+#: Assets/Demo/Story/night_ferry.ink:64
+msgctxt "ferry_stranger_asks_004"
+msgid "A matchbook pokes from his breast pocket, printed in gold with the words Lakeside Hotel."
+msgstr "A mellényzsebéből gyufásdoboz kandikál ki, rajta aranybetűkkel: Lakeside Hotel."
+
+#. speaker: narrator
+#. scene: ferry_stranger_asks
+#. previous: A matchbook pokes from his breast pocket, printed in gold with the words Lakeside Hotel.
+#: Assets/Demo/Story/night_ferry.ink:65
+msgctxt "ferry_stranger_asks_005"
+msgid "Your eyes go from his gold letters to the green tag on her zip: OFFICE – LAKESIDE HOTEL."
+msgstr "A pillantásod az aranybetűkről a nő cipzárján lógó zöld címkére vándorol: IRODA – LAKESIDE HOTEL."
+
+#. speaker: narrator
+#. scene: ferry_stranger_asks
+#. previous: Your eyes go from his gold letters to the green tag on her zip: OFFICE – LAKESIDE HOTEL.
+#: Assets/Demo/Story/night_ferry.ink:66
+msgctxt "ferry_stranger_asks_006"
+msgid "All the while he talks, his eyes never go to the black water, only to her suitcase."
+msgstr "Amíg beszél, a szeme egyszer sem téved a fekete vízre, csak a nő bőröndjére."
+
+#. speaker: stranger
+#. scene: ferry_stranger_asks
+#. previous: All the while he talks, his eyes never go to the black water, only to her suitcase.
+#: Assets/Demo/Story/night_ferry.ink:67
+msgctxt "ferry_stranger_asks_007"
+msgid "You came aboard just after her, I think. Did she say anything to you on the dock?"
+msgstr "Ha jól látom, közvetlenül utána szállt fel. Mondott magának valamit a mólón?"
+
+#. speaker: narrator
+#. scene: ferry_stranger_asks
+#. previous: You came aboard just after her, I think. Did she say anything to you on the dock?
+#: Assets/Demo/Story/night_ferry.ink:68
+msgctxt "ferry_stranger_asks_008"
+msgid "He waits for your answer, smiling a little, as if it hardly matters to him at all."
+msgstr "Mosolyogva várja a választ, mintha alig számítana neki."
 
 #. type: choice
-#. scene: ferry_listen
-#. previous: The lake presses close, the ferry's hull creaking in the night.
+#. scene: ferry_stranger_asks
+#. previous: He waits for your answer, smiling a little, as if it hardly matters to him at all.
 #. max length: 40
-#: Assets/Demo/Story/night_ferry.ink:47
-msgctxt "ferry_listen_007"
-msgid "Stay silent"
-msgstr "Csendben maradok"
-
-#. speaker: narrator
-#. scene: ferry_ignore
-#. previous: The lake presses close, the ferry's hull creaking in the night.
-#: Assets/Demo/Story/night_ferry.ink:51
-msgctxt "ferry_ignore_001"
-msgid "You turn away from the radio, the static fading into the night."
-msgstr "Elfordulsz a rádiótól, a sistergés elhal az éjszakában."
-
-#. speaker: ferryman
-#. scene: ferry_ignore
-#. previous: You turn away from the radio, the static fading into the night.
-#: Assets/Demo/Story/night_ferry.ink:52
-msgctxt "ferry_ignore_002"
-msgid "Do you need any assistance, traveler?"
-msgstr "Szüksége van segítségre, utazó?"
-
-#. speaker: narrator
-#. scene: ferry_ignore
-#. previous: Do you need any assistance, traveler?
-#: Assets/Demo/Story/night_ferry.ink:53
-msgctxt "ferry_ignore_003"
-msgid "The old man's lantern swings, casting long shadows that dance over the water."
-msgstr "Az öreg lámpása meglendül, hosszú árnyékai táncolnak a vízen."
-
-#. speaker: ferryman
-#. scene: ferry_ignore
-#. previous: The old man's lantern swings, casting long shadows that dance over the water.
-#: Assets/Demo/Story/night_ferry.ink:54
-msgctxt "ferry_ignore_004"
-msgid "Hold steady, the engine is coughing back to life."
-msgstr "Kapaszkodjanak meg, a motor köhögve újraéled."
-
-#. speaker: narrator
-#. scene: ferry_ignore
-#. previous: Hold steady, the engine is coughing back to life.
-#: Assets/Demo/Story/night_ferry.ink:55
-msgctxt "ferry_ignore_005"
-msgid "A low rumble spreads through the hull as the propeller turns again."
-msgstr "Mély dübörgés fut végig a hajótesten, ahogy a hajócsavar újra forogni kezd."
-
-#. speaker: passenger
-#. scene: ferry_ignore
-#. previous: A low rumble spreads through the hull as the propeller turns again.
-#: Assets/Demo/Story/night_ferry.ink:56
-msgctxt "ferry_ignore_006"
-msgid "Thank you, I think we’ll be all right."
-msgstr "Köszönöm. Azt hiszem, nem lesz semmi baj."
-
-#. speaker: narrator
-#. scene: ferry_ignore
-#. previous: Thank you, I think we’ll be all right.
-#: Assets/Demo/Story/night_ferry.ink:57
-msgctxt "ferry_ignore_007"
-msgid "The ferry glides forward, the lake swallowing the darkness behind you."
-msgstr "A komp tovasiklik, a tó elnyeli mögötted a sötétséget."
-
-#. speaker: passenger
-#. scene: ferry_ask_suitcase
-#. previous: The ferry glides forward, the lake swallowing the darkness behind you.
-#: Assets/Demo/Story/night_ferry.ink:61
-msgctxt "ferry_ask_suitcase_001"
-msgid "It’s a memory I’m not ready to carry, hidden in this weight."
-msgstr "Egy emlék, amit még nem tudok cipelni. Ebben a súlyban rejtőzik."
-
-#. speaker: narrator
-#. scene: ferry_ask_suitcase
-#. previous: It’s a memory I’m not ready to carry, hidden in this weight.
-#: Assets/Demo/Story/night_ferry.ink:62
-msgctxt "ferry_ask_suitcase_002"
-msgid "You feel the cold air tighten around the ferry as the lake swallows the horizon."
-msgstr "Érzed, ahogy a hideg levegő egyre szorosabban öleli körül a kompot, a tó pedig elnyeli a láthatárt."
-
-#. speaker: passenger
-#. scene: ferry_ask_suitcase
-#. previous: You feel the cold air tighten around the ferry as the lake swallows the horizon.
-#: Assets/Demo/Story/night_ferry.ink:63
-msgctxt "ferry_ask_suitcase_003"
-msgid "Leave it locked, let the darkness keep its secret."
-msgstr "Maradjon zárva. Hadd őrizze a sötétség a titkát."
-
-#. speaker: narrator
-#. scene: ferry_ask_suitcase
-#. previous: Leave it locked, let the darkness keep its secret.
-#: Assets/Demo/Story/night_ferry.ink:64
-msgctxt "ferry_ask_suitcase_004"
-msgid "The ferryman watches the water, his eyes reflecting the moonlit waves."
-msgstr "A révész a vizet figyeli, a szemében a holdfényes hullámok tükröződnek."
-
-#. speaker: narrator
-#. scene: ferry_ask_suitcase
-#. previous: The ferryman watches the water, his eyes reflecting the moonlit waves.
-#: Assets/Demo/Story/night_ferry.ink:65
-msgctxt "ferry_ask_suitcase_005"
-msgid "Silence settles, and the night closes over the ferry, quiet and resigned."
-msgstr "Leszáll a csend, és az éjszaka némán, beletörődve zárul össze a komp fölött."
-
-#. speaker: narrator
-#. scene: ferry_stay_silent
-#. previous: Silence settles, and the night closes over the ferry, quiet and resigned.
 #: Assets/Demo/Story/night_ferry.ink:69
-msgctxt "ferry_stay_silent_001"
-msgid "The radio clicks on briefly, a single note echoing through the cabin."
-msgstr "A rádió egy pillanatra bekapcsol, egyetlen hang visszhangzik a kabinban."
+msgctxt "ferry_stranger_asks_009"
+msgid "Tell him nothing"
+msgstr "Nem mondasz neki semmit"
 
-#. speaker: ferryman
-#. scene: ferry_stay_silent
-#. previous: The radio clicks on briefly, a single note echoing through the cabin.
-#: Assets/Demo/Story/night_ferry.ink:70
-msgctxt "ferry_stay_silent_002"
-msgid "Engine's back, hold fast."
-msgstr "Újra megy a motor, kapaszkodjanak."
+#. type: choice
+#. scene: ferry_stranger_asks
+#. previous: He waits for your answer, smiling a little, as if it hardly matters to him at all.
+#. max length: 40
+#: Assets/Demo/Story/night_ferry.ink:71
+msgctxt "ferry_stranger_asks_010"
+msgid "Tell him about the key tag"
+msgstr "Elmondod neki, mi áll a címkén"
 
 #. speaker: narrator
-#. scene: ferry_stay_silent
-#. previous: Engine's back, hold fast.
-#: Assets/Demo/Story/night_ferry.ink:71
-msgctxt "ferry_stay_silent_003"
-msgid "A low hum spreads, pushing the darkness back toward the lake."
-msgstr "Halk zúgás terjed szét, és visszaszorítja a sötétséget a tó felé."
+#. scene: ferry_suitcase_opens
+#. previous: He waits for your answer, smiling a little, as if it hardly matters to him at all.
+#: Assets/Demo/Story/night_ferry.ink:75
+msgctxt "ferry_suitcase_opens_001"
+msgid "You shake your head, and he nods as if that were answer enough."
+msgstr "Megrázod a fejed, ő pedig biccent, mintha ez is elég válasz volna."
+
+#. speaker: narrator
+#. scene: ferry_suitcase_opens
+#. previous: You shake your head, and he nods as if that were answer enough.
+#: Assets/Demo/Story/night_ferry.ink:76
+msgctxt "ferry_suitcase_opens_002"
+msgid "A slow swell lifts the ferry, and something heavy slides inside her suitcase."
+msgstr "Lassú hullám emeli meg a kompot, és a nő bőröndjében valami nehéz elcsúszik."
+
+#. speaker: narrator
+#. scene: ferry_suitcase_opens
+#. previous: A slow swell lifts the ferry, and something heavy slides inside her suitcase.
+#: Assets/Demo/Story/night_ferry.ink:77
+msgctxt "ferry_suitcase_opens_003"
+msgid "It knocks against the side with a dull sound, like a metal box."
+msgstr "Tompán koppan a bőrönd oldalán, mint egy fémdoboz."
+
+#. speaker: narrator
+#. scene: ferry_suitcase_opens
+#. previous: It knocks against the side with a dull sound, like a metal box.
+#: Assets/Demo/Story/night_ferry.ink:78
+msgctxt "ferry_suitcase_opens_004"
+msgid "She takes the case in both hands to drag it upright, and the old catch springs open."
+msgstr "Két kézzel ragadja meg, hogy felállítsa, és a régi zár felpattan."
+
+#. speaker: narrator
+#. scene: ferry_suitcase_opens
+#. previous: She takes the case in both hands to drag it upright, and the old catch springs open.
+#: Assets/Demo/Story/night_ferry.ink:79
+msgctxt "ferry_suitcase_opens_005"
+msgid "For a moment you see a white hotel towel, and under it the grey corner of a metal box."
+msgstr "Egy pillanatra fehér szállodai törölközőt látsz, alatta egy szürke fémdoboz sarkát."
+
+#. speaker: narrator
+#. scene: ferry_suitcase_opens
+#. previous: For a moment you see a white hotel towel, and under it the grey corner of a metal box.
+#: Assets/Demo/Story/night_ferry.ink:80
+msgctxt "ferry_suitcase_opens_006"
+msgid "She presses the lid down hard, and her eyes find yours across the deck."
+msgstr "Erősen lenyomja a fedelet, és a tekintete a fedélzet túloldalán megtalálja a tiédet."
 
 #. speaker: passenger
-#. scene: ferry_stay_silent
-#. previous: A low hum spreads, pushing the darkness back toward the lake.
-#: Assets/Demo/Story/night_ferry.ink:72
-msgctxt "ferry_stay_silent_004"
-msgid "I... I thought it would never stop."
-msgstr "Azt... azt hittem, sosem hallgat el."
+#. scene: ferry_suitcase_opens
+#. previous: She presses the lid down hard, and her eyes find yours across the deck.
+#: Assets/Demo/Story/night_ferry.ink:81
+msgctxt "ferry_suitcase_opens_007"
+msgid "It's only my things. The catch is old, that's all."
+msgstr "Csak a holmim. Régi a zár, ennyi az egész."
 
 #. speaker: narrator
-#. scene: ferry_stay_silent
-#. previous: I... I thought it would never stop.
-#: Assets/Demo/Story/night_ferry.ink:73
-msgctxt "ferry_stay_silent_005"
-msgid "The ferry lurches forward, lights steadier now, and the night fades behind you."
-msgstr "A komp meglódul, a lámpák már nyugodtabban égnek, és az éjszaka elmarad mögötted."
+#. scene: ferry_suitcase_opens
+#. previous: It's only my things. The catch is old, that's all.
+#: Assets/Demo/Story/night_ferry.ink:82
+msgctxt "ferry_suitcase_opens_008"
+msgid "The bench creaks as your neighbour rises to his feet, buttoning his coat with careful fingers."
+msgstr "Megnyikordul a pad: a szomszédod feláll, és gondos ujjakkal begombolja a kabátját."
+
+#. speaker: narrator
+#. scene: ferry_suitcase_opens
+#. previous: The bench creaks as your neighbour rises to his feet, buttoning his coat with careful fingers.
+#: Assets/Demo/Story/night_ferry.ink:83
+msgctxt "ferry_suitcase_opens_009"
+msgid "The lid lifts again under her fingers, and she cannot hold both corners at once."
+msgstr "A fedél újra megemelkedik az ujjai alatt; a két sarkát egyszerre nem bírja lefogni."
+
+#. type: choice
+#. scene: ferry_suitcase_opens
+#. previous: The lid lifts again under her fingers, and she cannot hold both corners at once.
+#. max length: 40
+#: Assets/Demo/Story/night_ferry.ink:84
+msgctxt "ferry_suitcase_opens_010"
+msgid "Help her close the suitcase"
+msgstr "Segítesz becsukni a bőröndöt"
+
+#. type: choice
+#. scene: ferry_suitcase_opens
+#. previous: The lid lifts again under her fingers, and she cannot hold both corners at once.
+#. max length: 40
+#: Assets/Demo/Story/night_ferry.ink:86
+msgctxt "ferry_suitcase_opens_011"
+msgid "Look away and say nothing"
+msgstr "Elfordulsz, és nem szólsz semmit"
+
+#. speaker: narrator
+#. scene: ferry_turning_back
+#. previous: The lid lifts again under her fingers, and she cannot hold both corners at once.
+#: Assets/Demo/Story/night_ferry.ink:90
+msgctxt "ferry_turning_back_001"
+msgid "You kneel and press your palm flat on the far corner, and together you hold the lid shut."
+msgstr "Letérdelsz, tenyered a túlsó sarokra simítod, és együtt lefogjátok a fedelet."
+
+#. speaker: narrator
+#. scene: ferry_turning_back
+#. previous: You kneel and press your palm flat on the far corner, and together you hold the lid shut.
+#: Assets/Demo/Story/night_ferry.ink:91
+msgctxt "ferry_turning_back_002"
+msgid "The ferryman has not touched the engine cover. His hand still rests by a small red valve."
+msgstr "A révész nem nyúlt a motorházhoz. A keze még mindig a kis piros szelep mellett nyugszik."
+
+#. speaker: narrator
+#. scene: ferry_turning_back
+#. previous: The ferryman has not touched the engine cover. His hand still rests by a small red valve.
+#: Assets/Demo/Story/night_ferry.ink:92
+msgctxt "ferry_turning_back_003"
+msgid "You ask him, quietly, whether the engine was ever broken."
+msgstr "Halkan megkérdezed tőle, elromlott-e egyáltalán a motor."
+
+#. speaker: ferryman
+#. scene: ferry_turning_back
+#. previous: You ask him, quietly, whether the engine was ever broken.
+#: Assets/Demo/Story/night_ferry.ink:93
+msgctxt "ferry_turning_back_004"
+msgid "No. I shut the valve myself. Would you like to go back, miss?"
+msgstr "Nem. Én zártam el a szelepet. Visszamenne, kisasszony?"
+
+#. speaker: narrator
+#. scene: ferry_turning_back
+#. previous: No. I shut the valve myself. Would you like to go back, miss?
+#: Assets/Demo/Story/night_ferry.ink:94
+msgctxt "ferry_turning_back_005"
+msgid "She looks down at the case, then back into the dark where the hotel shore lies, and she nods."
+msgstr "A nő lenéz a bőröndre, aztán vissza a sötétbe, a szálloda partja felé, és bólint."
+
+#. speaker: narrator
+#. scene: ferry_turning_back
+#. previous: She looks down at the case, then back into the dark where the hotel shore lies, and she nods.
+#: Assets/Demo/Story/night_ferry.ink:95
+msgctxt "ferry_turning_back_006"
+msgid "Your neighbour stops halfway across the deck, then sits back down without a word."
+msgstr "A szomszédod félúton megáll a fedélzeten, aztán szó nélkül visszaül."
+
+#. speaker: ferryman
+#. scene: ferry_turning_back
+#. previous: Your neighbour stops halfway across the deck, then sits back down without a word.
+#: Assets/Demo/Story/night_ferry.ink:96
+msgctxt "ferry_turning_back_007"
+msgid "Back it is. Nobody on this boat saw anything worth telling."
+msgstr "Akkor vissza. Ezen a hajón senki sem látott semmi említésre méltót."
+
+#. speaker: narrator
+#. scene: ferry_turning_back
+#. previous: Back it is. Nobody on this boat saw anything worth telling.
+#: Assets/Demo/Story/night_ferry.ink:97
+msgctxt "ferry_turning_back_008"
+msgid "The red valve turns, the engine catches, and the bow swings slowly toward the hotel shore."
+msgstr "A piros szelep elfordul, a motor beindul, és az orr lassan a szálloda partja felé fordul."
+
+#. speaker: narrator
+#. scene: ferry_turning_back
+#. previous: The red valve turns, the engine catches, and the bow swings slowly toward the hotel shore.
+#: Assets/Demo/Story/night_ferry.ink:98
+msgctxt "ferry_turning_back_009"
+msgid "By morning the cash box sits in the office safe again, and only the three of you know it left."
+msgstr "Reggelre a pénzkazetta újra az iroda széfjében áll, és csak hárman tudjátok, hogy elhagyta."
+
+#. speaker: narrator
+#. scene: ferry_rules_kept
+#. previous: By morning the cash box sits in the office safe again, and only the three of you know it left.
+#: Assets/Demo/Story/night_ferry.ink:102
+msgctxt "ferry_rules_kept_001"
+msgid "You nod toward the brass key hanging from her coat and tell him what its tag says."
+msgstr "A nő kabátján lógó sárgaréz kulcs felé biccentesz, és elmondod neki, mi áll a címkén."
+
+#. speaker: stranger
+#. scene: ferry_rules_kept
+#. previous: You nod toward the brass key hanging from her coat and tell him what its tag says.
+#: Assets/Demo/Story/night_ferry.ink:103
+msgctxt "ferry_rules_kept_002"
+msgid "Thank you. That's a great help."
+msgstr "Köszönöm. Sokat segített."
+
+#. speaker: narrator
+#. scene: ferry_rules_kept
+#. previous: Thank you. That's a great help.
+#: Assets/Demo/Story/night_ferry.ink:104
+msgctxt "ferry_rules_kept_003"
+msgid "Eyes on her case, never the water, he crosses and shows her the gold matchbook like a card."
+msgstr "A bőröndöt nézi, sosem a vizet; odamegy, és névjegyként mutatja fel a gyufásdobozt."
+
+#. speaker: stranger
+#. scene: ferry_rules_kept
+#. previous: Eyes on her case, never the water, he crosses and shows her the gold matchbook like a card.
+#: Assets/Demo/Story/night_ferry.ink:105
+msgctxt "ferry_rules_kept_004"
+msgid "The owner would like it back tonight, miss. No police, if it's all there."
+msgstr "A tulajdonos még ma éjjel vissza szeretné kapni, kisasszony. Rendőrség nélkül, ha minden megvan."
+
+#. speaker: narrator
+#. scene: ferry_rules_kept
+#. previous: The owner would like it back tonight, miss. No police, if it's all there.
+#: Assets/Demo/Story/night_ferry.ink:106
+msgctxt "ferry_rules_kept_005"
+msgid "The ferryman sighs, and his hand moves the last inch onto the small red valve."
+msgstr "A révész sóhajt, és a keze megteszi az utolsó centit a kis piros szelepig."
+
+#. speaker: ferryman
+#. scene: ferry_rules_kept
+#. previous: The ferryman sighs, and his hand moves the last inch onto the small red valve.
+#: Assets/Demo/Story/night_ferry.ink:107
+msgctxt "ferry_rules_kept_006"
+msgid "I shut her off myself, so the radio could reach you first. I'd hoped that would be enough."
+msgstr "Én állítottam le, hogy előbb a rádió érje el magát. Reméltem, hogy ez elég lesz."
+
+#. speaker: narrator
+#. scene: ferry_rules_kept
+#. previous: I shut her off myself, so the radio could reach you first. I'd hoped that would be enough.
+#: Assets/Demo/Story/night_ferry.ink:108
+msgctxt "ferry_rules_kept_007"
+msgid "The engine catches at once, and he swings the bow back toward the hotel lights."
+msgstr "A motor azonnal beindul, és a révész visszafordítja az orrot a szálloda fényei felé."
+
+#. speaker: narrator
+#. scene: ferry_rules_kept
+#. previous: The engine catches at once, and he swings the bow back toward the hotel lights.
+#: Assets/Demo/Story/night_ferry.ink:109
+msgctxt "ferry_rules_kept_008"
+msgid "At the dock the man carries her suitcase up the hotel path, and she walks beside him to explain."
+msgstr "A mólón a férfi viszi fel a bőröndöt a szállodához; a nő mellette megy, magyarázkodik."
+
+#. speaker: narrator
+#. scene: ferry_rules_kept
+#. previous: At the dock the man carries her suitcase up the hotel path, and she walks beside him to explain.
+#: Assets/Demo/Story/night_ferry.ink:110
+msgctxt "ferry_rules_kept_009"
+msgid "She never once looks back, and you are left alone on the wet dock."
+msgstr "Egyszer sem néz vissza, te pedig egyedül maradsz a nedves mólón."
+
+#. speaker: narrator
+#. scene: ferry_far_shore
+#. previous: She never once looks back, and you are left alone on the wet dock.
+#: Assets/Demo/Story/night_ferry.ink:114
+msgctxt "ferry_far_shore_001"
+msgid "You turn to the black water and say nothing, and behind you the catch clicks shut."
+msgstr "A fekete víz felé fordulsz, nem szólsz semmit, és mögötted kattanva becsukódik a zár."
+
+#. speaker: narrator
+#. scene: ferry_far_shore
+#. previous: You turn to the black water and say nothing, and behind you the catch clicks shut.
+#: Assets/Demo/Story/night_ferry.ink:115
+msgctxt "ferry_far_shore_002"
+msgid "Your neighbour stands a moment longer, then sits again and lays his gloves across his knee."
+msgstr "A szomszédod még áll egy pillanatig, aztán visszaül, és a térdére fekteti a kesztyűjét."
+
+#. speaker: passenger
+#. scene: ferry_far_shore
+#. previous: Your neighbour stands a moment longer, then sits again and lays his gloves across his knee.
+#: Assets/Demo/Story/night_ferry.ink:116
+msgctxt "ferry_far_shore_003"
+msgid "It's already paid. Then what am I still carrying this for?"
+msgstr "Már ki van fizetve. Akkor minek viszem még mindig?"
+
+#. speaker: narrator
+#. scene: ferry_far_shore
+#. previous: It's already paid. Then what am I still carrying this for?
+#: Assets/Demo/Story/night_ferry.ink:117
+msgctxt "ferry_far_shore_004"
+msgid "At last the ferryman gives the red valve a quarter turn and wipes his hand on his trousers."
+msgstr "Végül a révész negyedet fordít a piros szelepen, és a nadrágjába törli a kezét."
+
+#. speaker: ferryman
+#. scene: ferry_far_shore
+#. previous: At last the ferryman gives the red valve a quarter turn and wipes his hand on his trousers.
+#: Assets/Demo/Story/night_ferry.ink:118
+msgctxt "ferry_far_shore_005"
+msgid "Shut her off myself, out there. Thought somebody might hear that radio and want to go home."
+msgstr "Én állítottam le, odakint. Gondoltam, valaki meghallja a rádiót, és haza akar menni."
+
+#. speaker: narrator
+#. scene: ferry_far_shore
+#. previous: Shut her off myself, out there. Thought somebody might hear that radio and want to go home.
+#: Assets/Demo/Story/night_ferry.ink:119
+msgctxt "ferry_far_shore_006"
+msgid "The motor coughs into life, and soon a single lamp on a wooden post comes up out of the dark."
+msgstr "A motor köhögve életre kel, és nemsokára egy faoszlopon álló lámpa bukkan elő a sötétből."
+
+#. speaker: narrator
+#. scene: ferry_far_shore
+#. previous: The motor coughs into life, and soon a single lamp on a wooden post comes up out of the dark.
+#: Assets/Demo/Story/night_ferry.ink:120
+msgctxt "ferry_far_shore_007"
+msgid "She hauls the suitcase ashore with both hands and walks into the dark without looking back."
+msgstr "A nő két kézzel vonszolja partra a bőröndöt, és visszanézés nélkül besétál a sötétbe."
+
+#. speaker: narrator
+#. scene: ferry_far_shore
+#. previous: She hauls the suitcase ashore with both hands and walks into the dark without looking back.
+#: Assets/Demo/Story/night_ferry.ink:121
+msgctxt "ferry_far_shore_008"
+msgid "Coat buttoned to the chin, your neighbour steps onto the jetty and follows a few paces behind her."
+msgstr "Állig begombolt kabátban a szomszédod is kilép a stégre, és néhány lépéssel mögötte követi."
+
+#. speaker: narrator
+#. scene: ferry_far_shore
+#. previous: Coat buttoned to the chin, your neighbour steps onto the jetty and follows a few paces behind her.
+#: Assets/Demo/Story/night_ferry.ink:122
+msgctxt "ferry_far_shore_009"
+msgid "The ferry pulls away, and by the time the lamp is a speck, you cannot tell which way they went."
+msgstr "A komp elindul, és mire a lámpa csak egy pont, már nem tudod, merre mentek."
 
 #. speaker: narrator
 #. scene: ring

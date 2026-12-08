@@ -33,7 +33,7 @@ opens with a story menu, and the end screen offers *Choose another story* next t
   menu and becomes a UI string, `story.title.<file name>`, so it is translated with the rest of the UI. A story
   without one is listed by its file name.
 - **Knot names are project-wide:** line keys come from knot names, so two stories must not share a knot name. The
-  story generator's `--knot-prefix ferry` gives every knot of a generated story the same prefix (`ferry_start`).
+  story generator's `--knot-prefix ferry` gives every knot of a generated story the same prefix (`ferry_boarding`).
 
 ## 2. Key
 

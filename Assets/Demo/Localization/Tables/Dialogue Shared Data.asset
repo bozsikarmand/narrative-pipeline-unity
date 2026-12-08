@@ -575,66 +575,6 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 4388005863563460615
-  - m_Id: 1399187593285632
-    m_Key: ferry_start_001
-    m_Metadata:
-      m_Items:
-      - rid: 4388005941155201024
-  - m_Id: 1399187622645760
-    m_Key: ferry_start_002
-    m_Metadata:
-      m_Items:
-      - rid: 4388005941155201025
-  - m_Id: 1399187622645761
-    m_Key: ferry_start_003
-    m_Metadata:
-      m_Items:
-      - rid: 4388005941155201026
-  - m_Id: 1399187622645762
-    m_Key: ferry_start_004
-    m_Metadata:
-      m_Items:
-      - rid: 4388005941155201027
-  - m_Id: 1399187622645763
-    m_Key: ferry_start_005
-    m_Metadata:
-      m_Items:
-      - rid: 4388005941155201028
-  - m_Id: 1399187622645764
-    m_Key: ferry_start_006
-    m_Metadata:
-      m_Items:
-      - rid: 4388005941155201029
-  - m_Id: 1399187622645765
-    m_Key: ferry_cross_halfway_001
-    m_Metadata:
-      m_Items:
-      - rid: 4388005941155201030
-  - m_Id: 1399187622645766
-    m_Key: ferry_cross_halfway_002
-    m_Metadata:
-      m_Items:
-      - rid: 4388005941155201031
-  - m_Id: 1399187622645767
-    m_Key: ferry_cross_halfway_003
-    m_Metadata:
-      m_Items:
-      - rid: 4388005941155201032
-  - m_Id: 1399187622645768
-    m_Key: ferry_cross_halfway_004
-    m_Metadata:
-      m_Items:
-      - rid: 4388005941155201033
-  - m_Id: 1399187622645769
-    m_Key: ferry_cross_halfway_005
-    m_Metadata:
-      m_Items:
-      - rid: 4388005941155201034
-  - m_Id: 1399187622645770
-    m_Key: ferry_cross_halfway_006
-    m_Metadata:
-      m_Items:
-      - rid: 4388005941155201035
   - m_Id: 1399187622645771
     m_Key: ferry_radio_message_001
     m_Metadata:
@@ -670,126 +610,386 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 4388005941155201042
-  - m_Id: 1399187622645778
-    m_Key: ferry_listen_001
+  - m_Id: 1761928745111552
+    m_Key: ferry_boarding_001
     m_Metadata:
       m_Items:
-      - rid: 4388005941155201043
-  - m_Id: 1399187622645779
-    m_Key: ferry_listen_002
+      - rid: 4388005963826462720
+  - m_Id: 1761928778665984
+    m_Key: ferry_boarding_002
     m_Metadata:
       m_Items:
-      - rid: 4388005941155201044
-  - m_Id: 1399187622645780
-    m_Key: ferry_listen_003
+      - rid: 4388005963826462721
+  - m_Id: 1761928778665985
+    m_Key: ferry_boarding_003
     m_Metadata:
       m_Items:
-      - rid: 4388005941155201045
-  - m_Id: 1399187622645781
-    m_Key: ferry_listen_004
+      - rid: 4388005963826462722
+  - m_Id: 1761928778665986
+    m_Key: ferry_boarding_004
     m_Metadata:
       m_Items:
-      - rid: 4388005941155201046
-  - m_Id: 1399187622645782
-    m_Key: ferry_listen_005
+      - rid: 4388005963826462723
+  - m_Id: 1761928778665987
+    m_Key: ferry_boarding_005
     m_Metadata:
       m_Items:
-      - rid: 4388005941155201047
-  - m_Id: 1399187622645783
-    m_Key: ferry_listen_006
+      - rid: 4388005963826462724
+  - m_Id: 1761928778665988
+    m_Key: ferry_boarding_006
     m_Metadata:
       m_Items:
-      - rid: 4388005941155201048
-  - m_Id: 1399187622645784
-    m_Key: ferry_listen_007
+      - rid: 4388005963826462725
+  - m_Id: 1761928778665989
+    m_Key: ferry_boarding_007
     m_Metadata:
       m_Items:
-      - rid: 4388005941155201049
-  - m_Id: 1399187622645785
-    m_Key: ferry_ignore_001
+      - rid: 4388005963826462726
+  - m_Id: 1761928778665990
+    m_Key: ferry_boarding_008
     m_Metadata:
       m_Items:
-      - rid: 4388005941155201050
-  - m_Id: 1399187622645786
-    m_Key: ferry_ignore_002
+      - rid: 4388005963826462727
+  - m_Id: 1761928778665991
+    m_Key: ferry_engine_stops_001
     m_Metadata:
       m_Items:
-      - rid: 4388005941155201051
-  - m_Id: 1399187626840064
-    m_Key: ferry_ignore_003
+      - rid: 4388005963826462728
+  - m_Id: 1761928778665992
+    m_Key: ferry_engine_stops_002
     m_Metadata:
       m_Items:
-      - rid: 4388005941155201052
-  - m_Id: 1399187626840065
-    m_Key: ferry_ignore_004
+      - rid: 4388005963826462729
+  - m_Id: 1761928778665993
+    m_Key: ferry_engine_stops_003
     m_Metadata:
       m_Items:
-      - rid: 4388005941155201053
-  - m_Id: 1399187626840066
-    m_Key: ferry_ignore_005
+      - rid: 4388005963826462730
+  - m_Id: 1761928778665994
+    m_Key: ferry_engine_stops_004
     m_Metadata:
       m_Items:
-      - rid: 4388005941155201054
-  - m_Id: 1399187626840067
-    m_Key: ferry_ignore_006
+      - rid: 4388005963826462731
+  - m_Id: 1761928778665995
+    m_Key: ferry_engine_stops_005
     m_Metadata:
       m_Items:
-      - rid: 4388005941155201055
-  - m_Id: 1399187626840068
-    m_Key: ferry_ignore_007
+      - rid: 4388005963826462732
+  - m_Id: 1761928778665996
+    m_Key: ferry_engine_stops_006
     m_Metadata:
       m_Items:
-      - rid: 4388005941155201056
-  - m_Id: 1399187626840069
-    m_Key: ferry_ask_suitcase_001
+      - rid: 4388005963826462733
+  - m_Id: 1761928778665997
+    m_Key: ferry_engine_stops_007
     m_Metadata:
       m_Items:
-      - rid: 4388005941155201057
-  - m_Id: 1399187626840070
-    m_Key: ferry_ask_suitcase_002
+      - rid: 4388005963826462734
+  - m_Id: 1761928778665998
+    m_Key: ferry_engine_stops_008
     m_Metadata:
       m_Items:
-      - rid: 4388005941155201058
-  - m_Id: 1399187626840071
-    m_Key: ferry_ask_suitcase_003
+      - rid: 4388005963826462735
+  - m_Id: 1761928778665999
+    m_Key: ferry_engine_stops_009
     m_Metadata:
       m_Items:
-      - rid: 4388005941155201059
-  - m_Id: 1399187626840072
-    m_Key: ferry_ask_suitcase_004
+      - rid: 4388005963826462736
+  - m_Id: 1761928778666000
+    m_Key: ferry_engine_stops_010
     m_Metadata:
       m_Items:
-      - rid: 4388005941155201060
-  - m_Id: 1399187626840073
-    m_Key: ferry_ask_suitcase_005
+      - rid: 4388005963826462737
+  - m_Id: 1761928782860288
+    m_Key: ferry_engine_stops_011
     m_Metadata:
       m_Items:
-      - rid: 4388005941155201061
-  - m_Id: 1399187626840074
-    m_Key: ferry_stay_silent_001
+      - rid: 4388005963826462738
+  - m_Id: 1761928782860289
+    m_Key: ferry_engine_check_001
     m_Metadata:
       m_Items:
-      - rid: 4388005941155201062
-  - m_Id: 1399187626840075
-    m_Key: ferry_stay_silent_002
+      - rid: 4388005963826462739
+  - m_Id: 1761928782860290
+    m_Key: ferry_engine_check_002
     m_Metadata:
       m_Items:
-      - rid: 4388005941155201063
-  - m_Id: 1399187626840076
-    m_Key: ferry_stay_silent_003
+      - rid: 4388005963826462740
+  - m_Id: 1761928782860291
+    m_Key: ferry_engine_check_003
     m_Metadata:
       m_Items:
-      - rid: 4388005941155201064
-  - m_Id: 1399187626840077
-    m_Key: ferry_stay_silent_004
+      - rid: 4388005963826462741
+  - m_Id: 1761928782860292
+    m_Key: ferry_engine_check_004
     m_Metadata:
       m_Items:
-      - rid: 4388005941155201065
-  - m_Id: 1399187626840078
-    m_Key: ferry_stay_silent_005
+      - rid: 4388005963826462742
+  - m_Id: 1761928782860293
+    m_Key: ferry_engine_check_005
     m_Metadata:
       m_Items:
-      - rid: 4388005941155201066
+      - rid: 4388005963826462743
+  - m_Id: 1761928782860294
+    m_Key: ferry_engine_check_006
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462744
+  - m_Id: 1761928782860295
+    m_Key: ferry_engine_check_007
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462745
+  - m_Id: 1761928782860296
+    m_Key: ferry_radio_message_008
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462746
+  - m_Id: 1761928782860297
+    m_Key: ferry_radio_message_009
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462747
+  - m_Id: 1761928782860298
+    m_Key: ferry_stranger_asks_001
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462748
+  - m_Id: 1761928782860299
+    m_Key: ferry_stranger_asks_002
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462749
+  - m_Id: 1761928782860300
+    m_Key: ferry_stranger_asks_003
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462750
+  - m_Id: 1761928782860301
+    m_Key: ferry_stranger_asks_004
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462751
+  - m_Id: 1761928782860302
+    m_Key: ferry_stranger_asks_005
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462752
+  - m_Id: 1761928782860303
+    m_Key: ferry_stranger_asks_006
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462753
+  - m_Id: 1761928782860304
+    m_Key: ferry_stranger_asks_007
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462754
+  - m_Id: 1761928782860305
+    m_Key: ferry_stranger_asks_008
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462755
+  - m_Id: 1761928782860306
+    m_Key: ferry_stranger_asks_009
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462756
+  - m_Id: 1761928782860307
+    m_Key: ferry_stranger_asks_010
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462757
+  - m_Id: 1761928782860308
+    m_Key: ferry_suitcase_opens_001
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462758
+  - m_Id: 1761928782860309
+    m_Key: ferry_suitcase_opens_002
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462759
+  - m_Id: 1761928782860310
+    m_Key: ferry_suitcase_opens_003
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462760
+  - m_Id: 1761928782860311
+    m_Key: ferry_suitcase_opens_004
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462761
+  - m_Id: 1761928782860312
+    m_Key: ferry_suitcase_opens_005
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462762
+  - m_Id: 1761928782860313
+    m_Key: ferry_suitcase_opens_006
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462763
+  - m_Id: 1761928782860314
+    m_Key: ferry_suitcase_opens_007
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462764
+  - m_Id: 1761928782860315
+    m_Key: ferry_suitcase_opens_008
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462765
+  - m_Id: 1761928782860316
+    m_Key: ferry_suitcase_opens_009
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462766
+  - m_Id: 1761928782860317
+    m_Key: ferry_suitcase_opens_010
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462767
+  - m_Id: 1761928782860318
+    m_Key: ferry_suitcase_opens_011
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462768
+  - m_Id: 1761928782860319
+    m_Key: ferry_turning_back_001
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462769
+  - m_Id: 1761928782860320
+    m_Key: ferry_turning_back_002
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462770
+  - m_Id: 1761928782860321
+    m_Key: ferry_turning_back_003
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462771
+  - m_Id: 1761928782860322
+    m_Key: ferry_turning_back_004
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462772
+  - m_Id: 1761928782860323
+    m_Key: ferry_turning_back_005
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462773
+  - m_Id: 1761928782860324
+    m_Key: ferry_turning_back_006
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462774
+  - m_Id: 1761928782860325
+    m_Key: ferry_turning_back_007
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462775
+  - m_Id: 1761928782860326
+    m_Key: ferry_turning_back_008
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462776
+  - m_Id: 1761928782860327
+    m_Key: ferry_turning_back_009
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462777
+  - m_Id: 1761928782860328
+    m_Key: ferry_rules_kept_001
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462778
+  - m_Id: 1761928782860329
+    m_Key: ferry_rules_kept_002
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462779
+  - m_Id: 1761928782860330
+    m_Key: ferry_rules_kept_003
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462780
+  - m_Id: 1761928782860331
+    m_Key: ferry_rules_kept_004
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462781
+  - m_Id: 1761928782860332
+    m_Key: ferry_rules_kept_005
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462782
+  - m_Id: 1761928782860333
+    m_Key: ferry_rules_kept_006
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462783
+  - m_Id: 1761928782860334
+    m_Key: ferry_rules_kept_007
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462784
+  - m_Id: 1761928782860335
+    m_Key: ferry_rules_kept_008
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462785
+  - m_Id: 1761928782860336
+    m_Key: ferry_rules_kept_009
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462786
+  - m_Id: 1761928782860337
+    m_Key: ferry_far_shore_001
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462787
+  - m_Id: 1761928782860338
+    m_Key: ferry_far_shore_002
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462788
+  - m_Id: 1761928782860339
+    m_Key: ferry_far_shore_003
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462789
+  - m_Id: 1761928782860340
+    m_Key: ferry_far_shore_004
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462790
+  - m_Id: 1761928782860341
+    m_Key: ferry_far_shore_005
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462791
+  - m_Id: 1761928782860342
+    m_Key: ferry_far_shore_006
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462792
+  - m_Id: 1761928782860343
+    m_Key: ferry_far_shore_007
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462793
+  - m_Id: 1761928782860344
+    m_Key: ferry_far_shore_008
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462794
+  - m_Id: 1761928782860345
+    m_Key: ferry_far_shore_009
+    m_Metadata:
+      m_Items:
+      - rid: 4388005963826462795
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
@@ -1249,175 +1449,335 @@ MonoBehaviour:
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
         m_CommentText: 'speaker: narrator; scene: do_it; previous: Behind her, for the first time, the floor is dry.'
-    - rid: 4388005941155201024
-      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
-      data:
-        m_CommentText: 'speaker: narrator; scene: ferry_start'
-    - rid: 4388005941155201025
-      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
-      data:
-        m_CommentText: 'speaker: narrator; scene: ferry_start; previous: You step onto the ferry, the lake a black sheet beneath the moon.'
-    - rid: 4388005941155201026
-      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
-      data:
-        m_CommentText: 'speaker: ferryman; scene: ferry_start; previous: The old ferryman nods once, his lantern casting a thin circle of light on the deck.'
-    - rid: 4388005941155201027
-      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
-      data:
-        m_CommentText: 'speaker: narrator; scene: ferry_start; previous: All aboard, mind the rail.'
-    - rid: 4388005941155201028
-      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
-      data:
-        m_CommentText: 'speaker: passenger; scene: ferry_start; previous: A young woman with a heavy suitcase finds the seat opposite you, her shoulders tense.'
-    - rid: 4388005941155201029
-      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
-      data:
-        m_CommentText: 'speaker: narrator; scene: ferry_start; previous: Thank you, I hope the water stays calm.'
-    - rid: 4388005941155201030
-      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
-      data:
-        m_CommentText: 'speaker: narrator; scene: ferry_cross_halfway; previous: The ferry pulls away, the engine humming low as the shore fades into darkness.'
-    - rid: 4388005941155201031
-      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
-      data:
-        m_CommentText: 'speaker: narrator; scene: ferry_cross_halfway; previous: Halfway across the lake the engine shudders and then falls silent.'
-    - rid: 4388005941155201032
-      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
-      data:
-        m_CommentText: 'speaker: ferryman; scene: ferry_cross_halfway; previous: The ferry drifts, a black void surrounding you, and the lanterns flicker weakly.'
-    - rid: 4388005941155201033
-      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
-      data:
-        m_CommentText: 'speaker: passenger; scene: ferry_cross_halfway; previous: Seems we''ve lost power, hold steady.'
-    - rid: 4388005941155201034
-      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
-      data:
-        m_CommentText: 'speaker: narrator; scene: ferry_cross_halfway; previous: The water feels colder now.'
-    - rid: 4388005941155201035
-      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
-      data:
-        m_CommentText: 'speaker: narrator; scene: ferry_cross_halfway; previous: A thin mist rises from the lake, wrapping the deck in a hushed veil.'
     - rid: 4388005941155201036
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: 'speaker: narrator; scene: ferry_radio_message; previous: You hear the faint hum of the radio as it comes to life on its own.'
+        m_CommentText: 'speaker: narrator; scene: ferry_radio_message; previous: Behind you, the young woman shifts on her bench, and her suitcase scrapes once on the boards.'
     - rid: 4388005941155201037
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: 'speaker: narrator; scene: ferry_radio_message; previous: A thin crackle erupts from the old radio, filling the cold air with static.'
+        m_CommentText: 'speaker: narrator; scene: ferry_radio_message; previous: Then the radio by the wheel crackles, loud in the quiet.'
     - rid: 4388005941155201038
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: 'speaker: narrator; scene: ferry_radio_message; previous: Through the hiss, a voice falters, distorted but urgent, repeating a name.'
+        m_CommentText: 'speaker: narrator; scene: ferry_radio_message; previous: A tired voice from the harbour office says it has a message for the sister on the last boat.'
     - rid: 4388005941155201039
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: 'speaker: passenger; scene: ferry_radio_message; previous: "...Elena... don''t open the suitcase..." the words loop, as if meant for someone aboard.'
+        m_CommentText: 'speaker: narrator; scene: ferry_radio_message; previous: The words come slowly, as if read from a slip of paper: ''It''s paid. Don''t bring it across.'''
     - rid: 4388005941155201040
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: 'speaker: narrator; scene: ferry_radio_message; previous: I won''t open it, I promise.'
+        m_CommentText: 'speaker: narrator; scene: ferry_radio_message; previous: After a hiss of static, the voice adds: ''You can still put it back.'''
     - rid: 4388005941155201041
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: 'choice; scene: ferry_radio_message; previous: The lantern flickers, casting long shadows over the deck.; max length: 40'
+        m_CommentText: 'speaker: narrator; scene: ferry_radio_message; previous: Across from you, the young woman goes very still.'
     - rid: 4388005941155201042
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: 'choice; scene: ferry_radio_message; previous: The lantern flickers, casting long shadows over the deck.; max length: 40'
-    - rid: 4388005941155201043
+        m_CommentText: 'speaker: ferryman; scene: ferry_radio_message; previous: Her hand moves to the suitcase handle and closes around it, and it stays there.'
+    - rid: 4388005963826462720
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: 'speaker: narrator; scene: ferry_listen; previous: The lantern flickers, casting long shadows over the deck.'
-    - rid: 4388005941155201044
+        m_CommentText: 'speaker: narrator; scene: ferry_boarding'
+    - rid: 4388005963826462721
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: 'speaker: passenger; scene: ferry_listen; previous: The static crackles louder, a harsh hiss that rattles the cabin.'
-    - rid: 4388005941155201045
+        m_CommentText: 'speaker: narrator; scene: ferry_boarding; previous: You step onto the last ferry of the night, and the dock lights shrink behind you.'
+    - rid: 4388005963826462722
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: 'speaker: narrator; scene: ferry_listen; previous: I won''t let it out.'
-    - rid: 4388005941155201046
+        m_CommentText: 'speaker: narrator; scene: ferry_boarding; previous: A young woman lifts a suitcase over the step with both hands, her arms trembling with the weight.'
+    - rid: 4388005963826462723
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: 'speaker: ferryman; scene: ferry_listen; previous: A cold wind howls over the water, and the deck wood moans beneath your feet.'
-    - rid: 4388005941155201047
+        m_CommentText: "speaker: ferryman; scene: ferry_boarding; previous: From her coat zip swings a small brass key on a green tag stamped OFFICE \u2013 LAKESIDE HOTEL."
+    - rid: 4388005963826462724
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: 'speaker: narrator; scene: ferry_listen; previous: Do not touch the suitcase.'
-    - rid: 4388005941155201048
+        m_CommentText: 'speaker: narrator; scene: ferry_boarding; previous: Sit where you like. It''s a long way across tonight.'
+    - rid: 4388005963826462725
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: 'choice; scene: ferry_listen; previous: The lake presses close, the ferry''s hull creaking in the night.; max length: 40'
-    - rid: 4388005941155201049
+        m_CommentText: 'speaker: passenger; scene: ferry_boarding; previous: The boat rocks off the dock, and inside her suitcase something slides and knocks like a metal box.'
+    - rid: 4388005963826462726
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: 'choice; scene: ferry_listen; previous: The lake presses close, the ferry''s hull creaking in the night.; max length: 40'
-    - rid: 4388005941155201050
+        m_CommentText: 'speaker: narrator; scene: ferry_boarding; previous: Sorry. It''s heavier than it looks.'
+    - rid: 4388005963826462727
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: 'speaker: narrator; scene: ferry_ignore; previous: The lake presses close, the ferry''s hull creaking in the night.'
-    - rid: 4388005941155201051
+        m_CommentText: 'speaker: stranger; scene: ferry_boarding; previous: A quiet man in a grey coat takes the bench across from her and nods politely to you.'
+    - rid: 4388005963826462728
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: 'speaker: ferryman; scene: ferry_ignore; previous: You turn away from the radio, the static fading into the night.'
-    - rid: 4388005941155201052
+        m_CommentText: 'speaker: narrator; scene: ferry_engine_stops; previous: Cold night for a crossing. I hope nobody''s in a hurry.'
+    - rid: 4388005963826462729
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: 'speaker: narrator; scene: ferry_ignore; previous: Do you need any assistance, traveler?'
-    - rid: 4388005941155201053
+        m_CommentText: 'speaker: narrator; scene: ferry_engine_stops; previous: Halfway across, the shore lights are gone, and the water is black on every side.'
+    - rid: 4388005963826462730
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: 'speaker: ferryman; scene: ferry_ignore; previous: The old man''s lantern swings, casting long shadows that dance over the water.'
-    - rid: 4388005941155201054
+        m_CommentText: 'speaker: passenger; scene: ferry_engine_stops; previous: The engine coughs once, then falls silent, and the ferry begins to drift.'
+    - rid: 4388005963826462731
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: 'speaker: narrator; scene: ferry_ignore; previous: Hold steady, the engine is coughing back to life.'
-    - rid: 4388005941155201055
+        m_CommentText: 'speaker: ferryman; scene: ferry_engine_stops; previous: What was that? Why have we stopped?'
+    - rid: 4388005963826462732
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: 'speaker: passenger; scene: ferry_ignore; previous: A low rumble spreads through the hull as the propeller turns again.'
-    - rid: 4388005941155201056
+        m_CommentText: 'speaker: narrator; scene: ferry_engine_stops; previous: Engine''s failed.'
+    - rid: 4388005963826462733
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: "speaker: narrator; scene: ferry_ignore; previous: Thank you, I think we\u2019ll be all right."
-    - rid: 4388005941155201057
+        m_CommentText: 'speaker: narrator; scene: ferry_engine_stops; previous: He does not open the engine cover or reach for the starter. He just sits down on his stool.'
+    - rid: 4388005963826462734
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: 'speaker: passenger; scene: ferry_ask_suitcase; previous: The ferry glides forward, the lake swallowing the darkness behind you.'
-    - rid: 4388005941155201058
+        m_CommentText: 'speaker: stranger; scene: ferry_engine_stops; previous: One hand rests close to a small red valve on the fuel line, and it stays there.'
+    - rid: 4388005963826462735
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: "speaker: narrator; scene: ferry_ask_suitcase; previous: It\u2019s a memory I\u2019m not ready to carry, hidden in this weight."
-    - rid: 4388005941155201059
+        m_CommentText: 'speaker: ferryman; scene: ferry_engine_stops; previous: Will it take long to fix, do you think?'
+    - rid: 4388005963826462736
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: 'speaker: passenger; scene: ferry_ask_suitcase; previous: You feel the cold air tighten around the ferry as the lake swallows the horizon.'
-    - rid: 4388005941155201060
+        m_CommentText: 'speaker: narrator; scene: ferry_engine_stops; previous: Can''t say.'
+    - rid: 4388005963826462737
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: 'speaker: narrator; scene: ferry_ask_suitcase; previous: Leave it locked, let the darkness keep its secret.'
-    - rid: 4388005941155201061
+        m_CommentText: 'choice; scene: ferry_engine_stops; previous: The young woman pulls her suitcase closer, and the only sound is water lapping at the hull.; max length: 40'
+    - rid: 4388005963826462738
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: 'speaker: narrator; scene: ferry_ask_suitcase; previous: The ferryman watches the water, his eyes reflecting the moonlit waves.'
-    - rid: 4388005941155201062
+        m_CommentText: 'choice; scene: ferry_engine_stops; previous: The young woman pulls her suitcase closer, and the only sound is water lapping at the hull.; max length: 40'
+    - rid: 4388005963826462739
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: 'speaker: narrator; scene: ferry_stay_silent; previous: Silence settles, and the night closes over the ferry, quiet and resigned.'
-    - rid: 4388005941155201063
+        m_CommentText: 'speaker: narrator; scene: ferry_engine_check; previous: The young woman pulls her suitcase closer, and the only sound is water lapping at the hull.'
+    - rid: 4388005963826462740
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: 'speaker: ferryman; scene: ferry_stay_silent; previous: The radio clicks on briefly, a single note echoing through the cabin.'
-    - rid: 4388005941155201064
+        m_CommentText: 'speaker: narrator; scene: ferry_engine_check; previous: You cross the deck and crouch beside the engine housing.'
+    - rid: 4388005963826462741
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: 'speaker: narrator; scene: ferry_stay_silent; previous: Engine''s back, hold fast.'
-    - rid: 4388005941155201065
+        m_CommentText: 'speaker: narrator; scene: ferry_engine_check; previous: The metal still ticks as it cools, and warmth rises from it against your face.'
+    - rid: 4388005963826462742
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: 'speaker: passenger; scene: ferry_stay_silent; previous: A low hum spreads, pushing the darkness back toward the lake.'
-    - rid: 4388005941155201066
+        m_CommentText: 'speaker: narrator; scene: ferry_engine_check; previous: You breathe in, but there is no smoke and no smell of burning oil, only cold lake air.'
+    - rid: 4388005963826462743
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: 'speaker: narrator; scene: ferry_stay_silent; previous: I... I thought it would never stop.'
+        m_CommentText: 'speaker: ferryman; scene: ferry_engine_check; previous: You look up and ask the ferryman what went wrong with it.'
+    - rid: 4388005963826462744
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_engine_check; previous: Harbour office was busy on the radio before we left.'
+    - rid: 4388005963826462745
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_engine_check; previous: He says nothing more. His eyes go to the radio set above the wheel, then back to the water.'
+    - rid: 4388005963826462746
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: passenger; scene: ferry_radio_message; previous: Harbour office. They''ll say it again if nobody answers.'
+    - rid: 4388005963826462747
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_radio_message; previous: That can''t be for anyone on this boat.'
+    - rid: 4388005963826462748
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_stranger_asks; previous: The man in the grey coat says nothing, but he shifts on his bench and glances your way.'
+    - rid: 4388005963826462749
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: stranger; scene: ferry_stranger_asks; previous: He gets up, steps over a coil of wet rope, and lowers himself onto the end of your bench.'
+    - rid: 4388005963826462750
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: stranger; scene: ferry_stranger_asks; previous: Cold night to be stuck out here. Do you know her at all, the young lady with the case?'
+    - rid: 4388005963826462751
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_stranger_asks; previous: I only wonder where she''s come from so late. She looks like she''s had a long evening.'
+    - rid: 4388005963826462752
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_stranger_asks; previous: A matchbook pokes from his breast pocket, printed in gold with the words Lakeside Hotel.'
+    - rid: 4388005963826462753
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: "speaker: narrator; scene: ferry_stranger_asks; previous: Your eyes go from his gold letters to the green tag on her zip: OFFICE \u2013 LAKESIDE HOTEL."
+    - rid: 4388005963826462754
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: stranger; scene: ferry_stranger_asks; previous: All the while he talks, his eyes never go to the black water, only to her suitcase.'
+    - rid: 4388005963826462755
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_stranger_asks; previous: You came aboard just after her, I think. Did she say anything to you on the dock?'
+    - rid: 4388005963826462756
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'choice; scene: ferry_stranger_asks; previous: He waits for your answer, smiling a little, as if it hardly matters to him at all.; max length: 40'
+    - rid: 4388005963826462757
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'choice; scene: ferry_stranger_asks; previous: He waits for your answer, smiling a little, as if it hardly matters to him at all.; max length: 40'
+    - rid: 4388005963826462758
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_suitcase_opens; previous: He waits for your answer, smiling a little, as if it hardly matters to him at all.'
+    - rid: 4388005963826462759
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_suitcase_opens; previous: You shake your head, and he nods as if that were answer enough.'
+    - rid: 4388005963826462760
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_suitcase_opens; previous: A slow swell lifts the ferry, and something heavy slides inside her suitcase.'
+    - rid: 4388005963826462761
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_suitcase_opens; previous: It knocks against the side with a dull sound, like a metal box.'
+    - rid: 4388005963826462762
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_suitcase_opens; previous: She takes the case in both hands to drag it upright, and the old catch springs open.'
+    - rid: 4388005963826462763
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_suitcase_opens; previous: For a moment you see a white hotel towel, and under it the grey corner of a metal box.'
+    - rid: 4388005963826462764
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: passenger; scene: ferry_suitcase_opens; previous: She presses the lid down hard, and her eyes find yours across the deck.'
+    - rid: 4388005963826462765
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_suitcase_opens; previous: It''s only my things. The catch is old, that''s all.'
+    - rid: 4388005963826462766
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_suitcase_opens; previous: The bench creaks as your neighbour rises to his feet, buttoning his coat with careful fingers.'
+    - rid: 4388005963826462767
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'choice; scene: ferry_suitcase_opens; previous: The lid lifts again under her fingers, and she cannot hold both corners at once.; max length: 40'
+    - rid: 4388005963826462768
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'choice; scene: ferry_suitcase_opens; previous: The lid lifts again under her fingers, and she cannot hold both corners at once.; max length: 40'
+    - rid: 4388005963826462769
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_turning_back; previous: The lid lifts again under her fingers, and she cannot hold both corners at once.'
+    - rid: 4388005963826462770
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_turning_back; previous: You kneel and press your palm flat on the far corner, and together you hold the lid shut.'
+    - rid: 4388005963826462771
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_turning_back; previous: The ferryman has not touched the engine cover. His hand still rests by a small red valve.'
+    - rid: 4388005963826462772
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: ferryman; scene: ferry_turning_back; previous: You ask him, quietly, whether the engine was ever broken.'
+    - rid: 4388005963826462773
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_turning_back; previous: No. I shut the valve myself. Would you like to go back, miss?'
+    - rid: 4388005963826462774
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_turning_back; previous: She looks down at the case, then back into the dark where the hotel shore lies, and she nods.'
+    - rid: 4388005963826462775
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: ferryman; scene: ferry_turning_back; previous: Your neighbour stops halfway across the deck, then sits back down without a word.'
+    - rid: 4388005963826462776
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_turning_back; previous: Back it is. Nobody on this boat saw anything worth telling.'
+    - rid: 4388005963826462777
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_turning_back; previous: The red valve turns, the engine catches, and the bow swings slowly toward the hotel shore.'
+    - rid: 4388005963826462778
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_rules_kept; previous: By morning the cash box sits in the office safe again, and only the three of you know it left.'
+    - rid: 4388005963826462779
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: stranger; scene: ferry_rules_kept; previous: You nod toward the brass key hanging from her coat and tell him what its tag says.'
+    - rid: 4388005963826462780
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_rules_kept; previous: Thank you. That''s a great help.'
+    - rid: 4388005963826462781
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: stranger; scene: ferry_rules_kept; previous: Eyes on her case, never the water, he crosses and shows her the gold matchbook like a card.'
+    - rid: 4388005963826462782
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_rules_kept; previous: The owner would like it back tonight, miss. No police, if it''s all there.'
+    - rid: 4388005963826462783
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: ferryman; scene: ferry_rules_kept; previous: The ferryman sighs, and his hand moves the last inch onto the small red valve.'
+    - rid: 4388005963826462784
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_rules_kept; previous: I shut her off myself, so the radio could reach you first. I''d hoped that would be enough.'
+    - rid: 4388005963826462785
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_rules_kept; previous: The engine catches at once, and he swings the bow back toward the hotel lights.'
+    - rid: 4388005963826462786
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_rules_kept; previous: At the dock the man carries her suitcase up the hotel path, and she walks beside him to explain.'
+    - rid: 4388005963826462787
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_far_shore; previous: She never once looks back, and you are left alone on the wet dock.'
+    - rid: 4388005963826462788
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_far_shore; previous: You turn to the black water and say nothing, and behind you the catch clicks shut.'
+    - rid: 4388005963826462789
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: passenger; scene: ferry_far_shore; previous: Your neighbour stands a moment longer, then sits again and lays his gloves across his knee.'
+    - rid: 4388005963826462790
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_far_shore; previous: It''s already paid. Then what am I still carrying this for?'
+    - rid: 4388005963826462791
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: ferryman; scene: ferry_far_shore; previous: At last the ferryman gives the red valve a quarter turn and wipes his hand on his trousers.'
+    - rid: 4388005963826462792
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_far_shore; previous: Shut her off myself, out there. Thought somebody might hear that radio and want to go home.'
+    - rid: 4388005963826462793
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_far_shore; previous: The motor coughs into life, and soon a single lamp on a wooden post comes up out of the dark.'
+    - rid: 4388005963826462794
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_far_shore; previous: She hauls the suitcase ashore with both hands and walks into the dark without looking back.'
+    - rid: 4388005963826462795
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'speaker: narrator; scene: ferry_far_shore; previous: Coat buttoned to the chin, your neighbour steps onto the jetty and follows a few paces behind her.'

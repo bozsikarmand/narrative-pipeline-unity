@@ -1,7 +1,7 @@
 # Translation QA settings for Hungarian (tools/translation-qa). See its README.
 
 # Names that must stay unchanged (inflected forms are fine).
-names = ["Myrl", "Elena"]
+names = ["Myrl", "Lakeside"]
 
 # English term -> accepted Hungarian stems. A stem must start a word.
 [[glossary]]
@@ -51,11 +51,16 @@ target = ["révész"]
 source = "radio"
 target = ["rádió"]
 
+[[glossary]]
+source = "valve"
+target = ["szelep"]
+note = "the ferryman's hand on the valve is the clue that he stopped the engine"
+
 # How each speaker addresses the player: informal (tegezés) or formal (magázás).
 # Lookup order: key, speaker@scene, speaker, default.
 [register]
 default = "informal"
-speakers = { caller = "informal", ferryman = "formal" }
+speakers = { caller = "informal", ferryman = "formal", stranger = "formal" }
 scenes = { "caller@wrong_number" = "formal", "caller@do_it" = "formal" }
 # The request is asked in both forms, depending on whether the player pretended.
 keys = { the_request_011 = "formal", the_request_012 = "formal" }

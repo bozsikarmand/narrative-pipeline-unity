@@ -14,7 +14,8 @@ This covers:
   and the translation QA golden set in `localization/qa/`;
 - the story titles (`story.title.*`) in the UI catalogs.
 
-*Night Ferry* (`night_ferry.ink`) was written by the story generator in `tools/story-gen` with a language model;
+*Night Ferry* (`night_ferry.ink`) was written by the story generator in `tools/story-gen` with a language model
+(four lines edited afterwards by the AI assistant);
 the licence applies to it as far as it is subject to copyright.
 
 The code, the other UI strings and everything else in this repository are under the MIT licence in [LICENSE](LICENSE).
