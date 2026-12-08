@@ -214,7 +214,8 @@ Every step ends with green CI and a commit. ✋ marks the author's own work (wri
    deterministic checks on every `.po`; reports in the artifacts.
 6. ✅ With the final story and its translation: the register (with per-key overrides) and glossary in
    `localization/qa/hu.toml`; the golden set (195 correct lines of both stories, 43 labelled broken variants, rebuilt and checked
-   in CI); a `qwen3:8b` run and the measured table in the README. A larger model is still to be measured.
+   in CI); a `qwen3:8b` run and the measured table in the README. Larger models are not measured: the set and the per-line
+   `--json` report are ready for a comparison run.
 
 ### 9. Builds and demo
 1. ✅ `DemoBuild` (editor): builds the Addressables content first (the Localization string tables live there) instead
@@ -278,5 +279,7 @@ Design and alternatives: [ADR 0010](adr/0010-story-generator-gated-by-the-pipeli
 - Exchange format: decided PO as primary (Poedit-friendly), XLIFF secondary, 2026-12-08.
 - WebGL demo location: decided narrative.armands.dev (2026-12-07), like the other demos on armands.dev subdomains.
 - Render pipeline: decided Built-in (simpler, smaller WebGL) over URP, 2026-12-08.
-- Story generator (step 11): default model or service. Decided: inklecate compiles generated stories outside Unity.
+- Story generator (step 11): model or service. Decided 2026-12-08: no fixed choice, `--model` is always given;
+  Claude (`claude-opus-5-5`) wrote the demo story and is the `--fallback-llm` for Groq's daily limit, while
+  `openai/gpt-oss-120b` on Groq is the free option for drafts. Decided: inklecate compiles generated stories outside Unity.
   Decided: the generated story sits next to the demo story, chosen from a story menu.

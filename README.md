@@ -200,7 +200,8 @@ measured before *Night Ferry* joined the set, on its 112 *Sunday Caller* lines:
 informal lines of a whole scene as formal, and most of its mistranslation reports are correct, literal
 translations (`vödröt` for "bucket"). The deterministic checks are the reliable part. The model checks only report
 and never rewrite, so their output is a reading list for a human reviewer. `translation-qa eval --json` lists every
-missed problem and false alarm per line, so a larger model can be compared on the same set.
+missed problem and false alarm per line. Larger models have not been measured yet; the same set and report allow a
+direct comparison.
 
 ## Own work and third-party parts
 
