@@ -55,8 +55,8 @@ __pycache__/
 # Local working files: backups, compiled PO and plain-text scripts for reading
 *.bck
 *.bck.meta
-/localization/*.mo
-/localization/*_script.txt
+/localization/**/*.mo
+/localization/**/*_script.txt
 
 # Tools downloaded by the CI scripts (inklecate)
 /.cache/

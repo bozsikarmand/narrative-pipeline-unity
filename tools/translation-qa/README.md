@@ -10,7 +10,7 @@ No runtime dependencies: Python 3.11+ standard library only.
 
 ```bash
 cd tools/translation-qa
-uv run translation-qa check ../../localization/hu.po --config ../../localization/qa/hu.toml \
+uv run translation-qa check ../../localization/story/hu.po --config ../../localization/qa/hu.toml \
     --json ../../artifacts/qa/hu.json --markdown ../../artifacts/qa/hu.md
 ```
 

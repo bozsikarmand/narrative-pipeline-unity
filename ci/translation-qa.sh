@@ -9,10 +9,11 @@ uv run --locked pytest -q
 
 status=0
 mkdir -p "$root/artifacts/qa"
-for po in "$root"/localization/*.po "$root"/localization/ui/*.po; do
+# One catalog per story (localization/<story>/<lang>.po) and the UI catalog (localization/ui/<lang>.po).
+for po in "$root"/localization/*/*.po; do
   [ -e "$po" ] || continue
   lang="$(basename "$po" .po)"
-  name="$( [ "$(basename "$(dirname "$po")")" = ui ] && echo "ui-$lang" || echo "$lang" )"
+  name="$(basename "$(dirname "$po")")-$lang"
   config="$root/localization/qa/$lang.toml"
   args=()
   [ -e "$config" ] && args+=(--config "$config")

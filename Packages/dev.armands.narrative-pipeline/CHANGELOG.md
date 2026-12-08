@@ -12,6 +12,8 @@
 - Story menu: `StoryOption`, `DialoguePresenter.SetStories`, a menu in the dialogue box when there are two or more
   stories, *Choose another story* on the end screen; story titles from the global `# title:` tag exported as
   `story.title.<id>` UI strings; `DialogueRunner.StartAutomatically`.
+- One PO catalog per story (`localization/<story>/<story>.pot` and `<lang>.po`), all filling one String Table
+  collection; `InkStoryCompiler.StoryOfFiles` maps `INCLUDE`d files to their story; `-singleCatalog` keeps one catalog.
 - Fix: the settings menu's rows link only to each other, so the arrow keys cannot reach the dialogue buttons behind it.
 - Fix: after a language change in the settings menu, the dialogue box's first button gets the focus back when the
   menu closes (the redraw had destroyed the focused button, and the keyboard had nothing to act on).

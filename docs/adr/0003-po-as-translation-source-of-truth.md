@@ -50,3 +50,10 @@ and are never edited by hand.
   intent: the translator has to clear the mark.
 - The String Table assets are still committed, because the player build reads them; they are build products that
   happen to live in `Assets/`.
+
+## Update (2026-12-08): one catalog per story
+
+With a second story in the demo, one `dialogue.pot` mixed a reviewed translation with an unreviewed draft. Export now
+writes one catalog per story (`localization/<story>/<story>.pot` and its `<lang>.po` files); Import still fills the one
+`Dialogue` String Table collection from all of them, so the runtime is unchanged. Each story can be translated,
+reviewed and kept out of or put into the QA golden set on its own. `-singleCatalog` keeps the old layout.

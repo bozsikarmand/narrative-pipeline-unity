@@ -63,7 +63,7 @@ narrative-pipeline-unity/
 │  ├─ golden/              deliberately broken translations + labels (JSONL)
 │  ├─ glossary.yaml
 │  └─ tests/
-├─ localization/           PO files (dialogue.pot, hu.po, ui/): the source of truth for translation
+├─ localization/           PO files (story/, night_ferry/, ui/): the source of truth for translation
 ├─ .github/workflows/
 │  ├─ test.yml             GameCI unity-test-runner (EditMode + PlayMode), report artifact
 │  ├─ build.yml            GameCI unity-builder: Win64, Linux64, WebGL

@@ -9,7 +9,7 @@ The demo stories and their translations are licensed under the
 This covers:
 
 - the story sources in `Assets/Demo/Story/` (`*.ink`) and the files compiled from them (`*.json`);
-- the dialogue catalogs in `localization/` (`dialogue.pot` and the `<lang>.po` translations);
+- the dialogue catalogs in `localization/<story>/` (`<story>.pot` and the `<lang>.po` translations);
 - the files that carry the same text: the demo's `Dialogue` String Tables in `Assets/Demo/Localization/Tables/`
   and the translation QA golden set in `localization/qa/`;
 - the story titles (`story.title.*`) in the UI catalogs.

@@ -35,13 +35,14 @@ At runtime `DialogueSession` exposes each line's `Key`, `Speaker`, `Scene` (key 
 ## Localization (PO round-trip)
 
 ```
-.ink (keyed) ──Export──▶ localization/dialogue.pot ──merge──▶ localization/<lang>.po ──(translate, e.g. Poedit)
-                                                                       │
-Unity String Table Collection "Dialogue" ◀──────────Import─────────────┘   (source locale filled from the .ink)
+.ink (keyed) ──Export──▶ localization/<story>/<story>.pot ──merge──▶ localization/<story>/<lang>.po ──(translate, e.g. Poedit)
+                                                                                            │
+Unity String Table Collection "Dialogue" ◀──────────Import──────────────────────────────────┘   (source locale filled from the .ink)
 ```
 
 - **Export** (*Tools → Narrative Pipeline → Export Strings*, or `-executeMethod NarrativePipeline.Editor.LocalizationCommands.ExportFromCommandLine`):
-  writes the `.pot` (msgctxt = line key; `#.` comments: choice, speaker, scene, previous line, `#maxlen:`;
+  writes one `.pot` per story (a master `.ink` with its `INCLUDE`s; `-singleCatalog` for one `dialogue.pot`), all
+  feeding one String Table collection (msgctxt = line key; `#.` comments: choice, speaker, scene, previous line, `#maxlen:`;
   `#:` source file and line) and merges it into every `<lang>.po` like `msgmerge`. A changed source text keeps
   the old translation but marks it `fuzzy` with the previous source text (`#| msgid`); removed keys become obsolete (`#~`).
   With `-check` nothing is written and the exit code is 1 if the files are out of date (for CI).

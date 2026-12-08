@@ -9,7 +9,7 @@ namespace NarrativePipeline.Editor
     /// <summary>Compiles .ink stories straight from source (with their INCLUDEs), independent of import settings.</summary>
     public static class InkStoryCompiler
     {
-        static readonly Regex IncludeRegex = new Regex(@"^\s*INCLUDE\s+(.+?)\s*$", RegexOptions.Multiline | RegexOptions.Compiled);
+        internal static readonly Regex IncludeRegex = new Regex(@"^\s*INCLUDE\s+(.+?)\s*$", RegexOptions.Multiline | RegexOptions.Compiled);
 
         public sealed class Result
         {
@@ -33,6 +33,30 @@ namespace NarrativePipeline.Editor
             return files.Where(f => !included.Contains(f))
                 .Select(f => (f.StartsWith(cwd, StringComparison.Ordinal) ? f.Substring(cwd.Length) : f).Replace('\\', '/'))
                 .ToList();
+        }
+
+        /// <summary>
+        /// The story each .ink file under <paramref name="root"/> belongs to: the master file's name without extension,
+        /// for the master itself and every file it INCLUDEs (directly or not). Keys are full paths.
+        /// </summary>
+        public static Dictionary<string, string> StoryOfFiles(string root)
+        {
+            var story = new Dictionary<string, string>(StringComparer.Ordinal);
+            foreach (var master in FindMasterFiles(root))
+            {
+                string name = System.IO.Path.GetFileNameWithoutExtension(master);
+                var stack = new Stack<string>();
+                stack.Push(System.IO.Path.GetFullPath(master));
+                while (stack.Count > 0)
+                {
+                    string f = stack.Pop();
+                    if (story.ContainsKey(f) || !File.Exists(f)) continue;
+                    story[f] = name;
+                    foreach (Match m in IncludeRegex.Matches(File.ReadAllText(f)))
+                        stack.Push(System.IO.Path.GetFullPath(System.IO.Path.Combine(System.IO.Path.GetDirectoryName(f), m.Groups[1].Value)));
+                }
+            }
+            return story;
         }
 
         public static Result Compile(string path)

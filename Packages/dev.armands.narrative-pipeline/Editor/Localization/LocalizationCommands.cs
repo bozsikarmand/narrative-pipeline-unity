@@ -21,6 +21,13 @@ namespace NarrativePipeline.Editor
 
         public string TemplatePath => Path.Combine(PoDirectory, Collection.ToLowerInvariant() + ".pot").Replace('\\', '/');
 
+        /// <summary>
+        /// One catalog per story (<c>&lt;poDir&gt;/&lt;story&gt;/&lt;story&gt;.pot</c> and its <c>.po</c> files), so each
+        /// story is translated, reviewed and diffed on its own; all of them still fill the one String Table collection.
+        /// False (<c>-singleCatalog</c>): every story in <c>&lt;poDir&gt;/&lt;collection&gt;.pot</c>.
+        /// </summary>
+        public bool CatalogPerStory = true;
+
         /// <summary>Collection for menu texts and speaker names; empty to skip the UI catalog.</summary>
         public string UiCollection = "UI";
         public string UiPoDirectory => Path.Combine(PoDirectory, UiCollection.ToLowerInvariant()).Replace('\\', '/');
@@ -35,6 +42,7 @@ namespace NarrativePipeline.Editor
             o.Collection = Arg(a, "-collection") ?? o.Collection;
             o.TablesDirectory = Arg(a, "-tablesDir") ?? o.TablesDirectory;
             o.SourceLocale = Arg(a, "-sourceLocale") ?? o.SourceLocale;
+            if (a.Contains("-singleCatalog")) o.CatalogPerStory = false;
             return o;
         }
 
@@ -78,13 +86,26 @@ namespace NarrativePipeline.Editor
             public List<SourceString> Strings;
         }
 
-        /// <summary>The story catalog, and the UI catalog (menu texts, speaker names) unless disabled.</summary>
+        /// <summary>
+        /// The story catalogs (one per story, or one for all with <see cref="LocalizationOptions.CatalogPerStory"/> off),
+        /// and the UI catalog (menu texts, speaker names) unless disabled.
+        /// </summary>
         public static List<Catalog> Catalogs(LocalizationOptions o, List<SourceString> storyStrings, List<SourceString> titles = null)
         {
-            var list = new List<Catalog>
+            var list = new List<Catalog>();
+            if (o.CatalogPerStory)
             {
-                new Catalog { Collection = o.Collection, TemplatePath = o.TemplatePath, PoDirectory = o.PoDirectory, Strings = storyStrings },
-            };
+                var storyOf = InkStoryCompiler.StoryOfFiles(o.InkRoot);
+                string StoryOf(SourceString s) =>
+                    storyOf.TryGetValue(Path.GetFullPath(s.SourceFile), out var name) ? name : Path.GetFileNameWithoutExtension(s.SourceFile);
+                foreach (var group in storyStrings.GroupBy(StoryOf).OrderBy(g => g.Key, StringComparer.Ordinal))
+                {
+                    string dir = Path.Combine(o.PoDirectory, group.Key).Replace('\\', '/');
+                    list.Add(new Catalog { Collection = o.Collection, TemplatePath = $"{dir}/{group.Key}.pot", PoDirectory = dir, Strings = group.ToList() });
+                }
+            }
+            else
+                list.Add(new Catalog { Collection = o.Collection, TemplatePath = o.TemplatePath, PoDirectory = o.PoDirectory, Strings = storyStrings });
             if (!string.IsNullOrEmpty(o.UiCollection))
                 list.Add(new Catalog { Collection = o.UiCollection, TemplatePath = o.UiTemplatePath, PoDirectory = o.UiPoDirectory, Strings = UiStringCatalog.Build(storyStrings, titles) });
             return list;
@@ -166,20 +187,22 @@ namespace NarrativePipeline.Editor
 
             LocalizationProject.EnsureSettings(o.TablesDirectory);
             var sourceLocale = LocalizationProject.EnsureLocale(o.SourceLocale, o.TablesDirectory + "/Locales");
-            foreach (var c in Catalogs(o, extract.Strings, extract.Titles))
+            // Several story catalogs can fill one collection: its source table takes all their strings at once, since
+            // ApplySource removes every key it is not given.
+            foreach (var group in Catalogs(o, extract.Strings, extract.Titles).GroupBy(c => c.Collection))
             {
-                var collection = LocalizationProject.EnsureCollection(c.Collection, o.TablesDirectory + "/Tables");
+                var collection = LocalizationProject.EnsureCollection(group.Key, o.TablesDirectory + "/Tables");
                 var sourceTable = LocalizationProject.EnsureTable(collection, sourceLocale);
-                r.Lines.Add($"{c.Collection}/{o.SourceLocale} (source): {StringTableSync.ApplySource(c.Strings, sourceTable)}");
-                if (!Directory.Exists(c.PoDirectory)) continue;
-                foreach (var poPath in Directory.GetFiles(c.PoDirectory, "*.po").OrderBy(p => p, StringComparer.Ordinal))
+                r.Lines.Add($"{group.Key}/{o.SourceLocale} (source): {StringTableSync.ApplySource(group.SelectMany(c => c.Strings).ToList(), sourceTable)}");
+                foreach (var c in group)
+                foreach (var poPath in Directory.Exists(c.PoDirectory) ? Directory.GetFiles(c.PoDirectory, "*.po").OrderBy(p => p, StringComparer.Ordinal).ToArray() : Array.Empty<string>())
                 {
                     string lang = Path.GetFileNameWithoutExtension(poPath);
                     if (lang == o.SourceLocale) continue;
                     var locale = LocalizationProject.EnsureLocale(lang, o.TablesDirectory + "/Locales");
                     var table = LocalizationProject.EnsureTable(collection, locale);
                     var report = StringTableSync.ApplyTranslations(PoDocument.Parse(File.ReadAllText(poPath)), table);
-                    r.Lines.Add($"{c.Collection}/{lang}: {report}");
+                    r.Lines.Add($"{c.Collection}/{lang} from {poPath}: {report}");
                     foreach (var k in report.SkippedFuzzy) r.Lines.Add($"{poPath}: warning: '{k}' is fuzzy (source text changed); the source text is shown until it is reviewed.");
                     foreach (var k in report.Unknown) r.Lines.Add($"{poPath}: warning: '{k}' is not in the source; run Export to update the .po.");
                 }

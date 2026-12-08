@@ -106,7 +106,7 @@ freshness in CI.
 |---|---|---|---|
 | Source text, structure, speakers, limits | `Assets/Demo/Story/story.ink` (writer) | `story.json` (compiler) | `InkStoryCompiler -check` |
 | Line keys | written once into `story.ink` (tagger) | — | `InkLineTagger -check` |
-| Translation templates | — | `localization/dialogue.pot`, `ui/ui.pot` (export) | `Export -check` |
+| Translation templates | — | `localization/<story>/<story>.pot`, `ui/ui.pot` (export) | `Export -check` |
 | Translations | `localization/<lang>.po` (translator) | String Tables (import) | `LocalizationChecks` |
 | UI strings (menu, speaker names) | `localization/ui/<lang>.po` | String Tables (import) | `LocalizationChecks` |
 | QA rules (register, glossary) | `localization/qa/<lang>.toml` | — | `translation-qa check` |

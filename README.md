@@ -49,8 +49,8 @@ flowchart TD
 flowchart LR
     ink["story.ink<br/>(author)"] --> keys["Line keys<br/>(id tags)"]
     keys --> compile["Compile<br/>story.json"]
-    keys --> pot["Export<br/>dialogue.pot, ui.pot"]
-    pot --> po["hu.po<br/>(translator, Poedit)"]
+    keys --> pot["Export<br/>one .pot per story, ui.pot"]
+    pot --> po["&lt;story&gt;/hu.po<br/>(translator, Poedit)"]
     po --> qa["translation-qa<br/>rules + optional LLM"]
     po --> import["Import<br/>String Tables"]
     import --> checks["Checks<br/>placeholders, length,<br/>TMP render"]
@@ -109,8 +109,8 @@ Translation QA, without Unity:
 
 ```bash
 cd tools/translation-qa
-uv run translation-qa check ../../localization/hu.po --config ../../localization/qa/hu.toml   # rules only
-uv run translation-qa check ../../localization/hu.po --llm ollama --model qwen3:8b             # plus model checks
+uv run translation-qa check ../../localization/story/hu.po --config ../../localization/qa/hu.toml   # rules only
+uv run translation-qa check ../../localization/story/hu.po --llm ollama --model qwen3:8b             # plus model checks
 ```
 
 ## Running tests locally
@@ -123,7 +123,7 @@ dependencies.
 ```bash
 cd tools/translation-qa
 uv run pytest                                                                         # QA tool tests
-uv run translation-qa check ../../localization/hu.po --config ../../localization/qa/hu.toml   # rule checks on the real PO
+uv run translation-qa check ../../localization/story/hu.po --config ../../localization/qa/hu.toml   # rule checks on the real PO
 ```
 
 ### With Unity
@@ -167,7 +167,7 @@ login or `CLOUDFLARE_API_TOKEN`.
 The checks are measured with `translation-qa eval` on a golden set (`localization/qa/hu.golden.jsonl`, built by
 `make_golden.py`): all 112 lines of *The Sunday Caller*'s Hungarian translation as correct items, plus 43 deliberately broken variants,
 each labelled with the problem categories it should trigger. CI rebuilds the set, fails if it no longer matches
-`hu.po`, and measures the deterministic checks on it.
+`localization/story/hu.po`, and measures the deterministic checks on it.
 
 Deterministic checks (no model): every planted glossary, placeholder, untranslated and length problem is found,
 with no false alarms. One punctuation variant is missed by design: the check compares only the final `?`/`!`, and

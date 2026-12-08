@@ -40,7 +40,7 @@ namespace NarrativePipeline.Editor
             var export = LocalizationCommands.Export(o, checkOnly: true);
             foreach (var l in export.Lines.Where(l => l.Contains(": error:"))) report.Errors.Add(l);
 
-            // 3. Translations: every catalog (story, UI). Only story strings are render-checked in the dialogue box.
+            // 3. Translations: every catalog (each story, UI). Only story strings are render-checked in the dialogue box.
             var items = extract.Strings.Select(s => new RenderItem(o.SourceLocale, s.Key, s.Text, s.IsChoice)).ToList();
             report.Locales.Add(o.SourceLocale);
             foreach (var c in LocalizationCommands.Catalogs(o, extract.Strings, extract.Titles))
@@ -53,7 +53,7 @@ namespace NarrativePipeline.Editor
                     var po = PoDocument.Parse(File.ReadAllText(poPath));
                     if (!report.Locales.Contains(lang)) report.Locales.Add(lang);
                     foreach (var i in TranslationChecks.CheckCatalog(lang, c.Strings, po))
-                        (i.Severity == CheckSeverity.Error ? report.Errors : report.Warnings).Add($"{c.Collection}: {i}");
+                        (i.Severity == CheckSeverity.Error ? report.Errors : report.Warnings).Add($"{poPath.Replace('\\', '/')}: {i}");
                     if (!story) continue;
                     // What the player sees: the translation, or the source text where there is none.
                     foreach (var s in c.Strings)

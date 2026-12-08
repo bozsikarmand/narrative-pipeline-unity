@@ -49,15 +49,18 @@ Keys are never renumbered: rewriting a line keeps its key, so its translation is
 
 ## 4. Export for translation
 
-*Export Strings* writes two catalogs and merges them into the `.po` files:
+*Export Strings* writes one catalog per story and one for the UI, and merges them into the `.po` files:
 
 | Catalog | Template | Translation | Contents |
 |---|---|---|---|
-| Dialogue | `localization/dialogue.pot` | `localization/<lang>.po` | every line and choice |
+| Story (one per master `.ink`) | `localization/<story>/<story>.pot` | `localization/<story>/<lang>.po` | every line and choice of that story, including its `INCLUDE`d files |
 | UI | `localization/ui/ui.pot` | `localization/ui/<lang>.po` | settings menu, story menu and titles, end screen, speaker names |
 
 A new language: `-executeMethod NarrativePipeline.Editor.LocalizationCommands.AddLanguageFromCommandLine -lang <code>`.
-This creates the locale, its String Tables and both empty `.po` files.
+This creates the locale, its String Tables and an empty `.po` file for every catalog.
+
+Each story is translated, reviewed and diffed on its own file; all of them still fill the one `Dialogue` String Table
+collection, so the game does not change. `-singleCatalog` puts every story in `localization/dialogue.pot` instead.
 
 ## 5. Translate
 
