@@ -10,6 +10,11 @@ dependencies = []
 [project.scripts]
 story-gen = "story_gen.cli:main"
 
+[project.optional-dependencies]
+anthropic = [
+    "anthropic>=2.18.0",
+]
+
 [dependency-groups]
 dev = ["pytest>=8"]
 

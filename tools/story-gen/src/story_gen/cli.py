@@ -10,18 +10,30 @@ from pathlib import Path
 from .brief import BriefError, load_brief
 from .compile import compile_ink, find_inklecate
 from .generate import GenerationError, generate, make_bible, make_outline
-from .llm import LlmError, OpenAICompatibleClient
+from .llm import FallbackClient, LlmError, OpenAICompatibleClient
 from .outline import parse_outline
 
 
-def _client(args, reasoning_effort: str | None = None, max_tokens: int | None = None) -> OpenAICompatibleClient:
+def _one_client(llm: str, model: str, args, options: dict):
+    cache = None if args.no_cache else args.cache
+    if llm == "anthropic":
+        from .anthropic_client import AnthropicClient
+        return AnthropicClient(model, cache, **options)
+    if args.base_url and llm == args.llm:
+        import os
+        return OpenAICompatibleClient(args.base_url, model, os.environ.get(args.api_key_env, ""), cache, **options)
+    return OpenAICompatibleClient.from_preset(llm, model, cache, **options)
+
+
+def _client(args, reasoning_effort: str | None = None, max_tokens: int | None = None):
     options = dict(timeout=args.timeout, temperature=args.temperature, seed=args.seed,
                    reasoning_effort=reasoning_effort or args.reasoning_effort, max_tokens=max_tokens)
-    cache = None if args.no_cache else args.cache
-    if args.base_url:
-        import os
-        return OpenAICompatibleClient(args.base_url, args.model, os.environ.get(args.api_key_env, ""), cache, **options)
-    return OpenAICompatibleClient.from_preset(args.llm, args.model, cache, **options)
+    client = _one_client(args.llm, args.model, args, options)
+    if not args.fallback_llm:
+        return client
+    from .anthropic_client import DEFAULT_MODEL
+    model = args.fallback_model or (DEFAULT_MODEL if args.fallback_llm == "anthropic" else args.model)
+    return FallbackClient(client, _one_client(args.fallback_llm, model, args, options), args.model, model)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -33,7 +45,12 @@ def main(argv: list[str] | None = None) -> int:
         s = sub.add_parser(name, help=help_text)
         s.add_argument("brief", help="brief file (TOML)")
         s.add_argument("-o", "--out", required=True, help="output file")
-        s.add_argument("--llm", default="ollama", help="server preset: ollama or groq (default: ollama)")
+        s.add_argument("--llm", default="ollama",
+                       help="server preset: ollama, groq or anthropic (Claude; needs --extra anthropic and "
+                            "ANTHROPIC_API_KEY) (default: ollama)")
+        s.add_argument("--fallback-llm", help="preset to continue with when the first one reports a limit "
+                                              "(e.g. Groq's daily limit), e.g. anthropic")
+        s.add_argument("--fallback-model", help="model for --fallback-llm (default for anthropic: claude-opus-5-5)")
         s.add_argument("--base-url", help="any OpenAI-compatible server instead of a preset")
         s.add_argument("--api-key-env", default="OPENAI_API_KEY", help="environment variable with the key for --base-url")
         s.add_argument("--model", required=True)

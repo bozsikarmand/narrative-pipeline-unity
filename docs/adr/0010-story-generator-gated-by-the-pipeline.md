@@ -101,3 +101,13 @@ Considered and not chosen: passing the whole story so far to every scene (more t
 does not give the model a truth to aim at); a final whole-story review pass (finds contradictions after the fact,
 when the bible prevents most of them). Without a `secret` the outline prompt is unchanged (a test checks it), so a
 brief without one plans as before.
+
+## A second model behind the same interface (2026-12-08)
+
+Groq's free tier allows about one full run a day, and a run that hits the limit halfway leaves a story half written.
+`--llm anthropic` adds Claude through the official Anthropic SDK (an optional dependency, paid per token), and
+`--fallback-llm` continues a run on it once the first server reports its limit. Every step, check and the cache stay
+the same; only the client differs. The provenance header names every model that wrote part of the story.
+
+Considered and not chosen: driving the Claude Code CLI with a Pro or Max subscription. Its sign-in is meant for
+ordinary use of Claude Code, and a tool in a public repository has to run on the user's own API key anyway.

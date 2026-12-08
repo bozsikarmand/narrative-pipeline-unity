@@ -34,6 +34,43 @@ class LlmError(RuntimeError):
     pass
 
 
+class LimitReached(LlmError):
+    """The server asks to wait longer than we will: usually a daily limit. A fallback client may take over."""
+
+
+class FallbackClient:
+    """Asks ``primary`` until it reports a limit, then ``fallback`` for the rest of the run.
+
+    Answers the primary already gave come from its cache on a later run; the fallback picks up where the limit was hit.
+    ``describe`` names both models only when the fallback answered, so the provenance header says who wrote what.
+    """
+
+    def __init__(self, primary: ChatClient, fallback: ChatClient, primary_name: str, fallback_name: str):
+        self.primary, self.fallback = primary, fallback
+        self.primary_name, self.fallback_name = primary_name, fallback_name
+        self.switched = False
+
+    def complete(self, messages: list[dict[str, str]]) -> str:
+        if not self.switched:
+            try:
+                return self.primary.complete(messages)
+            except LimitReached as e:
+                print(f"story-gen: {e}; continuing with {self.fallback_name}", file=sys.stderr)
+                self.switched = True
+        return self.fallback.complete(messages)
+
+    def describe(self) -> str:
+        if not self.switched:
+            return describe(self.primary, self.primary_name)
+        return (f"{describe(self.primary, self.primary_name)}, and after its limit was reached "
+                f"{describe(self.fallback, self.fallback_name)}")
+
+
+def describe(client: ChatClient, model: str) -> str:
+    """The model(s) behind a client, for the provenance header."""
+    return client.describe() if hasattr(client, "describe") else model
+
+
 class OpenAICompatibleClient:
     def __init__(self, base_url: str, model: str, api_key: str = "", cache_dir: str | Path | None = None,
                  timeout: float = 300.0, retries: int = 3, reasoning_effort: str | None = None,
@@ -122,7 +159,7 @@ class OpenAICompatibleClient:
                     wait = float(e.headers.get("retry-after") or 2 ** (attempt + 1))
                     if wait > self.max_wait:
                         # A daily limit asks for a wait of minutes or hours: say so instead of sleeping silently.
-                        raise LlmError(f"HTTP {e.code} from {self.base_url}: the server asks to wait {wait:.0f} s, "
+                        raise LimitReached(f"HTTP {e.code} from {self.base_url}: the server asks to wait {wait:.0f} s, "
                                        f"more than {self.max_wait:.0f} s; try again later") from e
                     print(f"story-gen: HTTP {e.code}, waiting {wait:.0f} s before asking again", file=sys.stderr)
                     time.sleep(wait)

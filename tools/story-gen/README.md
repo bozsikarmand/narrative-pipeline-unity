@@ -73,7 +73,22 @@ uv run story-gen compile story.ink -o story.json                                
 set -a; . ~/.config/story-gen/groq.env; set +a
 uv run story-gen write briefs/sample.toml -o story.ink --llm groq --model openai/gpt-oss-120b \
     --reasoning-effort low --review-reasoning-effort high
+
+# Claude through the Anthropic API (paid; the SDK is an optional extra). Same pattern: a line ANTHROPIC_API_KEY=...
+set -a; . ~/.config/story-gen/anthropic.env; set +a
+uv run --extra anthropic story-gen write briefs/sample.toml -o story.ink --llm anthropic --model claude-opus-5-5 \
+    --reasoning-effort medium
+
+# Groq first; when it reports its daily limit, Claude writes the rest of the run
+uv run --extra anthropic story-gen write briefs/sample.toml -o story.ink --llm groq --model openai/gpt-oss-120b \
+    --reasoning-effort low --review-reasoning-effort high --fallback-llm anthropic
 ```
+
+With `--fallback-llm`, a limit that asks for a longer wait than the client allows (Groq's daily limit) hands the rest
+of the run to the fallback (default model for `anthropic`: `claude-opus-5-5`). The header then names both models, so
+it stays clear which model wrote the story. On Claude, `--reasoning-effort` sets the API's effort (`none` becomes `low`),
+the temperature and seed are not sent (current models take neither), and a refusal falls back server-side; a refusal
+of the whole chain stops the step instead of becoming a line of the story.
 
 The model client is the one in `translation-qa`, plus `--temperature` (default 0.7) and `--seed` (default 1).
 Answers are cached on disk (`--cache`, default `~/.cache/story-gen`), so the same brief, model and settings give the

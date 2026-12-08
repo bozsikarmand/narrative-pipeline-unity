@@ -795,3 +795,72 @@ def test_the_reviewer_checks_an_ending_against_its_meaning_only_in_ending_scenes
          "show the guard naming you")]
     assert parse_review(reply, "gate", scene, review_kinds(outline.bible)) == []
     assert "three kinds" in review_prompt(SECRET_BRIEF, "gate", scene, [], outline.bible)
+
+
+from types import SimpleNamespace
+
+from story_gen.anthropic_client import AnthropicClient
+from story_gen.llm import FallbackClient, LimitReached, LlmError
+
+
+class LimitedClient(FakeClient):
+    """Answers a few times, then reports a daily limit."""
+
+    def __init__(self, *replies, limit_after=0):
+        super().__init__(*replies)
+        self.limit_after = limit_after
+
+    def complete(self, messages):
+        if len(self.requests) >= self.limit_after:
+            raise LimitReached("HTTP 429: the server asks to wait 900 s")
+        return super().complete(messages)
+
+
+class FakeSdk:
+    """Stands in for anthropic.Anthropic(): records the request, answers with a scripted response."""
+
+    def __init__(self, text="Hello.", stop_reason="end_turn", model="claude-opus-5-5"):
+        self.calls = []
+        response = SimpleNamespace(content=[SimpleNamespace(type="thinking", thinking=""),
+                                            SimpleNamespace(type="text", text=text)],
+                                   stop_reason=stop_reason, stop_details=None, model=model)
+        self.beta = SimpleNamespace(messages=SimpleNamespace(create=lambda **kw: self.calls.append(kw) or response))
+
+
+def test_the_fallback_takes_over_when_the_first_client_reaches_its_limit():
+    primary, fallback = LimitedClient("one", limit_after=1), FakeClient("two", "three")
+    client = FallbackClient(primary, fallback, "groq-model", "claude-model")
+    assert client.describe() == "groq-model"
+    assert [client.complete([]) for _ in range(3)] == ["one", "two", "three"]
+    assert len(primary.requests) == 1  # once switched, the first client is not asked again
+    assert client.describe() == "groq-model, and after its limit was reached claude-model"
+
+
+def test_the_anthropic_client_sends_system_effort_and_fallbacks_and_caches(tmp_path):
+    sdk = FakeSdk("A line.")
+    client = AnthropicClient("claude-opus-5-5", tmp_path, reasoning_effort="none", max_tokens=6000, sdk_client=sdk)
+    messages = [{"role": "system", "content": "Be brief."}, {"role": "user", "content": "Write."}]
+    assert client.complete(messages) == "A line."
+    call = sdk.calls[0]
+    assert call["system"] == "Be brief." and call["messages"] == [{"role": "user", "content": "Write."}]
+    assert call["output_config"] == {"effort": "low"} and call["fallbacks"] == "default"
+    assert call["max_tokens"] == 16000 and "temperature" not in call
+    again = AnthropicClient("claude-opus-5-5", tmp_path, reasoning_effort="none", max_tokens=6000, sdk_client=FakeSdk())
+    assert again.complete(messages) == "A line."  # from the cache, not the second fake
+
+
+def test_the_anthropic_client_never_returns_a_refusal_and_names_a_fallback_model():
+    with pytest.raises(LlmError, match="declined"):
+        AnthropicClient(sdk_client=FakeSdk("", stop_reason="refusal")).complete([{"role": "user", "content": "x"}])
+    client = AnthropicClient(sdk_client=FakeSdk("Fine.", model="claude-opus-4-8"))
+    client.complete([{"role": "user", "content": "x"}])
+    assert client.describe() == "claude-opus-5-5 (refusals answered by claude-opus-4-8)"
+
+
+def test_the_header_names_both_models_when_the_fallback_wrote_part_of_the_story():
+    writer = FallbackClient(LimitedClient(json.dumps(OUTLINE), limit_after=1),
+                            FakeClient(*[lines(("narrator", t)) for t in (
+                                "The gate is shut tight.", "The guard lets you in at last.",
+                                "The road is long and empty.", "The sun comes up over the hills.")]), "gpt", "claude")
+    run = generate(BRIEF, writer, "gpt", today=dt.date(2026, 12, 8))
+    assert "with model gpt, and after its limit was reached claude from brief" in run.ink
