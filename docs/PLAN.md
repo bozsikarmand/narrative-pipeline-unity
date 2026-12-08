@@ -260,12 +260,13 @@ Design and alternatives: [ADR 0010](adr/0010-story-generator-gated-by-the-pipeli
    on it when Groq reports its daily limit; the header names every model that wrote part of the story.
 6. ✅ Provenance header in the `.ink` (generator version, model, brief hash, date, reviewer); answer cache.
 7. ✅ Tests with a fake model client, as in `translation-qa`; CI runs them without a model (`ci/story-gen.sh`).
-8. End to end: brief → story → tagger → export → Hungarian translation (✋) → checks → WebGL build.
+8. ✅ End to end: brief → story → tagger → export → Hungarian translation (✋) → checks → WebGL build.
    So far: *Night Ferry* (`claude-opus-5-5`, from `briefs/night-ferry.toml` with a story bible, `--knot-prefix ferry`;
    the first version, by `openai/gpt-oss-120b` without a bible, did not add up) is the demo's second story, next to
    *The Sunday Caller*, chosen from a story menu; keyed, exported, compiled with inklecate, checked and played through, and
    built for WebGL. Hungarian translation: drafted by the AI assistant, reviewed by the author, in the golden set.
-   README: what is generated, what is the author's, and the measured cost and time of a run.
+   README: what is generated, what is the author's, and the measured cost and time of a run (story-gen README,
+   *Measured runs*: about 5 minutes, about 30 requests, USD 1.04 on Claude).
 
 ## Open decisions
 - Package id: decided `dev.armands.narrative-pipeline` (from the domain), 2026-12-08.

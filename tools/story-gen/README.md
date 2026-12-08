@@ -96,6 +96,18 @@ same story again without new requests. At the end of a run, story-gen prints the
 requests and tokens it sent (answers from the cache are free and not counted), so a run's cost can be measured. Exit code 1 when a step fails after its last round or the story does not
 compile, 2 on bad input.
 
+## Measured runs
+
+*Night Ferry* (`briefs/night-ferry.toml`, with a story bible; 9 scenes, 77 lines, 3 endings), 2026-12-08:
+
+| Model | Time | Requests | Cost |
+|---|---|---|---|
+| `claude-opus-5-5`, effort medium | about 5 min | about 30 | USD 1.04 for both Claude runs that day (Console total) |
+| `openai/gpt-oss-120b` on Groq, free tier | | | free; 200,000 tokens a day, about one run with a bible and the reviewer |
+
+The Claude figures come from the answer cache's timestamps and the Anthropic Console; runs since then print their own
+time, requests and tokens. The Groq run reached the daily limit, which is why `--fallback-llm` exists.
+
 ## Tests
 
 ```bash
