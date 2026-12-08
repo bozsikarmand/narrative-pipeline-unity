@@ -1,9 +1,9 @@
-"""Builds hu.golden.jsonl: every translated line of story/hu.po as a correct item, plus deliberately broken variants.
+"""Builds hu.golden.jsonl: every translated line of the story catalogs as a correct item, plus broken variants.
 
 Each variant changes one translation in one way and lists the categories it should trigger. The broken
-translations are written by hand below; the correct ones come from story/hu.po (The Sunday Caller, translated by
-the author), so the set follows the catalog. Night Ferry's catalog is a draft by the AI assistant that nobody has
-reviewed yet: it is not a reference, so it stays out of the set.
+translations are written by hand below; the correct ones come from the reviewed story catalogs, so the set follows
+them: The Sunday Caller (story/hu.po, translated by the author) and Night Ferry (night_ferry/hu.po, drafted by the AI
+assistant and reviewed by the author). A catalog that nobody has reviewed is not a reference and stays out.
 
     uv run --project tools/translation-qa python localization/qa/make_golden.py
 """
@@ -16,6 +16,7 @@ from pathlib import Path
 from translation_qa.po import read_po
 
 HERE = Path(__file__).parent
+REVIEWED = ["story", "night_ferry"]  # story catalogs whose translation a person has reviewed
 
 # key, variant tag, broken translation, labels
 VARIANTS: list[tuple[str, str, str, list[str]]] = [
@@ -86,7 +87,7 @@ def item(e, id_: str, translation: str, labels: list[str]) -> dict:
 
 
 def main() -> None:
-    entries = {e.key: e for e in read_po(HERE.parent / "story" / "hu.po").entries}
+    entries = {e.key: e for story in REVIEWED for e in read_po(HERE.parent / story / "hu.po").entries}
     # An untranslated entry is not a correct translation: the catalog may hold lines still waiting for one.
     translated = [e for e in entries.values() if e.translation]
     rows = [item(e, e.key, e.translation, []) for e in translated]

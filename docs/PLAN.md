@@ -213,7 +213,7 @@ Every step ends with green CI and a commit. ✋ marks the author's own work (wri
 5. ✅ CI on both hosts (`ci/translation-qa.sh`, no Unity licence needed): unit tests with a fake model client, then the
    deterministic checks on every `.po`; reports in the artifacts.
 6. ✅ With the final story and its translation: the register (with per-key overrides) and glossary in
-   `localization/qa/hu.toml`; the golden set (112 correct lines, 43 labelled broken variants, rebuilt and checked
+   `localization/qa/hu.toml`; the golden set (195 correct lines of both stories, 43 labelled broken variants, rebuilt and checked
    in CI); a `qwen3:8b` run and the measured table in the README. A larger model is still to be measured.
 
 ### 9. Builds and demo
@@ -264,7 +264,7 @@ Design and alternatives: [ADR 0010](adr/0010-story-generator-gated-by-the-pipeli
    So far: *Night Ferry* (`claude-opus-5-5`, from `briefs/night-ferry.toml` with a story bible, `--knot-prefix ferry`;
    the first version, by `openai/gpt-oss-120b` without a bible, did not add up) is the demo's second story, next to
    *The Sunday Caller*, chosen from a story menu; keyed, exported, compiled with inklecate, checked and played through, and
-   built for WebGL. Hungarian translation: a draft by the AI assistant (not reviewed, kept out of the golden set).
+   built for WebGL. Hungarian translation: drafted by the AI assistant, reviewed by the author, in the golden set.
    README: what is generated, what is the author's, and the measured cost and time of a run.
 
 ## Open decisions

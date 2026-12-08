@@ -165,15 +165,17 @@ login or `CLOUDFLARE_API_TOKEN`.
 ## AI translation QA: measurements
 
 The checks are measured with `translation-qa eval` on a golden set (`localization/qa/hu.golden.jsonl`, built by
-`make_golden.py`): all 112 lines of *The Sunday Caller*'s Hungarian translation as correct items, plus 43 deliberately broken variants,
-each labelled with the problem categories it should trigger. CI rebuilds the set, fails if it no longer matches
-`localization/story/hu.po`, and measures the deterministic checks on it.
+`make_golden.py`): all 195 lines of the two stories' reviewed Hungarian translations as correct items (112 of
+*The Sunday Caller*, 83 of *Night Ferry*), plus 43 deliberately broken variants, each labelled with the problem
+categories it should trigger. CI rebuilds the set, fails if it no longer matches the story catalogs, and measures the
+deterministic checks on it.
 
 Deterministic checks (no model): every planted glossary, placeholder, untranslated and length problem is found,
 with no false alarms. One punctuation variant is missed by design: the check compares only the final `?`/`!`, and
 `call_008` loses a question mark in the middle of the line.
 
-Model-assisted checks, `qwen3:8b` (Q4_K_M, Ollama, thinking off, temperature 0; 15 min on a Radeon RX 5500 XT):
+Model-assisted checks, `qwen3:8b` (Q4_K_M, Ollama, thinking off, temperature 0; 15 min on a Radeon RX 5500 XT),
+measured before *Night Ferry* joined the set, on its 112 *Sunday Caller* lines:
 
 | Category | Labelled | Found | False alarms | Precision | Recall |
 |---|---|---|---|---|---|
@@ -203,8 +205,8 @@ the brief and the date in its header ([ADR 0010](docs/adr/0010-story-generator-g
 demo's second story, *Night Ferry*, is such a generated story (`claude-opus-5-5` through the Anthropic API, from
 [briefs/night-ferry.toml](tools/story-gen/briefs/night-ferry.toml), a brief the AI assistant drafted and the author
 reviewed). Four lines were edited by hand afterwards by the assistant at the author's request; the header says so.
-Its Hungarian translation was written by the AI coding assistant at the author's request and passes the
-pipeline's checks; it is not part of the QA golden set, which holds only the author's translation.
+Its Hungarian translation was drafted by the AI coding assistant at the author's request and reviewed by the
+author; it passes the pipeline's checks and is part of the QA golden set.
 
 **Third-party parts**, each under its own licence:
 
