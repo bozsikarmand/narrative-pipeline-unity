@@ -54,7 +54,7 @@ def compile_ink(source: str, inklecate: str, name: str = "story.ink", timeout: f
         out = ink.with_suffix(".json")
         ink.write_text(source, encoding="utf-8")
         proc = subprocess.run([inklecate, "-o", str(out), str(ink)], cwd=tmp, capture_output=True, text=True,
-                              timeout=timeout)
+                              timeout=timeout, check=False)  # errors are parsed from the output
         errors, warnings = parse_output(proc.stdout + "\n" + proc.stderr)
         if proc.returncode != 0 and not errors:
             errors = [f"inklecate exited with {proc.returncode}: {(proc.stderr or proc.stdout).strip()[:500]}"]

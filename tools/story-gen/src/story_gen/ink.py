@@ -20,21 +20,22 @@ _LEADING = re.compile(r"^\s*[*+\-=~]")
 _SENTENCE_END = re.compile(r"[.!?…][\"”’')]?$")
 _WORDS = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)?")
 # Function words carry no content: two lines that share only these are not saying the same thing.
+# The word lists below are written as text and split, which reads better than long list literals (hence the noqa).
 _STOP = frozenset("""
 a an the and or but nor so yet of in on at to for with from by as into onto over under up down out off about than then
 is are was were be been being am do does did has have had will would can could shall should may might must
 it its it's this that these those there here what who whom which whose when where why how if not no
 i i'm i've i'll i'd me my mine you you're you've you'll you'd your yours he he's him his she she's her hers
 we we're we've us our ours they they're they've them their theirs one just very too all some any
-""".split())
+""".split())  # noqa: SIM905
 
 
 # A character's line that opens with one of these and has none of _SPEAKING reads as narration ("She grips the rail.").
-_THIRD_PERSON = frozenset("he she his her they their".split())
+_THIRD_PERSON = frozenset("he she his her they their".split())  # noqa: SIM905
 _SPEAKING = frozenset("""i i'm i've i'll i'd me my mine myself you you're you've you'll you'd your yours yourself
-we we're we've we'll us our ours let's""".split())
+we we're we've we'll us our ours let's""".split())  # noqa: SIM905
 # The narrator speaks to the player as "you": outside quoted speech it never says I or we.
-_FIRST_PERSON = frozenset("i i'm i've i'll i'd me my mine myself we we're we've we'll us our ours ourselves".split())
+_FIRST_PERSON = frozenset("i i'm i've i'll i'd me my mine myself we we're we've we'll us our ours ourselves".split())  # noqa: SIM905
 _QUOTED = re.compile(r"[\"“][^\"”]*[\"”]")
 # Lines shorter than this many words may share most of their words ("It's not for you." / "It's not the time.").
 _CLOSE_MIN_WORDS = 5

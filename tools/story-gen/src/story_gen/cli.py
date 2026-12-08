@@ -26,8 +26,8 @@ def _one_client(llm: str, model: str, args, options: dict):
 
 
 def _client(args, reasoning_effort: str | None = None, max_tokens: int | None = None):
-    options = dict(timeout=args.timeout, temperature=args.temperature, seed=args.seed,
-                   reasoning_effort=reasoning_effort or args.reasoning_effort, max_tokens=max_tokens)
+    options = {"timeout": args.timeout, "temperature": args.temperature, "seed": args.seed,
+               "reasoning_effort": reasoning_effort or args.reasoning_effort, "max_tokens": max_tokens}
     client = _one_client(args.llm, args.model, args, options)
     if not args.fallback_llm:
         return client

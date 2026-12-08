@@ -93,7 +93,7 @@ class OpenAICompatibleClient:
 
     @classmethod
     def from_preset(cls, preset: str, model: str, cache_dir: str | Path | None = None,
-                    **options) -> "OpenAICompatibleClient":
+                    **options) -> OpenAICompatibleClient:
         if preset not in PRESETS:
             raise ValueError(f"unknown preset {preset!r}; use one of {sorted(PRESETS)} or --base-url")
         p = PRESETS[preset]
@@ -176,8 +176,8 @@ class OpenAICompatibleClient:
 
 def extract_json(text: str) -> Any:
     """Parses the first JSON array or object in a model reply (ignores ``<think>`` blocks and code fences)."""
-    text = re.sub(r"<think>.*?</think>", "", text, flags=re.S)
-    fence = re.search(r"```(?:json)?\s*(.*?)```", text, re.S)
+    text = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL)
+    fence = re.search(r"```(?:json)?\s*(.*?)```", text, re.DOTALL)
     if fence:
         text = fence.group(1)
     starts = [i for i in (text.find("["), text.find("{")) if i >= 0]
