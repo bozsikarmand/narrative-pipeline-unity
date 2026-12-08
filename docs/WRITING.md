@@ -77,4 +77,5 @@ Entries marked *fuzzy* (needs review) are not imported until the translator clea
 3. *Run Playthrough Checks* plays every branch. It reports dead ends, loops with no way out and unreachable lines,
    then writes `artifacts/playthrough.md` and the screenshots.
 4. The tests do the same in CI, and `BootScenePlaythroughTests` plays every ending of the Boot scene with the
-   keyboard only, then switches the language through the settings menu.
+   keyboard only, then switches the language through the settings menu and plays every ending again, checking that
+   each line on screen is the Hungarian one.

@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using NarrativePipeline;
 using NUnit.Framework;
@@ -13,7 +14,7 @@ using UnityEngine.TestTools;
 
 namespace NarrativePipelineDemo.Tests
 {
-    /// <summary>The real Boot scene, played with a virtual keyboard only: every ending of every story, through the story menu, then once in Hungarian.</summary>
+    /// <summary>The real Boot scene, played with a virtual keyboard only: every ending of every story, through the story menu, in English and then in Hungarian.</summary>
     public class BootScenePlaythroughTests : InputTestFixture
     {
         Keyboard keyboard;
@@ -101,7 +102,7 @@ namespace NarrativePipelineDemo.Tests
         }
 
         [UnityTest]
-        public IEnumerator EveryEndingOfEveryStoryIsReachableWithTheKeyboardAndTheStoryPlaysInHungarian()
+        public IEnumerator EveryEndingOfEveryStoryIsReachableWithTheKeyboardInEnglishAndHungarian()
         {
             yield return SceneManager.LoadSceneAsync("Boot", LoadSceneMode.Additive);
             presenter = Object.FindAnyObjectByType<DialoguePresenter>();
@@ -114,7 +115,7 @@ namespace NarrativePipelineDemo.Tests
                 presenter.View.ChoiceButtons.Where(b => b.gameObject.activeSelf).Select(b => b.GetComponentInChildren<TMPro.TMP_Text>().text).ToList(),
                 "the menu lists every story by title");
 
-            ExplorationReport first = null;
+            var reports = new List<ExplorationReport>();
             for (int s = 0; s < presenter.Stories.Count; s++)
             {
                 if (s > 0) yield return Pick(1); // Choose another story
@@ -122,7 +123,7 @@ namespace NarrativePipelineDemo.Tests
                 var report = StoryExplorer.Explore(DialogueSession.FromCompiledJson(presenter.Stories[s].CompiledStory.text));
                 Assert.That(report.Errors, Is.Empty, report.Summary());
                 Assert.That(report.Endings.Count, Is.GreaterThanOrEqualTo(2), $"story {presenter.Stories[s].Id} has at least two endings");
-                if (s == 0) first = report;
+                reports.Add(report);
                 for (int e = 0; e < report.Endings.Count; e++)
                 {
                     if (e > 0) yield return Pick(0); // Play again
@@ -148,16 +149,24 @@ namespace NarrativePipelineDemo.Tests
             var hu = LocalizationSettings.StringDatabase.GetTableAsync("Dialogue");
             yield return hu;
             int checkedLines = 0;
-            yield return Pick(1); // Choose another story
-            yield return ChooseStory(0);
-            yield return PlayPath(first.Endings[0].ExamplePath, line =>
+            for (int s = 0; s < presenter.Stories.Count; s++)
             {
-                var entry = hu.Result.GetEntry(line.Key);
-                if (entry == null || string.IsNullOrEmpty(entry.Value) || entry.Value.Contains("{")) return;
-                Assert.AreEqual(entry.Value, presenter.View.BodyText.text, $"{line.Key} is shown in Hungarian");
-                checkedLines++;
-            });
-            Assert.Greater(checkedLines, 0, "some Hungarian lines were checked");
+                yield return Pick(1); // Choose another story
+                yield return ChooseStory(s);
+                int before = checkedLines;
+                for (int e = 0; e < reports[s].Endings.Count; e++)
+                {
+                    if (e > 0) yield return Pick(0); // Play again
+                    yield return PlayPath(reports[s].Endings[e].ExamplePath, line =>
+                    {
+                        var entry = hu.Result.GetEntry(line.Key);
+                        if (entry == null || string.IsNullOrEmpty(entry.Value) || entry.Value.Contains("{")) return;
+                        Assert.AreEqual(entry.Value, presenter.View.BodyText.text, $"{line.Key} is shown in Hungarian");
+                        checkedLines++;
+                    });
+                }
+                Assert.Greater(checkedLines, before, $"Hungarian lines of story {presenter.Stories[s].Id} were checked");
+            }
             Debug.Log($"[Demo] Hungarian lines checked on screen: {checkedLines}");
         }
     }
