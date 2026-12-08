@@ -5,12 +5,13 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 from pathlib import Path
 
 from .brief import BriefError, load_brief
 from .compile import compile_ink, find_inklecate
 from .generate import GenerationError, generate, make_bible, make_outline
-from .llm import FallbackClient, LlmError, OpenAICompatibleClient
+from .llm import FallbackClient, LlmError, OpenAICompatibleClient, usage_of
 from .outline import parse_outline
 
 
@@ -34,6 +35,16 @@ def _client(args, reasoning_effort: str | None = None, max_tokens: int | None = 
     from .anthropic_client import DEFAULT_MODEL
     model = args.fallback_model or (DEFAULT_MODEL if args.fallback_llm == "anthropic" else args.model)
     return FallbackClient(client, _one_client(args.fallback_llm, model, args, options), args.model, model)
+
+
+def _report_usage(started: float, clients: list, model: str) -> None:
+    """Time and tokens of the run, for measuring what a story costs (cached answers count as free)."""
+    seconds = time.monotonic() - started
+    print(f"story-gen: {int(seconds // 60)} min {int(seconds % 60)} s", file=sys.stderr)
+    for role, client in clients:
+        for name, usage in usage_of(client, model) if client is not None else []:
+            if usage.requests:
+                print(f"story-gen: {role}{name}: {usage}", file=sys.stderr)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -83,6 +94,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "compile":
         return _compile_file(args)
 
+    started = time.monotonic()
     try:
         brief = load_brief(args.brief)
         client = _client(args)
@@ -95,6 +107,7 @@ def main(argv: list[str] | None = None) -> int:
             outline, rounds = make_outline(brief, client, args.rounds, bible)
             out.write_text(json.dumps(outline.to_json(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             print(f"{out}: {len(outline.scenes)} scenes, outline accepted in round {rounds}{note}")
+            _report_usage(started, [("", client)], args.model)
             return 0
         outline = parse_outline(json.loads(Path(args.outline).read_text(encoding="utf-8"))) if args.outline else None
         review_client, reviewer = None, "the same model"
@@ -112,6 +125,7 @@ def main(argv: list[str] | None = None) -> int:
         for problems in run.warnings.values():
             for p in problems:
                 print(f"warning: {p}", file=sys.stderr)
+        _report_usage(started, [("writer ", client), ("reviewer ", review_client)], args.model)
         return _compile_check(run.ink, out.name, args.inklecate)
     except (BriefError, OSError, ValueError) as e:
         print(f"story-gen: {e}", file=sys.stderr)

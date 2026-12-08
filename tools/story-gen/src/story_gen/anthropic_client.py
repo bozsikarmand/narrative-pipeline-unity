@@ -13,7 +13,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from .llm import LlmError
+from .llm import LlmError, Usage
 
 DEFAULT_MODEL = "claude-opus-5-5"
 EFFORTS = ("low", "medium", "high", "xhigh", "max")
@@ -34,6 +34,7 @@ class AnthropicClient:
         self.timeout = timeout
         self._sdk = sdk_client
         self.served: set[str] = set()  # models that answered, fallbacks included, for the provenance header
+        self.usage = Usage()
 
     def _client(self):
         if self._sdk is None:
@@ -86,6 +87,8 @@ class AnthropicClient:
             raise LlmError(f"{response.model} declined the request (category: {category})")
         if response.stop_reason == "max_tokens":
             raise LlmError(f"{response.model} hit the answer limit of {self.max_tokens} tokens")
+        usage = getattr(response, "usage", None)
+        self.usage.add(getattr(usage, "input_tokens", 0), getattr(usage, "output_tokens", 0))
         text = "".join(b.text for b in response.content if b.type == "text")
         if not text:
             raise LlmError(f"empty answer from {response.model} (stop reason: {response.stop_reason})")

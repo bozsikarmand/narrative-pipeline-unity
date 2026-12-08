@@ -823,7 +823,8 @@ class FakeSdk:
         self.calls = []
         response = SimpleNamespace(content=[SimpleNamespace(type="thinking", thinking=""),
                                             SimpleNamespace(type="text", text=text)],
-                                   stop_reason=stop_reason, stop_details=None, model=model)
+                                   stop_reason=stop_reason, stop_details=None, model=model,
+                                   usage=SimpleNamespace(input_tokens=1200, output_tokens=300))
         self.beta = SimpleNamespace(messages=SimpleNamespace(create=lambda **kw: self.calls.append(kw) or response))
 
 
@@ -864,3 +865,14 @@ def test_the_header_names_both_models_when_the_fallback_wrote_part_of_the_story(
                                 "The road is long and empty.", "The sun comes up over the hills.")]), "gpt", "claude")
     run = generate(BRIEF, writer, "gpt", today=dt.date(2026, 12, 8))
     assert "with model gpt, and after its limit was reached claude from brief" in run.ink
+
+
+def test_usage_counts_live_answers_only_and_follows_the_fallback(tmp_path):
+    from story_gen.llm import usage_of
+    claude = AnthropicClient("claude-opus-5-5", tmp_path, sdk_client=FakeSdk("Hi."))
+    messages = [{"role": "user", "content": "x"}]
+    claude.complete(messages)
+    claude.complete(messages)  # from the cache: free, not counted
+    assert str(claude.usage) == "1 request(s), 1200 input and 300 output tokens"
+    client = FallbackClient(LimitedClient(limit_after=0), claude, "gpt", "claude-opus-5-5")
+    assert [name for name, _ in usage_of(client, "gpt")] == ["claude-opus-5-5"]  # FakeClient keeps no usage

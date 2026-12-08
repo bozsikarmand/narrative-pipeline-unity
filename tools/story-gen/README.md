@@ -92,7 +92,8 @@ of the whole chain stops the step instead of becoming a line of the story.
 
 The model client is the one in `translation-qa`, plus `--temperature` (default 0.7) and `--seed` (default 1).
 Answers are cached on disk (`--cache`, default `~/.cache/story-gen`), so the same brief, model and settings give the
-same story again without new requests. Exit code 1 when a step fails after its last round or the story does not
+same story again without new requests. At the end of a run, story-gen prints the time it took and, per model, the
+requests and tokens it sent (answers from the cache are free and not counted), so a run's cost can be measured. Exit code 1 when a step fails after its last round or the story does not
 compile, 2 on bad input.
 
 ## Tests

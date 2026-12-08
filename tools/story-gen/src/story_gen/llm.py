@@ -15,6 +15,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -24,6 +25,32 @@ PRESETS = {
     "ollama": {"base_url": "http://localhost:11434/v1", "key_env": ""},
     "groq": {"base_url": "https://api.groq.com/openai/v1", "key_env": "GROQ_API_KEY"},
 }
+
+
+@dataclass
+class Usage:
+    """Requests and tokens a client sent to its server in this run; answers from the cache cost nothing and are not
+    counted. Output tokens include a reasoning model's thinking."""
+
+    requests: int = 0
+    input_tokens: int = 0
+    output_tokens: int = 0
+
+    def add(self, input_tokens: int | None, output_tokens: int | None) -> None:
+        self.requests += 1
+        self.input_tokens += input_tokens or 0
+        self.output_tokens += output_tokens or 0
+
+    def __str__(self) -> str:
+        return f"{self.requests} request(s), {self.input_tokens} input and {self.output_tokens} output tokens"
+
+
+def usage_of(client: ChatClient, name: str) -> list[tuple[str, Usage]]:
+    """What each server behind a client was asked in this run, by model name."""
+    if isinstance(client, FallbackClient):
+        return usage_of(client.primary, client.primary_name) + usage_of(client.fallback, client.fallback_name)
+    usage = getattr(client, "usage", None)
+    return [(name, usage)] if isinstance(usage, Usage) else []
 
 
 class ChatClient(Protocol):
@@ -90,6 +117,7 @@ class OpenAICompatibleClient:
         # high effort can spend all of it thinking and answer with nothing (finish reason "length").
         self.max_tokens = max_tokens
         self.max_wait = max_wait
+        self.usage = Usage()
 
     @classmethod
     def from_preset(cls, preset: str, model: str, cache_dir: str | Path | None = None,
@@ -146,6 +174,8 @@ class OpenAICompatibleClient:
                 choice = data["choices"][0]
                 content = choice["message"].get("content")
                 if content:
+                    tokens = data.get("usage") or {}
+                    self.usage.add(tokens.get("prompt_tokens"), tokens.get("completion_tokens"))
                     return content
                 # Reasoning models now and then answer with an empty content. Asking again usually works; an empty
                 # answer must never reach the cache, or every later run would replay it.
