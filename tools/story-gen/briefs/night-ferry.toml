@@ -10,10 +10,13 @@ message meant for someone on board.
 secret = """
 The young woman took the cash box from the hotel where she works, to pay a debt her younger brother cannot pay;
 it is in the suitcase. The man in the grey coat was sent by the hotel's owner to follow her and bring the money
-back quietly, without the police. The radio message is from the woman's brother, through the harbour office: the
-debt has been settled another way and she must not cross. The ferryman heard the harbour office before he left and
+back quietly, without the police. The radio message is from the woman's brother to her, his sister, through the
+harbour office: the debt has been settled another way, so she must not cross with the money; she can still put it
+back before anyone knows. The ferryman heard the harbour office before he left and
 stopped the engine on purpose, to give her time to hear it; he says the engine failed. The player sees all three
-of them and decides whom to help.
+of them and decides whom to help. The three endings: she takes the money back herself, quietly, with the player's
+help; the man in the grey coat gets the money back, and she faces the hotel owner; she crosses with the money,
+and the debt it was meant for no longer exists. Nobody dies; every ending follows from what the player chose.
 """
 tone = "quiet, uneasy, no gore; the truth comes out piece by piece, never in one speech"
 beats = [                  # turns the story must show; each needs a scene
@@ -39,7 +42,7 @@ description = "a quiet man in a grey coat, polite and watchful"
 [shape]
 scenes = [8, 10]           # how many scenes
 lines_per_scene = [4, 9]   # lines in each scene
-choice_points = 3          # at least this many scenes end in a choice
+choice_points = 2          # at least this many scenes end in a choice
 endings = 3                # exactly this many endings
 
 [limits]

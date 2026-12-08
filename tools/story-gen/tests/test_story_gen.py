@@ -358,7 +358,13 @@ def test_lines_that_share_only_function_words_are_not_repeats():
 
 # --- reviewer -------------------------------------------------------------------------------------------------------
 
-from story_gen.review import ReviewUnreadable, ancestors, parse_review, review_prompt
+from story_gen.review import (
+    ReviewUnreadable,
+    ancestors,
+    parse_review,
+    review_kinds,
+    review_prompt,
+)
 
 
 def review(*items):
@@ -765,3 +771,27 @@ def test_the_bible_step_is_repaired_like_the_others():
     bible, rounds = make_bible(SECRET_BRIEF, client)
     assert rounds == 2 and isinstance(bible, Bible)
     assert "truth must explain in at least 15 words" in client.requests[1][3]["content"]
+
+
+def test_an_ending_scene_is_told_what_it_means_and_what_the_other_endings_mean():
+    from story_gen.generate import scene_prompt
+    outline = outline_with_bible()
+    prompt = scene_prompt(SECRET_BRIEF, outline, "inside", None)
+    mine, other = outline.bible.endings
+    assert f"What this ending means: {mine}" in prompt
+    assert f"Another ending means (this one must not read like it): {other}" in prompt
+    assert "Another ending means" not in scene_prompt(SECRET_BRIEF, outline, "gate", None)
+
+
+def test_the_reviewer_checks_an_ending_against_its_meaning_only_in_ending_scenes():
+    outline = outline_with_bible()
+    mine, other = outline.bible.endings
+    scene = [Line("narrator", "The guard opens the gate."), Line("narrator", "You go in.")]
+    prompt = review_prompt(SECRET_BRIEF, "inside", scene, [], outline.bible, mine, [other])
+    assert "four kinds" in prompt and mine in prompt and other in prompt and "last line (2)" in prompt
+    reply = review((2, "You go in.", "ending", "show the guard naming you"))
+    assert parse_review(reply, "inside", scene, review_kinds(outline.bible, mine)) == [
+        ("scene 'inside', line 2: reviewer: the ending does not show what it means, or reads like another ending; "
+         "show the guard naming you")]
+    assert parse_review(reply, "gate", scene, review_kinds(outline.bible)) == []
+    assert "three kinds" in review_prompt(SECRET_BRIEF, "gate", scene, [], outline.bible)

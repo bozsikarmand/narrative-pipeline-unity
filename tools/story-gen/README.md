@@ -27,7 +27,7 @@ and build of a generated story. Trial runs and their results: [ADR 0010](../../d
    outline JSON, so `write --outline` reuses it; a saved outline without one is refused when the brief has a secret.
 4. **Scenes:** written one at a time, in story order, with the outline and the end of the previous scene as context;
    with a bible, also the bible, the scene's purpose, its clues (to be shown, not explained) and, for an ending, what
-   it means.
+   it means and what the other endings mean, so that each ending shows its own outcome.
    The model returns plain lines with a speaker as JSON; it never writes Ink syntax. Code checks each line: known
    speaker, length, no characters Ink would read as syntax, a full sentence ending in `. ! ?` or `…`, at least
    `min_words` words, no repeat of a line in the same or an earlier scene, no stock phrases, and no character line
@@ -39,7 +39,8 @@ and build of a generated story. Trial runs and their results: [ADR 0010](../../d
 5. **Review:** after a scene passes the code checks, a second call to the same model reads it and reports two kinds
    of problem code cannot see: a line that does not fit its speaker (narration given to a character, a character
    speaking of themselves in the third person) and an event shown again that already happened on the way to the
-   scene. With a bible it reports a third kind: a line that contradicts the bible or the story so far. Each problem must quote its line; code drops a problem whose quote is not that line. Its problems go into
+   scene. With a bible it reports a third kind: a line that contradicts the bible or the story so far; in an
+   ending scene, a fourth: the scene does not show what its ending means, or could as well be another ending. Each problem must quote its line; code drops a problem whose quote is not that line. Its problems go into
    the repair loop like any other. The reviewer advises but does not gate: if only its
    problems are left after the last round, the last version that passed the code checks is kept and the problems are
    printed as warnings. An unreadable review is a warning too. `--no-review` skips the step;

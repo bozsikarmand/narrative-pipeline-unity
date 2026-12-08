@@ -93,6 +93,10 @@ to agree with. Two changes followed:
 - **A richer brief** for the demo story (`briefs/night-ferry.toml`): three characters, five beats, three choice
   points and three endings.
 
+The first run with the bible had a coherent middle but weak endings: two read alike, and one contradicted its own
+meaning. An ending scene is now also told what the other endings mean, and the reviewer checks it against its
+meaning (a fourth kind of problem, quoting the scene's last line).
+
 Considered and not chosen: passing the whole story so far to every scene (more tokens on Groq's free tier, and it
 does not give the model a truth to aim at); a final whole-story review pass (finds contradictions after the fact,
 when the bible prevents most of them). Without a `secret` the outline prompt is unchanged (a test checks it), so a

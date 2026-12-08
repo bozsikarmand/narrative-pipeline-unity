@@ -115,8 +115,11 @@ def scene_prompt(brief: Brief, outline: Outline, scene_id: str, previous: list[L
             purpose += f"\nPurpose of this scene: {scene.purpose}"
         purpose += "".join(f"\nShow this clue through something seen or said, without explaining it: "
                            f"{bible.clues[c - 1]}" for c in scene.clues if 1 <= c <= len(bible.clues))
-        if scene.ending is not None and scene.meaning and 1 <= scene.meaning <= len(bible.endings):
-            purpose += f"\nWhat this ending means: {bible.endings[scene.meaning - 1]}"
+        meaning, others = ending_meanings(outline, scene_id)
+        if meaning:
+            purpose += (f"\nWhat this ending means: {meaning}\nShow it happening in the scene, through what is done "
+                        "and said, so the player can tell what became of each character and of what was at stake.")
+            purpose += "".join(f"\nAnother ending means (this one must not read like it): {o}" for o in others)
     return f"""{_brief_text(brief)}{story_bible}
 
 Story outline:
@@ -197,6 +200,14 @@ def _parse_lines(reply: str) -> list[Line]:
     return [Line(str(i.get("speaker", "")).strip(), str(i.get("text", "")).strip()) for i in items]
 
 
+def ending_meanings(outline: Outline, scene_id: str) -> tuple[str, list[str]]:
+    """For an ending scene with a bible: what this ending means, and what the other endings mean."""
+    scene, bible = outline.scene(scene_id), outline.bible
+    if bible is None or scene.ending is None or not scene.meaning or not 1 <= scene.meaning <= len(bible.endings):
+        return "", []
+    return bible.endings[scene.meaning - 1], [e for i, e in enumerate(bible.endings, 1) if i != scene.meaning]
+
+
 def write_scene(brief: Brief, outline: Outline, scene_id: str, previous: list[Line] | None,
                 client: ChatClient, rounds: int = 3, earlier: list[str] | None = None,
                 story_so_far: list[Line] | None = None, review: bool = False,
@@ -220,7 +231,7 @@ def write_scene(brief: Brief, outline: Outline, scene_id: str, previous: list[Li
             return lines, attempt, []
         try:
             problems = review_scene(review_client or client, brief, scene_id, lines, story_so_far or [],
-                                    outline.bible)
+                                    outline.bible, *ending_meanings(outline, scene_id))
         except (ReviewUnreadable, LlmError) as e:
             return lines, attempt, [f"scene {scene_id!r}: the review could not be read ({e}); lines kept unreviewed"]
         if not problems:
