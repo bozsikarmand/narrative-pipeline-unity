@@ -162,6 +162,16 @@ The WebGL build is served from [narrative.armands.dev](https://narrative.armands
 static assets (`deploy/web/wrangler.toml`). After a WebGL build, `ci/deploy-web.sh` deploys it; it needs a wrangler
 login or `CLOUDFLARE_API_TOKEN`.
 
+**Acceptance in the browser.** The PlayMode tests run in the editor, which never unloads a String Table; a WebGL
+player does, and one bug showed only there. `ci/webgl-acceptance.sh` plays the WebGL build in a headless Chromium with
+the keyboard only: every ending of every story (paths from `artifacts/playthrough.md`), in English, then in
+Hungarian after switching the language in the settings menu. Every line and choice on screen must be the PO
+catalog's text. The page is opened with `?trace`, which makes the demo write each screen to the browser console as
+a line of JSON (`Assets/Demo/Runtime/PlaythroughTrace.cs`); without it the demo writes nothing. An error in the
+console fails the run. Screenshots of every ending's last line, the story menu and the settings menu go to
+`artifacts/webgl/` for a person to look over. `--url https://narrative.armands.dev/` checks the deployed site instead
+of a local build. Last run: 12 endings, 764 lines and choices checked, 318 s.
+
 ## AI translation QA: measurements
 
 The checks are measured with `translation-qa eval` on a golden set (`localization/qa/hu.golden.jsonl`, built by

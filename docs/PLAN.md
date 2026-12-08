@@ -234,7 +234,10 @@ Every step ends with green CI and a commit. ✋ marks the author's own work (wri
    table waits for the dialogue table, so both switch at once), with a regression test.
 4. ✅ WebGL deployment: [narrative.armands.dev](https://narrative.armands.dev), a Cloudflare Worker with static assets
    (`deploy/web/wrangler.toml`, `ci/deploy-web.sh`), linked from the labs.armands.dev experiment cards.
-5. Manual acceptance: every ending can be played in English and Hungarian, with the keyboard too.
+5. Acceptance: every ending can be played in English and Hungarian, with the keyboard too.
+   ✅ Automated in the WebGL build: `ci/webgl-acceptance.sh` plays all 12 endings in a headless Chromium with the
+   keyboard only and checks every line and choice on screen against the PO catalogs (764), with screenshots.
+   Still by hand: looking over the screenshots (readability, layout, tone).
 
 ### 10. Documentation
 1. ✅ README: Mermaid diagram (script → keys → PO → translation → import → render check → playthrough test → build),
