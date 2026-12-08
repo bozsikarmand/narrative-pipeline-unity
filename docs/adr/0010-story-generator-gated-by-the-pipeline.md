@@ -73,7 +73,8 @@ What was built differs from the decision in four places:
   person. Each message names the way out, because small models otherwise oscillate between two failures.
 - **A reviewer call** reads each scene for what code cannot see: a line that does not fit its speaker, an event shown
   twice. It advises but does not gate; what it still reports after the last round is printed as a warning.
-- **Not yet built:** the web search for originality (step 5) and the end-to-end run through the pipeline.
+- **Not yet built:** the web search for originality (step 5) and the end-to-end run through the pipeline (both
+  built since; see below).
 
 Trial runs with the sample brief: `qwen3:8b` (local) often could not follow a repair message, such as shortening a
 103-character line, within five rounds. `openai/gpt-oss-120b` on Groq, writing at low and reviewing at high reasoning
@@ -111,3 +112,13 @@ the same; only the client differs. The provenance header names every model that 
 
 Considered and not chosen: driving the Claude Code CLI with a Pro or Max subscription. Its sign-in is meant for
 ordinary use of Claude Code, and a tool in a public repository has to run on the user's own API key anyway.
+
+## Originality search (2026-12-08)
+
+`story-gen originality` (and `write --originality-search brave`) searches a story's most distinctive clauses, six or
+more words between punctuation, as exact phrases with the Brave Search API, and reports a page whose title or snippet
+holds the same words in order. A match is a warning, not a gate: the author decides. Brave was chosen because its
+monthly credit covers about 1,000 searches, enough for dozens of stories, and it has its own index. Considered and
+not chosen: Google's Custom Search JSON API (closed to new customers, discontinued on 2027-01-01), Bing's Search API
+(retired), and plagiarism services such as Copyleaks or Winston AI, which also find paraphrases but have only small or
+one-off free credits and keep the submitted text; they remain an option for a one-off check by hand.

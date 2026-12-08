@@ -5,9 +5,11 @@ from pathlib import Path
 
 import pytest
 
+from story_gen import cli
 from story_gen.brief import BriefError, load_brief, parse_brief
 from story_gen.generate import GenerationError, generate, make_outline
 from story_gen.ink import Line, validate_lines
+from story_gen.originality import BraveSearch, check, clauses, distinctive, ink_texts
 from story_gen.outline import parse_outline, validate_outline
 
 SAMPLE = Path(__file__).parents[1] / "briefs" / "sample.toml"
@@ -876,3 +878,106 @@ def test_usage_counts_live_answers_only_and_follows_the_fallback(tmp_path):
     assert str(claude.usage) == "1 request(s), 1200 input and 300 output tokens"
     client = FallbackClient(LimitedClient(limit_after=0), claude, "gpt", "claude-opus-5-5")
     assert [name for name, _ in usage_of(client, "gpt")] == ["claude-opus-5-5"]  # FakeClient keeps no usage
+
+
+# --- originality ---------------------------------------------------------------------------------------------------
+
+ORIGINALITY_INK = """\
+# title: Test
+VAR caller_name = "Myrl"
+-> start
+== start ==
+The lighthouse keeper counts the gulls on the breakwater every morning. #speaker:narrator #id:start_001
+{caller_name}, the harbour bell has rung for nobody since the winter storms. #speaker:caller
+* [Climb the spiral staircase to the lamp room #maxlen:40]
+    -> END
+- else:
+- The tide comes in over the slipway and the old boats creak at their ropes.
+"""
+
+
+class FakeSearch:
+    def __init__(self, results):
+        self.results, self.queries = results, []
+
+    def search(self, query):
+        self.queries.append(query)
+        return self.results.get(query, [])
+
+
+def test_ink_texts_keep_text_and_drop_tags_logic_and_variables():
+    texts = ink_texts(ORIGINALITY_INK)
+    assert texts == ["The lighthouse keeper counts the gulls on the breakwater every morning.",
+                     "{caller_name}, the harbour bell has rung for nobody since the winter storms.",
+                     "Climb the spiral staircase to the lamp room",
+                     "The tide comes in over the slipway and the old boats creak at their ropes."]
+    assert clauses(texts[1]) == ["the harbour bell has rung for nobody since the winter storms"]
+    assert clauses("Short one. Also short, really.") == []
+
+
+def test_distinctive_clauses_come_first_and_once():
+    texts = ink_texts(ORIGINALITY_INK)
+    picked = distinctive([*texts, texts[0]], 2)
+    assert picked == ["The lighthouse keeper counts the gulls on the breakwater every morning",
+                      "the harbour bell has rung for nobody since the winter storms"]
+
+
+def test_a_match_needs_the_phrase_on_the_page_and_not_on_our_site():
+    phrase = "the harbour bell has rung for nobody since the winter storms"
+    search = FakeSearch({f'"{phrase}"': [
+        {"url": "https://narrative.armands.dev/", "title": "Demo", "description": phrase},
+        {"url": "https://example.org/loose", "title": "Bells", "description": "harbour bell and winter storms"},
+        {"url": "https://example.org/copy", "title": "<b>Poem</b>",
+         "description": "…and <strong>The harbour bell has rung for nobody</strong> since the winter storms, she…"},
+    ]})
+    matches = check([phrase, "the tide comes in over the slipway and the old boats creak"], search)
+    assert [(m.phrase, m.url) for m in matches] == [(phrase, "https://example.org/copy")]
+    assert search.queries[1] == '"the tide comes in over the slipway and the old boats creak"'
+
+
+def test_brave_search_sends_the_key_and_caches_the_answer(tmp_path, monkeypatch):
+    sent = []
+
+    class Response:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def read(self, *a):
+            return json.dumps({"web": {"results": [{"title": "T", "url": "https://x.org", "description": "d",
+                                                    "page_age": "ignored"}]}}).encode()
+
+    def urlopen(request, timeout):
+        sent.append(request)
+        return Response()
+
+    monkeypatch.setattr("urllib.request.urlopen", urlopen)
+    search = BraveSearch("secret-key", tmp_path, interval=0)
+    first = search.search('"a phrase"')
+    again = BraveSearch("secret-key", tmp_path, interval=0).search('"a phrase"')
+    assert first == again == [{"title": "T", "url": "https://x.org", "description": "d", "extra_snippets": None}]
+    assert len(sent) == 1 and search.usage.requests == 1
+    assert sent[0].get_header("X-subscription-token") == "secret-key"
+    assert "q=%22a+phrase%22" in sent[0].full_url
+
+
+def test_originality_command_reports_matches_with_exit_code_1(tmp_path, monkeypatch, capsys):
+    ink = tmp_path / "story.ink"
+    ink.write_text(ORIGINALITY_INK, encoding="utf-8")
+    monkeypatch.delenv("BRAVE_API_KEY", raising=False)
+    assert cli.main(["originality", str(ink), "--no-cache"]) == 1
+    assert "BRAVE_API_KEY is not set" in capsys.readouterr().err
+
+    monkeypatch.setenv("BRAVE_API_KEY", "k")
+    copied = "the harbour bell has rung for nobody since the winter storms"
+    monkeypatch.setattr(BraveSearch, "search", lambda self, q: [{"url": "https://e.org", "title": "E",
+                                                                 "description": copied}] if copied in q else [])
+    assert cli.main(["originality", str(ink), "--no-cache"]) == 1
+    out = capsys.readouterr()
+    assert "found elsewhere: 1" not in out.out and "1 found elsewhere" in out.out
+    assert f'"{copied}" in https://e.org' in out.err
+
+    monkeypatch.setattr(BraveSearch, "search", lambda self, q: [])
+    assert cli.main(["originality", str(ink), "--no-cache"]) == 0

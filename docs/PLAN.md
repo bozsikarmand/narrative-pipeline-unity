@@ -255,7 +255,8 @@ Design and alternatives: [ADR 0010](adr/0010-story-generator-gated-by-the-pipeli
 4. Checks without Unity: ✅ structure, length, sentence, repetition and speaker checks, a reviewer call, and a
    repair loop that returns the problems to the model with a round limit; ✅ the finished story is compiled with
    inklecate (a gate, not part of the repair loop: the model returns lines, not Ink).
-5. Originality: ✅ a stock-phrase list. Still open: exact-phrase web search for distinctive sentences.
+5. Originality: ✅ a stock-phrase list; ✅ exact-phrase web search for distinctive clauses (`story-gen originality`,
+   Brave Search API; a match is a warning).
 5a. ✅ Story bible: an optional `secret` in the brief; the model writes the truth, clues, characters' aims and
    ending meanings first; the outline assigns them to scenes, every scene is written with them, and the reviewer
    reports contradictions; ending scenes are also checked against what they mean.

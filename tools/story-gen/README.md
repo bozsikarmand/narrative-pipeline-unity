@@ -3,9 +3,9 @@
 Generates an Ink story from a brief with a language model. Code checks every step, and the story records how it was
 made. Design and alternatives: [ADR 0010](../../docs/adr/0010-story-generator-gated-by-the-pipeline.md).
 
-**Status:** first slice. Outline, scenes, review, Ink output and the repair loop work and are tested with a fake model.
-The written story is compiled with inklecate. Not yet: the web search for originality, the Hungarian translation
-and build of a generated story. Trial runs and their results: [ADR 0010](../../docs/adr/0010-story-generator-gated-by-the-pipeline.md#first-slice-2026-12-07).
+**Status:** outline, scenes, review, Ink output and the repair loop work and are tested with a fake model. The
+written story is compiled with inklecate, and its most distinctive clauses can be searched on the web. *Night Ferry*
+went through the whole pipeline, from brief to the deployed WebGL build. Trial runs and their results: [ADR 0010](../../docs/adr/0010-story-generator-gated-by-the-pipeline.md#first-slice-2026-12-07).
 
 ## How it works
 
@@ -95,6 +95,33 @@ Answers are cached on disk (`--cache`, default `~/.cache/story-gen`), so the sam
 same story again without new requests. At the end of a run, story-gen prints the time it took and, per model, the
 requests and tokens it sent (answers from the cache are free and not counted), so a run's cost can be measured. Exit code 1 when a step fails after its last round or the story does not
 compile, 2 on bad input.
+
+## Originality
+
+```bash
+# A line BRAVE_API_KEY=... in a file outside the repository, as for the model keys
+set -a; . ~/.config/story-gen/brave.env; set +a
+uv run story-gen originality ../../Assets/Demo/Story/night_ferry.ink   # any Ink story
+uv run story-gen write briefs/sample.toml -o story.ink ... --originality-search brave   # after writing
+```
+
+A model rarely copies a known text word for word, but when it does, a run of uncommon words shows it. Code splits
+every line and choice into clauses at punctuation and Ink variables, keeps those of six or more words, and searches
+the `--originality-max` most distinctive (default 15; long, uncommon words first) as exact phrases with the
+[Brave Search API](https://brave.com/search/api/). Search engines treat quotes loosely, so a result counts only when
+its title or snippet holds the same words in the same order. Results from the demo's own site and repository are
+skipped (`--ignore` adds more). A match is a warning with the page's address: a short clause can match by chance, so
+the author decides. `originality` exits with 1 when a clause is found elsewhere; in `write` it does not change the exit
+code. Answers are cached like the model's, and the run prints the number of requests.
+
+Brave's Search plan comes with USD 5 of credit a month, about 1,000 searches; with the spending limit set to that
+amount it costs nothing. A plagiarism service would also find paraphrases, but none has a lasting free API, and it
+would keep the text; it can be used once by hand instead.
+
+First check of the two demo stories (2026-12-08, 15 clauses each, 30 requests): *Night Ferry* (generated) had no
+clause found elsewhere. *The Sunday Caller* (written by the author) had one: "something heavy is dragged across the
+floor" in an article about floor scratches, a chance match of an everyday description, which is why a match is a
+warning. A control query, a line of Dickens, was found as expected.
 
 ## Measured runs
 

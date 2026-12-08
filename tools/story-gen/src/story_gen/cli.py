@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -12,6 +13,16 @@ from .brief import BriefError, load_brief
 from .compile import compile_ink, find_inklecate
 from .generate import GenerationError, generate, make_bible, make_outline
 from .llm import FallbackClient, LlmError, OpenAICompatibleClient, usage_of
+from .originality import (
+    BRAVE_KEY_ENV,
+    DEFAULT_IGNORE,
+    BraveSearch,
+    SearchError,
+    check,
+    distinctive,
+    ink_texts,
+    report,
+)
 from .outline import parse_outline
 
 
@@ -45,6 +56,20 @@ def _report_usage(started: float, clients: list, model: str) -> None:
         for name, usage in usage_of(client, model) if client is not None else []:
             if usage.requests:
                 print(f"story-gen: {role}{name}: {usage}", file=sys.stderr)
+
+
+def _originality(ink: str, name: str, args) -> int:
+    """Searches the story's most distinctive clauses on the web; returns how many were found elsewhere."""
+    key = os.environ.get(BRAVE_KEY_ENV, "")
+    if not key:
+        raise SearchError(f"{BRAVE_KEY_ENV} is not set")
+    search = BraveSearch(key, None if args.no_cache else args.cache)
+    phrases = distinctive(ink_texts(ink), args.originality_max)
+    matches = check(phrases, search, [*DEFAULT_IGNORE, *(args.ignore or [])])
+    report(name, phrases, matches)
+    if search.usage.requests:
+        print(f"story-gen: {search.describe()}: {search.usage.requests} request(s)", file=sys.stderr)
+    return len(matches)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -90,9 +115,32 @@ def main(argv: list[str] | None = None) -> int:
     # minute, which counts the requested limit too (a larger one is refused with HTTP 413).
     sub.choices["write"].add_argument("--review-max-tokens", type=int, default=6000,
                                       help="answer limit for the reviewer call, reasoning included (default 6000)")
+    o = sub.add_parser("originality", help="search a story's most distinctive clauses on the web as exact phrases "
+                                           f"(Brave Search API, key in ${BRAVE_KEY_ENV}); exit code 1 if one is found")
+    o.add_argument("ink", help="Ink file")
+    o.add_argument("--cache", default=str(Path.home() / ".cache" / "story-gen"))
+    o.add_argument("--no-cache", action="store_true")
+    for s in (o, sub.choices["write"]):
+        s.add_argument("--originality-max", type=int, default=15,
+                       help="clauses to search, the most distinctive first (default 15)")
+        s.add_argument("--ignore", action="append", metavar="TEXT",
+                       help=f"skip result URLs containing TEXT (repeatable; always skipped: {', '.join(DEFAULT_IGNORE)})")
+    sub.choices["write"].add_argument("--originality-search", choices=["brave"],
+                                      help="after writing, search the story's distinctive clauses on the web; a match "
+                                           "is a warning")
     args = p.parse_args(argv)
     if args.command == "compile":
         return _compile_file(args)
+    if args.command == "originality":
+        try:
+            path = Path(args.ink)
+            return 1 if _originality(path.read_text(encoding="utf-8"), path.name, args) else 0
+        except OSError as e:
+            print(f"story-gen: {e}", file=sys.stderr)
+            return 2
+        except SearchError as e:
+            print(f"story-gen: {e}", file=sys.stderr)
+            return 1
 
     started = time.monotonic()
     try:
@@ -126,11 +174,13 @@ def main(argv: list[str] | None = None) -> int:
             for p in problems:
                 print(f"warning: {p}", file=sys.stderr)
         _report_usage(started, [("writer ", client), ("reviewer ", review_client)], args.model)
+        if args.originality_search:
+            _originality(run.ink, out.name, args)
         return _compile_check(run.ink, out.name, args.inklecate)
     except (BriefError, OSError, ValueError) as e:
         print(f"story-gen: {e}", file=sys.stderr)
         return 2
-    except (GenerationError, LlmError) as e:
+    except (GenerationError, LlmError, SearchError) as e:
         print(f"story-gen: {e}", file=sys.stderr)
         return 1
 
