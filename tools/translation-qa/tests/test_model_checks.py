@@ -143,6 +143,7 @@ def test_ollama_preset_follows_ollama_host(monkeypatch):
 
 def test_an_empty_answer_is_retried_and_never_cached(tmp_path, monkeypatch):
     import io
+
     from translation_qa import llm
 
     answers = [{"choices": [{"message": {"content": ""}, "finish_reason": "stop"}]},
@@ -158,6 +159,7 @@ def test_an_empty_answer_is_retried_and_never_cached(tmp_path, monkeypatch):
 def test_a_long_rate_limit_wait_stops_with_a_clear_error(tmp_path, monkeypatch):
     import email.message
     import urllib.error
+
     from translation_qa import llm
 
     def urlopen(request, timeout):

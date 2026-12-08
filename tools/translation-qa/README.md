@@ -25,7 +25,7 @@ Exit code 1 when there are errors (`--fail-on warning|never` to change that), 2 
 | `placeholder` | error | `{variable}` placeholders differ. |
 | `length` | error | Visible length is over the line's `#maxlen:`. |
 | `number` | warning | Digits differ. |
-| `punctuation` | warning | A question or exclamation became a statement, or the other way round. |
+| `punctuation` | warning | A question or exclamation became a statement, or the other way round; or a `?`/`!` in the source is missing from the translation altogether. |
 | `untranslated` | warning | The translation is identical to the source. |
 
 Empty and fuzzy entries are counted, not checked: the game shows the source text for them.

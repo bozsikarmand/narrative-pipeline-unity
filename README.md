@@ -170,9 +170,10 @@ The checks are measured with `translation-qa eval` on a golden set (`localizatio
 categories it should trigger. CI rebuilds the set, fails if it no longer matches the story catalogs, and measures the
 deterministic checks on it.
 
-Deterministic checks (no model): every planted glossary, placeholder, untranslated and length problem is found,
-with no false alarms. One punctuation variant is missed by design: the check compares only the final `?`/`!`, and
-`call_008` loses a question mark in the middle of the line.
+Deterministic checks (no model): every planted glossary, placeholder, punctuation, untranslated and length problem
+is found, with no false alarms. The punctuation check compares the final `?`/`!` and also asks that a `?` or `!`
+anywhere in the source appears somewhere in the translation, so a question lost mid-line (`call_008`) is caught
+while a translation may still join or split sentences.
 
 Model-assisted checks, `qwen3:8b` (Q4_K_M, Ollama, thinking off, temperature 0; 15 min on a Radeon RX 5500 XT),
 measured before *Night Ferry* joined the set, on its 112 *Sunday Caller* lines:

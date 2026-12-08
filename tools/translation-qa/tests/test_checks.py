@@ -3,8 +3,16 @@ from pathlib import Path
 import pytest
 
 from translation_qa import findings as f
-from translation_qa.checks import (check_glossary, check_length, check_names, check_numbers, check_placeholders,
-                                   check_punctuation, check_untranslated, run_deterministic)
+from translation_qa.checks import (
+    check_glossary,
+    check_length,
+    check_names,
+    check_numbers,
+    check_placeholders,
+    check_punctuation,
+    check_untranslated,
+    run_deterministic,
+)
 from translation_qa.config import GlossaryTerm, load_config, parse_config
 from translation_qa.po import PoEntry, read_po
 
@@ -65,6 +73,14 @@ def test_punctuation():
     assert not check_punctuation(entry('"Is it you?"', "„Te vagy az?”"))   # closing quotes are skipped
     assert check_punctuation(entry("Are you there?", "Ott vagy."))
     assert check_punctuation(entry("Wait.", "Várj!"))
+
+
+def test_punctuation_finds_a_question_lost_inside_the_line():
+    found = check_punctuation(entry("Is she at it again? I can hear her.", "Megint csinálja. Hallom."))
+    assert found and "'?'" in found[0].message
+    assert not check_punctuation(entry("Is she at it again? I can hear her.", "Megint csinálja? Hallom."))
+    # Position and count are free: two questions may become one.
+    assert not check_punctuation(entry("Who? Why?", "Ki és miért?"))
 
 
 def test_untranslated():

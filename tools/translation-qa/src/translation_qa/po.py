@@ -100,7 +100,7 @@ def parse_po(text: str, path: str = "") -> Catalog:
         if obsolete or "msgid" not in fields:
             continue
         if fields["msgid"] == "" and "msgctxt" not in fields:
-            match = re.search(r"^Language:\s*(\S+)", fields.get("msgstr", ""), re.M)
+            match = re.search(r"^Language:\s*(\S+)", fields.get("msgstr", ""), re.MULTILINE)
             language = match.group(1) if match else language
             continue
         entry = PoEntry(

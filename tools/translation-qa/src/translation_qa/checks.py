@@ -19,13 +19,13 @@ _HU_LONG = {"a": "[aá]", "e": "[eé]"}
 
 def _source_pattern(term: str) -> re.Pattern:
     # English: the term plus simple inflections (radiator → radiators, knock → knocked/knocking).
-    return re.compile(r"\b" + re.escape(term) + r"(?:s|es|ed|ing)?\b", re.I)
+    return re.compile(r"\b" + re.escape(term) + r"(?:s|es|ed|ing)?\b", re.IGNORECASE)
 
 
 def _stem_pattern(stem: str) -> re.Pattern:
     # Hungarian adds suffixes and lengthens a final a/e before them (Vera → Verát, csempe → csempét).
     body = re.escape(stem[:-1]) + _HU_LONG[stem[-1].lower()] if stem[-1:].lower() in _HU_LONG else re.escape(stem)
-    return re.compile(r"(?<!\w)" + body, re.I)
+    return re.compile(r"(?<!\w)" + body, re.IGNORECASE)
 
 
 def _finding(entry: PoEntry, category: str, severity: str, message: str) -> f.Finding:
@@ -76,11 +76,20 @@ def _final_mark(text: str) -> str:
 
 
 def check_punctuation(entry: PoEntry) -> list[f.Finding]:
+    """The final ? or ! must match; and a ? or ! anywhere in the source must appear somewhere in the translation.
+
+    The second rule catches a question lost in the middle of a line ("Is she at it again? I can hear her."). It only
+    asks for the mark, not its position or count: a translation may join or split sentences.
+    """
     src, dst = _final_mark(entry.source), _final_mark(entry.translation)
-    if src == dst:
-        return []
-    what = f"ends with '{src}'" if src else "is not a question or exclamation"
-    return [_finding(entry, f.PUNCTUATION, f.WARNING, f"source {what}, translation does not match")]
+    if src != dst:
+        what = f"ends with '{src}'" if src else "is not a question or exclamation"
+        return [_finding(entry, f.PUNCTUATION, f.WARNING, f"source {what}, translation does not match")]
+    lost = [m for m in "?!" if m in entry.source and m not in entry.translation]
+    if lost:
+        return [_finding(entry, f.PUNCTUATION, f.WARNING,
+                         f"source has {' and '.join(repr(m) for m in lost)} in the line, translation has none")]
+    return []
 
 
 def check_untranslated(entry: PoEntry) -> list[f.Finding]:
