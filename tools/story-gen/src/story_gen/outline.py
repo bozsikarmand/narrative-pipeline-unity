@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
+from .bible import Bible, parse_bible
 from .brief import ID, Brief
 
 
@@ -22,6 +23,9 @@ class Scene:
     next: str | None = None
     ending: str | None = None
     beats: list[int] = field(default_factory=list)
+    purpose: str = ""
+    clues: list[int] = field(default_factory=list)
+    meaning: int | None = None
 
     @property
     def targets(self) -> list[str]:
@@ -31,6 +35,7 @@ class Scene:
 @dataclass
 class Outline:
     scenes: list[Scene]
+    bible: Bible | None = None
 
     @property
     def start(self) -> str:
@@ -39,14 +44,22 @@ class Outline:
     def scene(self, scene_id: str) -> Scene:
         return next(s for s in self.scenes if s.id == scene_id)
 
-    def to_json(self) -> dict[str, Any]:
-        return {"scenes": [
+    def to_json(self, with_bible: bool = True) -> dict[str, Any]:
+        """The outline as JSON. The bible is saved with it, so an edited outline keeps its bible; prompts that show
+        the bible on its own leave it out here."""
+        data: dict[str, Any] = {"scenes": [
             {"id": s.id, "summary": s.summary,
+             **({"purpose": s.purpose} if s.purpose else {}),
              **({"choices": [{"text": c.text, "to": c.to} for c in s.choices]} if s.choices else {}),
              **({"next": s.next} if s.next else {}),
              **({"ending": s.ending} if s.ending else {}),
-             **({"beats": s.beats} if s.beats else {})}
+             **({"meaning": s.meaning} if s.meaning is not None else {}),
+             **({"beats": s.beats} if s.beats else {}),
+             **({"clues": s.clues} if s.clues else {})}
             for s in self.scenes]}
+        if with_bible and self.bible is not None:
+            data["bible"] = self.bible.to_json()
+        return data
 
 
 class OutlineError(ValueError):
@@ -67,6 +80,12 @@ def parse_outline(data: Any) -> Outline:
         beats = s.get("beats") or []
         if not isinstance(beats, list) or not all(isinstance(b, int) for b in beats):
             raise OutlineError(f"scene {s.get('id', i)}: beats must be a list of beat numbers")
+        clues = s.get("clues") or []
+        if not isinstance(clues, list) or not all(isinstance(c, int) for c in clues):
+            raise OutlineError(f"scene {s.get('id', i)}: clues must be a list of clue numbers")
+        meaning = s.get("meaning")
+        if meaning is not None and not isinstance(meaning, int):
+            raise OutlineError(f"scene {s.get('id', i)}: meaning must be an ending number")
         scenes.append(Scene(
             id=str(s.get("id", "")),
             summary=str(s.get("summary", "")).strip(),
@@ -74,8 +93,17 @@ def parse_outline(data: Any) -> Outline:
             next=s.get("next") or None,
             ending=s.get("ending") or None,
             beats=beats,
+            purpose=str(s.get("purpose", "")).strip(),
+            clues=clues,
+            meaning=meaning,
         ))
-    return Outline(scenes)
+    bible = None
+    if data.get("bible") is not None:
+        try:
+            bible = parse_bible(data["bible"])
+        except ValueError as e:
+            raise OutlineError(f"bible: {e}") from e
+    return Outline(scenes, bible)
 
 
 def validate_outline(outline: Outline, brief: Brief) -> list[str]:
@@ -116,6 +144,8 @@ def validate_outline(outline: Outline, brief: Brief) -> list[str]:
     for b, beat in enumerate(brief.beats, 1):
         if not any(b in s.beats for s in outline.scenes):
             problems.append(f"no scene shows beat {b} ({beat!r}); list it in a scene's \"beats\"")
+    if outline.bible is not None:
+        problems += _bible_problems(outline, outline.bible)
     if problems:
         return problems  # the graph checks below assume valid ids and targets
 
@@ -150,6 +180,38 @@ def validate_outline(outline: Outline, brief: Brief) -> list[str]:
     lo, hi = brief.scenes
     if not lo <= len(outline.scenes) <= hi:
         problems.append(f"the story has {len(outline.scenes)} scenes; the brief asks for {lo} to {hi}")
+    return problems
+
+
+def _bible_problems(outline: Outline, bible: Bible) -> list[str]:
+    """With a bible: every scene has a purpose, every clue is shown somewhere, and the endings carry the bible's
+    meanings one to one."""
+    problems: list[str] = []
+    for s in outline.scenes:
+        if not s.purpose:
+            problems.append(f"scene {s.id!r} has no purpose: say what it reveals or changes")
+        for c in s.clues:
+            if not 1 <= c <= len(bible.clues):
+                problems.append(f"scene {s.id!r} lists clue {c}; the bible has clues 1 to {len(bible.clues)}")
+        if s.ending is not None and (s.meaning is None or not 1 <= s.meaning <= len(bible.endings)):
+            problems.append(f"ending scene {s.id!r} needs a \"meaning\": the number of the bible ending it plays out "
+                            f"(1 to {len(bible.endings)})")
+        if s.ending is None and s.meaning is not None:
+            problems.append(f"scene {s.id!r} has a meaning but is not an ending; remove it")
+    for c, clue in enumerate(bible.clues, 1):
+        if not any(c in s.clues for s in outline.scenes):
+            problems.append(f"no scene shows clue {c} ({clue!r}); list it in a scene's \"clues\"")
+    meaning_of: dict[str, set[int]] = {}
+    for s in outline.scenes:
+        if s.ending is not None and s.meaning is not None:
+            meaning_of.setdefault(s.ending, set()).add(s.meaning)
+    for name, meanings in meaning_of.items():
+        if len(meanings) > 1:
+            problems.append(f"ending {name!r} is given more than one meaning; one ending, one meaning")
+    used = [m for ms in meaning_of.values() for m in ms]
+    for m in range(1, len(bible.endings) + 1):
+        if used.count(m) > 1:
+            problems.append(f"bible ending {m} is used by more than one ending; each ending means something different")
     return problems
 
 

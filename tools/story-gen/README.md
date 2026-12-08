@@ -11,12 +11,23 @@ and build of a generated story. Trial runs and their results: [ADR 0010](../../d
 
 1. **Brief** (TOML, see [briefs/sample.toml](briefs/sample.toml)): premise, tone, the beats the story must show,
    characters, how many scenes, choice points and endings, line limits, themes and stock phrases to avoid.
-2. **Outline:** the model proposes a scene graph as JSON. Code checks it before any prose is written: valid ids,
+   An optional `secret` says what is really going on; [briefs/night-ferry.toml](briefs/night-ferry.toml) uses one.
+2. **Story bible** (only when the brief has a `secret`): before any planning, the model writes the facts every later
+   step must agree with: the truth in plain words, 3 to 8 concrete clues the player can see or hear, what each
+   character wants, knows and hides, and what each ending means. Code checks it (every character of the brief, one
+   distinct meaning per ending, clues that are sentences and not repeated). Without it each scene is written from the
+   outline and the previous scene only, and the model fills the gaps with hints that never add up.
+3. **Outline:** the model proposes a scene graph as JSON. Code checks it before any prose is written: valid ids,
    exactly one exit per scene (choices, next scene or ending), every scene reachable, every path ends, the requested
    number of choice points (scenes whose choices lead to at least two different scenes; a single choice, or choices
    that all lead to the same scene, are allowed but do not count)
    and endings, choice texts within the length limit, and every beat of the brief listed by at least one scene.
-3. **Scenes:** written one at a time, in story order, with the outline and the end of the previous scene as context.
+   With a bible, every scene also needs a purpose (what it changes for the player), every clue is assigned to a scene,
+   and every ending scene names which ending meaning it carries, each meaning used once. The bible is saved in the
+   outline JSON, so `write --outline` reuses it; a saved outline without one is refused when the brief has a secret.
+4. **Scenes:** written one at a time, in story order, with the outline and the end of the previous scene as context;
+   with a bible, also the bible, the scene's purpose, its clues (to be shown, not explained) and, for an ending, what
+   it means.
    The model returns plain lines with a speaker as JSON; it never writes Ink syntax. Code checks each line: known
    speaker, length, no characters Ink would read as syntax, a full sentence ending in `. ! ?` or `…`, at least
    `min_words` words, no repeat of a line in the same or an earlier scene, no stock phrases, and no character line
@@ -25,24 +36,24 @@ and build of a generated story. Trial runs and their results: [ADR 0010](../../d
    words (case and punctuation ignored) or, for lines of five or more words, an earlier line that has at least
    `max_overlap` of the shorter line's content words (default 0.8; function words such as "the" or "you" are left
    out, and words are stemmed, so "speaks" matches "speaking"), or a phrase of six words in a row taken over.
-4. **Review:** after a scene passes the code checks, a second call to the same model reads it and reports two kinds
+5. **Review:** after a scene passes the code checks, a second call to the same model reads it and reports two kinds
    of problem code cannot see: a line that does not fit its speaker (narration given to a character, a character
    speaking of themselves in the third person) and an event shown again that already happened on the way to the
-   scene. Each problem must quote its line; code drops a problem whose quote is not that line. Its problems go into
+   scene. With a bible it reports a third kind: a line that contradicts the bible or the story so far. Each problem must quote its line; code drops a problem whose quote is not that line. Its problems go into
    the repair loop like any other. The reviewer advises but does not gate: if only its
    problems are left after the last round, the last version that passed the code checks is kept and the problems are
    printed as warnings. An unreadable review is a warning too. `--no-review` skips the step;
    `--review-reasoning-effort` gives the reviewer its own reasoning effort (on reasoning models a low effort writes
    well but reviews poorly), and `--review-max-tokens` (default 6000) leaves it room to think and still answer. On
    Groq's free tier the prompt and this limit together must stay under 8000 tokens per minute.
-5. **Repair loop:** when a check fails, the problems go back to the model with its last answer, up to `--rounds`
+6. **Repair loop:** when a check fails, the problems go back to the model with its last answer, up to `--rounds`
    attempts per step (default 3). A step that still fails stops the run and prints the problems.
-6. **Ink:** code renders the story in the pipeline's conventions: `#speaker:`, `#ending:` on the last line of an
+7. **Ink:** code renders the story in the pipeline's conventions: `#speaker:`, `#ending:` on the last line of an
    ending, `#maxlen:` on choices, one text per line, diverts on their own line, and a global `# title:` tag (the
    title in the demo's story menu). `--knot-prefix` puts a prefix on every knot name, so the line keys the tagger
    derives from them cannot collide with another story's. The header records the generator
    version, the model, the brief's hash and the date. Line keys are left to the pipeline's tagger.
-7. **Compile:** the written story is compiled with [inklecate](https://github.com/inkle/ink/releases), the Ink
+8. **Compile:** the written story is compiled with [inklecate](https://github.com/inkle/ink/releases), the Ink
    command-line compiler, so a story Ink rejects fails the run (exit code 1; the file is kept for inspection).
    inklecate is found through `--inklecate`, `$INKLECATE` or the `PATH`; without it the step is skipped with a note.
    The compile is a gate, not part of the repair loop: the model returns lines, not Ink, so a compile error would be

@@ -1,0 +1,53 @@
+# The brief behind the demo's Night Ferry. Draft by the AI assistant, to be edited by the author.
+
+[story]
+title = "Night Ferry"
+premise = """
+The last ferry of the night crosses a wide, dark lake. The player is one of three passengers, with a young woman
+holding a heavy suitcase and a quiet man in a grey coat. Halfway across, the engine stops, and the radio picks up a
+message meant for someone on board.
+"""
+secret = """
+The young woman took the cash box from the hotel where she works, to pay a debt her younger brother cannot pay;
+it is in the suitcase. The man in the grey coat was sent by the hotel's owner to follow her and bring the money
+back quietly, without the police. The radio message is from the woman's brother, through the harbour office: the
+debt has been settled another way and she must not cross. The ferryman heard the harbour office before he left and
+stopped the engine on purpose, to give her time to hear it; he says the engine failed. The player sees all three
+of them and decides whom to help.
+"""
+tone = "quiet, uneasy, no gore; the truth comes out piece by piece, never in one speech"
+beats = [                  # turns the story must show; each needs a scene
+    "the engine stops halfway across",
+    "the radio picks up a message meant for someone on board",
+    "the man in the grey coat asks the player about the young woman",
+    "the player sees what is in the suitcase, or nearly does",
+    "the ferryman admits he stopped the engine on purpose",
+]
+
+[[characters]]
+id = "ferryman"
+description = "the ferryman, an old man of few words"
+
+[[characters]]
+id = "passenger"
+description = "a young woman travelling alone, carrying a heavy suitcase"
+
+[[characters]]
+id = "stranger"
+description = "a quiet man in a grey coat, polite and watchful"
+
+[shape]
+scenes = [8, 10]           # how many scenes
+lines_per_scene = [4, 9]   # lines in each scene
+choice_points = 3          # at least this many scenes end in a choice
+endings = 3                # exactly this many endings
+
+[limits]
+max_line_length = 100      # characters; longer lines overflow the dialogue box at 150% text size
+max_choice_length = 40
+min_words = 2              # shorter lines are fragments
+max_overlap = 0.8          # a line of 5+ words is a repeat when an earlier one has this share of its words
+
+[avoid]
+themes = ["resemblance to any existing book, film or game", "stereotypes about mental illness"]
+phrases = ["a pause, three more", "little did", "suddenly", "blood ran cold"]

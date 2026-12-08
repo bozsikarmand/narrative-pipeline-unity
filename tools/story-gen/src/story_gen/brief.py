@@ -26,6 +26,7 @@ class Brief:
     title: str
     premise: str
     tone: str = ""
+    secret: str = ""
     beats: list[str] = field(default_factory=list)
     characters: list[Character] = field(default_factory=list)
     scenes: tuple[int, int] = (5, 9)
@@ -71,6 +72,7 @@ def parse_brief(text: str, where: str = "brief") -> Brief:
         title=story["title"],
         premise=story["premise"].strip(),
         tone=story.get("tone", "").strip(),
+        secret=story.get("secret", "").strip(),
         beats=[str(b).strip() for b in story.get("beats", [])],
         characters=characters,
         scenes=_range(shape.get("scenes", [5, 9]), f"{where}: shape.scenes"),

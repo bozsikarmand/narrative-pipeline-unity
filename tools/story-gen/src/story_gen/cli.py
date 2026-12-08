@@ -9,7 +9,7 @@ from pathlib import Path
 
 from .brief import BriefError, load_brief
 from .compile import compile_ink, find_inklecate
-from .generate import GenerationError, generate, make_outline
+from .generate import GenerationError, generate, make_bible, make_outline
 from .llm import LlmError, OpenAICompatibleClient
 from .outline import parse_outline
 
@@ -27,7 +27,8 @@ def _client(args, reasoning_effort: str | None = None, max_tokens: int | None = 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="story-gen", description="Generate an Ink story from a brief.")
     sub = p.add_subparsers(dest="command", required=True)
-    for name, help_text in (("outline", "plan the scene graph only, as JSON"),
+    for name, help_text in (("outline", ("plan the scene graph only, as JSON (with the story bible when the "
+                                         "brief has a secret)")),
                             ("write", "write the whole story as Ink")):
         s = sub.add_parser(name, help=help_text)
         s.add_argument("brief", help="brief file (TOML)")
@@ -70,9 +71,13 @@ def main(argv: list[str] | None = None) -> int:
         client = _client(args)
         out = Path(args.out)
         if args.command == "outline":
-            outline, rounds = make_outline(brief, client, args.rounds)
+            bible, note = None, ""
+            if brief.secret:
+                bible, bible_rounds = make_bible(brief, client, args.rounds)
+                note = f"; story bible accepted in round {bible_rounds}"
+            outline, rounds = make_outline(brief, client, args.rounds, bible)
             out.write_text(json.dumps(outline.to_json(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-            print(f"{out}: {len(outline.scenes)} scenes, outline accepted in round {rounds}")
+            print(f"{out}: {len(outline.scenes)} scenes, outline accepted in round {rounds}{note}")
             return 0
         outline = parse_outline(json.loads(Path(args.outline).read_text(encoding="utf-8"))) if args.outline else None
         review_client, reviewer = None, "the same model"

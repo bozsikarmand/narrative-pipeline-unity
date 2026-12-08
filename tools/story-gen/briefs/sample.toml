@@ -6,6 +6,7 @@ premise = """
 The last ferry of the night crosses a wide, dark lake. The player is one of three passengers. Halfway across, the
 engine stops, and the radio picks up a message meant for someone on board.
 """
+# secret = "..."         # optional: what is really going on; the model first writes a story bible from it
 tone = "quiet, uneasy, no gore; the strangeness is never fully explained"
 beats = [                  # turns the story must show; each needs a scene
     "the engine stops halfway across",

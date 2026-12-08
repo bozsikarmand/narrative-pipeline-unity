@@ -79,3 +79,21 @@ Trial runs with the sample brief: `qwen3:8b` (local) often could not follow a re
 103-character line, within five rounds. `openai/gpt-oss-120b` on Groq, writing at low and reviewing at high reasoning
 effort, produced a complete story in which two or three lines of about 40 still needed a human edit. The Groq free
 tier allows 200,000 tokens a day for that model, about three to five full runs with the reviewer.
+
+## Story bible (2026-12-08)
+
+The first *Night Ferry* passed every check and still did not add up: each scene was written from the outline and the
+end of the previous scene, so the model invented hints that no later scene used, and the brief itself gave no truth
+to agree with. Two changes followed:
+
+- **An optional `secret` in the brief** and a **story bible** step before the outline: the truth, a few concrete
+  clues, what each character wants, knows and hides, and what each ending means. Code checks it like any other answer.
+  The outline gives every scene a purpose, assigns every clue to a scene and gives every ending one meaning; every
+  scene is written with the bible in view, and the reviewer also reports lines that contradict it.
+- **A richer brief** for the demo story (`briefs/night-ferry.toml`): three characters, five beats, three choice
+  points and three endings.
+
+Considered and not chosen: passing the whole story so far to every scene (more tokens on Groq's free tier, and it
+does not give the model a truth to aim at); a final whole-story review pass (finds contradictions after the fact,
+when the bible prevents most of them). Without a `secret` the outline prompt is unchanged (a test checks it), so a
+brief without one plans as before.

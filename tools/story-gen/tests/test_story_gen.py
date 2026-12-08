@@ -1,6 +1,6 @@
 import datetime as dt
-import re
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -358,7 +358,7 @@ def test_lines_that_share_only_function_words_are_not_repeats():
 
 # --- reviewer -------------------------------------------------------------------------------------------------------
 
-from story_gen.review import ReviewUnreadable, ancestors, parse_review, review_prompt  # noqa: E402
+from story_gen.review import ReviewUnreadable, ancestors, parse_review, review_prompt
 
 
 def review(*items):
@@ -466,6 +466,7 @@ def test_the_reviewer_can_use_its_own_client():
 
 def test_an_empty_answer_is_retried_and_never_cached(tmp_path, monkeypatch):
     import io
+
     from story_gen import llm
 
     answers = [{"choices": [{"message": {"content": ""}, "finish_reason": "stop"}]},
@@ -480,6 +481,7 @@ def test_an_empty_answer_is_retried_and_never_cached(tmp_path, monkeypatch):
 
 def test_max_tokens_goes_into_the_request_and_the_cache_key(tmp_path, monkeypatch):
     import io
+
     from story_gen import llm
 
     sent = []
@@ -510,6 +512,7 @@ def test_the_narrator_never_speaks_in_the_first_person_outside_quotes():
 def test_a_long_rate_limit_wait_stops_with_a_clear_error(tmp_path, monkeypatch):
     import email.message
     import urllib.error
+
     from story_gen import llm
 
     def urlopen(request, timeout):
@@ -600,3 +603,165 @@ def test_a_generated_story_compiles_with_the_real_inklecate():
     result = compile_ink(run.ink, find_inklecate())
     assert result.ok, result.errors
     assert json.loads(result.json)["inkVersion"] >= 20
+
+
+# --- Story bible (a brief with a secret) ---
+
+from story_gen.bible import Bible, parse_bible, validate_bible
+
+SECRET_BRIEF = parse_brief("""
+[story]
+title = "Test"
+premise = "A test."
+secret = "The guard is the player's brother, who left home years ago."
+[[characters]]
+id = "guard"
+description = "a guard"
+[shape]
+scenes = [3, 5]
+lines_per_scene = [1, 3]
+choice_points = 1
+endings = 2
+""")
+
+BIBLE = {
+    "truth": "The guard is your brother, who left home ten years ago after a quarrel and never wrote back to anyone.",
+    "clues": ["The guard hums the song your mother used to sing.", "A scar runs across his left hand, like yours.",
+              "He calls the town by its old name, the one only locals use."],
+    "characters": {"guard": "Wants you to leave before you recognise him; knows who you are; hides his name."},
+    "endings": ["You go in and he lets you, without a word: the quarrel stays unspoken.",
+                "You walk away and never learn who he was; he watches you go."],
+}
+
+BIBLE_OUTLINE = {"scenes": [
+    {"id": "gate", "summary": "You reach the gate.", "purpose": "The guard seems to know you.", "clues": [1, 2],
+     "choices": [{"text": "Knock", "to": "inside"}, {"text": "Walk away", "to": "road"}]},
+    {"id": "inside", "summary": "The guard lets you in.", "purpose": "He says the old name.", "clues": [3],
+     "ending": "inside", "meaning": 1},
+    {"id": "road", "summary": "You walk the road.", "purpose": "Distance.", "next": "dawn"},
+    {"id": "dawn", "summary": "Dawn comes.", "purpose": "Alone.", "ending": "alone", "meaning": 2},
+]}
+
+
+def outline_with_bible(data=None, bible=None):
+    outline = parse_outline(data or BIBLE_OUTLINE)
+    outline.bible = parse_bible(bible or BIBLE)
+    return outline
+
+
+def test_the_brief_reads_a_secret():
+    assert SECRET_BRIEF.secret.startswith("The guard is the player's brother")
+    assert BRIEF.secret == ""
+
+
+def test_a_good_bible_has_no_problems():
+    assert validate_bible(parse_bible(BIBLE), SECRET_BRIEF) == []
+
+
+def test_bible_problems_are_reported_in_words():
+    bad = parse_bible({"truth": "He is your brother.", "clues": ["A song.", "A song."],
+                       "characters": {"stranger": "x"}, "endings": ["Same.", "same"]})
+    problems = validate_bible(bad, SECRET_BRIEF)
+    assert "truth must explain in at least 15 words what is really going on" in problems
+    assert "give 3 to 8 clues; there are 2" in problems
+    assert "clue 1 must be a concrete sentence: something the player can see or hear" in problems
+    assert "clue 2 repeats an earlier clue" in problems
+    assert "characters has no entry for 'guard': what they want and what they know" in problems
+    assert "characters has 'stranger', which is not in the brief; use only: guard" in problems
+    assert "two endings mean the same; each ending must mean something different" in problems
+
+
+def test_an_outline_with_a_bible_needs_purposes_clues_and_ending_meanings():
+    assert validate_outline(outline_with_bible(), SECRET_BRIEF) == []
+    data = json.loads(json.dumps(BIBLE_OUTLINE))
+    del data["scenes"][2]["purpose"]
+    data["scenes"][0]["clues"] = [1, 9]           # clue 2 unused, clue 9 unknown
+    del data["scenes"][1]["meaning"]
+    data["scenes"][3]["meaning"] = 2
+    data["scenes"][2]["meaning"] = 1              # not an ending
+    problems = validate_outline(outline_with_bible(data), SECRET_BRIEF)
+    assert "scene 'road' has no purpose: say what it reveals or changes" in problems
+    assert "scene 'gate' lists clue 9; the bible has clues 1 to 3" in problems
+    assert "no scene shows clue 2 ('A scar runs across his left hand, like yours.'); list it in a scene's \"clues\"" \
+        in problems
+    assert any(p.startswith("ending scene 'inside' needs a \"meaning\"") for p in problems)
+    assert "scene 'road' has a meaning but is not an ending; remove it" in problems
+
+
+def test_two_endings_may_not_share_a_meaning():
+    data = json.loads(json.dumps(BIBLE_OUTLINE))
+    data["scenes"][3]["meaning"] = 1
+    problems = validate_outline(outline_with_bible(data), SECRET_BRIEF)
+    assert "bible ending 1 is used by more than one ending; each ending means something different" in problems
+
+
+def test_the_bible_is_saved_with_the_outline_and_read_back():
+    outline = outline_with_bible()
+    data = outline.to_json()
+    assert data["bible"]["truth"] == BIBLE["truth"]
+    assert data["scenes"][1]["meaning"] == 1 and data["scenes"][0]["clues"] == [1, 2]
+    again = parse_outline(json.loads(json.dumps(data)))
+    assert again.bible == outline.bible and again.scene("gate").purpose == "The guard seems to know you."
+    assert "bible" not in outline.to_json(with_bible=False)
+
+
+def test_without_a_secret_the_outline_prompt_is_unchanged():
+    from story_gen.generate import outline_prompt
+    prompt = outline_prompt(BRIEF)
+    assert "purpose" not in prompt and "clues" not in prompt and "\n\nPlan the story" in prompt
+
+
+def test_generate_with_a_secret_writes_the_bible_first_and_gives_it_to_every_scene():
+    client = FakeClient(
+        json.dumps(BIBLE),
+        json.dumps(BIBLE_OUTLINE),
+        lines(("narrator", "The guard hums an old song."), ("guard", "State your business.")),  # gate
+        review((1, "The guard hums an old song.", "contradiction", "He would not hum it yet.")),
+        lines(("narrator", "The gate is shut tight."), ("guard", "State your business.")),     # gate, repaired
+        NO_PROBLEMS,
+        lines(("guard", "Welcome back to Oldbridge.")), NO_PROBLEMS,                         # inside
+        lines(("narrator", "The road is long and empty.")), NO_PROBLEMS,                     # road
+        lines(("narrator", "The sun comes up over the hills.")), NO_PROBLEMS,                # dawn
+    )
+    run = generate(SECRET_BRIEF, client, "m", review=True, today=dt.date(2026, 12, 8))
+    assert run.rounds["bible"] == 1 and run.rounds["outline"] == 1 and run.rounds["gate"] == 2
+    assert "The secret behind the story" in client.requests[0][1]["content"]
+    outline_request = client.requests[1][1]["content"]
+    assert "The guard hums the song your mother used to sing." in outline_request
+    assert '"meaning": 1' in outline_request
+    gate = client.requests[2][1]["content"]
+    assert "Story bible (for you, not for the player" in gate
+    assert "Purpose of this scene: The guard seems to know you." in gate
+    assert "Show this clue through something seen or said, without explaining it: A scar runs" in gate
+    assert '"bible"' not in gate  # the bible is shown once, not again inside the outline JSON
+    inside = client.requests[6][1]["content"]
+    assert "What this ending means: You go in and he lets you, without a word" in inside
+    gate_review = client.requests[3][1]["content"]
+    assert '"contradiction"' in gate_review and "Story bible (what is really true" in gate_review
+    assert "reviewer: contradicts the story bible or the story so far; He would not hum it yet." in \
+        client.requests[4][3]["content"]
+    assert run.outline.bible.truth == BIBLE["truth"]
+    assert "// The model first wrote a story bible from the brief's secret" in run.ink
+    assert "for speakers, repeated events and contradictions with the bible." in run.ink
+
+
+def test_without_a_bible_the_reviewer_may_not_report_contradictions():
+    scene = [Line("narrator", "The gate is shut.")]
+    reply = review((1, "The gate is shut.", "contradiction", "x"))
+    assert parse_review(reply, "gate", scene) == []
+    prompt = review_prompt(BRIEF, "gate", scene, [])
+    assert "contradiction" not in prompt and "two kinds" in prompt
+
+
+def test_a_saved_outline_without_a_bible_is_refused_when_the_brief_has_a_secret():
+    with pytest.raises(GenerationError, match="the outline has no bible"):
+        generate(SECRET_BRIEF, FakeClient(), "m", outline=parse_outline(BIBLE_OUTLINE))
+
+
+def test_the_bible_step_is_repaired_like_the_others():
+    from story_gen.generate import make_bible
+    short = dict(BIBLE, truth="He is your brother.")
+    client = FakeClient(json.dumps(short), json.dumps(BIBLE))
+    bible, rounds = make_bible(SECRET_BRIEF, client)
+    assert rounds == 2 and isinstance(bible, Bible)
+    assert "truth must explain in at least 15 words" in client.requests[1][3]["content"]

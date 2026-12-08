@@ -11,6 +11,14 @@ import json
 from dataclasses import dataclass, field
 
 from . import __version__
+from .bible import (
+    Bible,
+    BibleError,
+    bible_prompt,
+    bible_text,
+    parse_bible,
+    validate_bible,
+)
 from .brief import Brief
 from .ink import Line, render, validate_lines
 from .llm import ChatClient, LlmError, extract_json
@@ -32,7 +40,7 @@ class GenerationError(RuntimeError):
 
 @dataclass
 class Run:
-    outline: Outline
+    outline: Outline  # with its bible, when the brief has a secret
     lines: dict[str, list[Line]]
     ink: str
     rounds: dict[str, int] = field(default_factory=dict)
@@ -52,10 +60,25 @@ def _brief_text(brief: Brief) -> str:
     return "\n".join(parts)
 
 
-def outline_prompt(brief: Brief) -> str:
-    lo, hi = brief.scenes
-    return f"""{_brief_text(brief)}
+def _bible_outline_rules(bible: Bible | None) -> str:
+    if bible is None:
+        return ""
+    return f"""
+{bible_text(bible)}
 
+Every scene has a "purpose": one sentence on what it reveals or changes, so that the story builds towards the truth.
+List in "clues" the numbers of the clues the scene shows; every clue must be shown in at least one scene, and the
+clues should come out gradually, not all at once. Every ending scene has a "meaning": the number of the bible ending
+it plays out; each bible ending is used by exactly one ending.
+"""
+
+
+def outline_prompt(brief: Brief, bible: Bible | None = None) -> str:
+    lo, hi = brief.scenes
+    extra = ', "purpose": "...", "clues": [1]' if bible else ""
+    ending_extra = ', "meaning": 1' if bible else ""
+    return f"""{_brief_text(brief)}
+{_bible_outline_rules(bible)}
 Plan the story as a graph of {lo} to {hi} scenes. The first scene is the start.
 Every scene ends in exactly one way:
 - "choices": two or more choices the player can make, each leading to a scene ("to"), or
@@ -69,9 +92,9 @@ Choice texts are what the player clicks: first person or imperative, at most {br
 Scene ids are lower_snake_case.
 
 Answer with JSON only:
-{{"scenes": [{{"id": "...", "summary": "what happens, two or three sentences",
+{{"scenes": [{{"id": "...", "summary": "what happens, two or three sentences"{extra},
   "choices": [{{"text": "...", "to": "scene_id"}}], "beats": [1]}}, {{"id": "...", "summary": "...", "next": "scene_id"}},
-  {{"id": "...", "summary": "...", "ending": "ending_name"}}]}}"""
+  {{"id": "...", "summary": "...", "ending": "ending_name"{ending_extra}}}]}}"""
 
 
 def scene_prompt(brief: Brief, outline: Outline, scene_id: str, previous: list[Line] | None) -> str:
@@ -85,15 +108,24 @@ def scene_prompt(brief: Brief, outline: Outline, scene_id: str, previous: list[L
         exit_text = f"This is the ending {scene.ending!r}: the last line closes the story."
     prev = "\n".join(f"{l.speaker}: {l.text}" for l in previous) if previous else "(this is the first scene)"
     beats = "".join(f"\nThis scene must show: {brief.beats[b - 1]}" for b in scene.beats)
-    return f"""{_brief_text(brief)}
+    bible, story_bible, purpose = outline.bible, "", ""
+    if bible is not None:
+        story_bible = f"\n\nStory bible (for you, not for the player; every line must agree with it):\n{bible_text(bible)}"
+        if scene.purpose:
+            purpose += f"\nPurpose of this scene: {scene.purpose}"
+        purpose += "".join(f"\nShow this clue through something seen or said, without explaining it: "
+                           f"{bible.clues[c - 1]}" for c in scene.clues if 1 <= c <= len(bible.clues))
+        if scene.ending is not None and scene.meaning and 1 <= scene.meaning <= len(bible.endings):
+            purpose += f"\nWhat this ending means: {bible.endings[scene.meaning - 1]}"
+    return f"""{_brief_text(brief)}{story_bible}
 
 Story outline:
-{json.dumps(outline.to_json(), ensure_ascii=False)}
+{json.dumps(outline.to_json(with_bible=False), ensure_ascii=False)}
 
 The scene just before this one ended with:
 {prev}
 
-Write scene {scene_id!r}: {scene.summary}{beats}
+Write scene {scene_id!r}: {scene.summary}{beats}{purpose}
 {exit_text}
 
 Rules:
@@ -124,13 +156,31 @@ def _ask(client: ChatClient, prompt: str, problems: list[str] | None, last_reply
     return client.complete(messages)
 
 
-def make_outline(brief: Brief, client: ChatClient, rounds: int = 3) -> tuple[Outline, int]:
-    prompt, problems, reply, before = outline_prompt(brief), None, None, None
+def make_bible(brief: Brief, client: ChatClient, rounds: int = 3) -> tuple[Bible, int]:
+    """The story bible, from the brief's secret, with the same repair loop as the other steps."""
+    prompt, problems, reply, before = bible_prompt(brief, _brief_text(brief)), None, None, None
+    for attempt in range(1, rounds + 1):
+        reply = _ask(client, prompt, problems, reply, attempt, problems is not None and problems == before)
+        before = problems
+        try:
+            bible = parse_bible(extract_json(reply))
+            problems = validate_bible(bible, brief)
+        except (ValueError, BibleError) as e:
+            problems = [str(e)]
+        if not problems:
+            return bible, attempt
+    raise GenerationError("bible", problems or [])
+
+
+def make_outline(brief: Brief, client: ChatClient, rounds: int = 3,
+                 bible: Bible | None = None) -> tuple[Outline, int]:
+    prompt, problems, reply, before = outline_prompt(brief, bible), None, None, None
     for attempt in range(1, rounds + 1):
         reply = _ask(client, prompt, problems, reply, attempt, problems is not None and problems == before)
         before = problems
         try:
             outline = parse_outline(extract_json(reply))
+            outline.bible = bible  # the model answers with scenes only; the bible is the one it was given
             problems = validate_outline(outline, brief)
         except (ValueError, OutlineError) as e:
             problems = [str(e)]
@@ -169,7 +219,8 @@ def write_scene(brief: Brief, outline: Outline, scene_id: str, previous: list[Li
         if not review:
             return lines, attempt, []
         try:
-            problems = review_scene(review_client or client, brief, scene_id, lines, story_so_far or [])
+            problems = review_scene(review_client or client, brief, scene_id, lines, story_so_far or [],
+                                    outline.bible)
         except (ReviewUnreadable, LlmError) as e:
             return lines, attempt, [f"scene {scene_id!r}: the review could not be read ({e}); lines kept unreviewed"]
         if not problems:
@@ -185,8 +236,18 @@ def generate(brief: Brief, client: ChatClient, model: str, rounds: int = 3,
              review_client: ChatClient | None = None, reviewer: str = "the same model", knot_prefix: str = "") -> Run:
     used: dict[str, int] = {}
     if outline is None:
-        outline, used["outline"] = make_outline(brief, client, rounds)
+        bible = None
+        if brief.secret:
+            bible, used["bible"] = make_bible(brief, client, rounds)
+        outline, used["outline"] = make_outline(brief, client, rounds, bible)
     else:
+        if brief.secret and outline.bible is None:
+            raise GenerationError("outline", [("the brief has a secret, but the outline has no bible; plan a new "
+                                               "outline, or add the bible to it")])
+        if outline.bible is not None:
+            problems = validate_bible(outline.bible, brief)
+            if problems:
+                raise GenerationError("bible", problems)
         problems = validate_outline(outline, brief)
         if problems:
             raise GenerationError("outline", problems)
@@ -209,12 +270,17 @@ def generate(brief: Brief, client: ChatClient, model: str, rounds: int = 3,
             warnings[s.id] = found
         earlier += [l.text for l in lines[s.id]]
     provenance = [
-        f"Generated by story-gen {__version__} with model {model} from brief {brief.digest} on "
-        f"{(today or dt.date.today()).isoformat()}.",
+        (f"Generated by story-gen {__version__} with model {model} from brief {brief.digest} on "
+         f"{(today or dt.date.today()).isoformat()}."),
         "Line keys (#id:) are added by the pipeline's tagger.",
     ]
+    if outline.bible is not None:
+        provenance.insert(1, "The model first wrote a story bible from the brief's secret (the truth, clues, what "
+                             "each character wants, what each ending means); every scene was written with it.")
     if review:
-        provenance.insert(1, f"Each scene was reviewed by {reviewer} for speakers and repeated events.")
+        checks = "speakers, repeated events and contradictions with the bible" if outline.bible else \
+            "speakers and repeated events"
+        provenance.insert(len(provenance) - 1, f"Each scene was reviewed by {reviewer} for {checks}.")
     return Run(outline, lines, render(outline, lines, brief, provenance, knot_prefix), used, warnings)
 
 

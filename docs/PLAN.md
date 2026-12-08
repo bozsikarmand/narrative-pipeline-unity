@@ -253,6 +253,9 @@ Design and alternatives: [ADR 0010](adr/0010-story-generator-gated-by-the-pipeli
    repair loop that returns the problems to the model with a round limit; ✅ the finished story is compiled with
    inklecate (a gate, not part of the repair loop: the model returns lines, not Ink).
 5. Originality: ✅ a stock-phrase list. Still open: exact-phrase web search for distinctive sentences.
+5a. ✅ Story bible: an optional `secret` in the brief; the model writes the truth, clues, characters' aims and
+   ending meanings first; the outline assigns them to scenes, every scene is written with them, and the reviewer
+   reports contradictions. Next: regenerate *Night Ferry* from the richer `briefs/night-ferry.toml`.
 6. ✅ Provenance header in the `.ink` (generator version, model, brief hash, date, reviewer); answer cache.
 7. ✅ Tests with a fake model client, as in `translation-qa`; CI runs them without a model (`ci/story-gen.sh`).
 8. End to end: brief → story → tagger → export → Hungarian translation (✋) → checks → WebGL build.
@@ -262,10 +265,10 @@ Design and alternatives: [ADR 0010](adr/0010-story-generator-gated-by-the-pipeli
    README: what is generated, what is the author's, and the measured cost and time of a run.
 
 ## Open decisions
-- Package id: `dev.armands.narrative-pipeline` (from the domain) – keep?
+- Package id: decided `dev.armands.narrative-pipeline` (from the domain), 2026-12-08.
 - Licence: code MIT; the story text CC BY-NC 4.0 (decided 2026-12-07, `LICENSE-STORY.md`).
-- Primary exchange format: PO (Poedit-friendly) recommended, XLIFF secondary.
+- Exchange format: decided PO as primary (Poedit-friendly), XLIFF secondary, 2026-12-08.
 - WebGL demo location: decided narrative.armands.dev (2026-12-07), like the other demos on armands.dev subdomains.
-- Render pipeline: Built-in (simpler, smaller WebGL) recommended over URP.
+- Render pipeline: decided Built-in (simpler, smaller WebGL) over URP, 2026-12-08.
 - Story generator (step 11): default model or service. Decided: inklecate compiles generated stories outside Unity.
   Decided: the generated story sits next to the demo story, chosen from a story menu.
