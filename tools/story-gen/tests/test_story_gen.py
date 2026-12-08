@@ -9,7 +9,15 @@ from story_gen import cli
 from story_gen.brief import BriefError, load_brief, parse_brief
 from story_gen.generate import GenerationError, generate, make_outline
 from story_gen.ink import Line, validate_lines
-from story_gen.originality import BraveSearch, check, clauses, distinctive, ink_texts
+from story_gen.originality import (
+    BraveSearch,
+    check,
+    clauses,
+    distinctive,
+    ink_texts,
+    plot_resemblances,
+    similar,
+)
 from story_gen.outline import parse_outline, validate_outline
 
 SAMPLE = Path(__file__).parents[1] / "briefs" / "sample.toml"
@@ -981,3 +989,49 @@ def test_originality_command_reports_matches_with_exit_code_1(tmp_path, monkeypa
 
     monkeypatch.setattr(BraveSearch, "search", lambda self, q: [])
     assert cli.main(["originality", str(ink), "--no-cache"]) == 0
+
+
+def test_a_reworded_clause_is_similar_and_a_loose_one_is_not():
+    phrase = "the harbour bell has rung for nobody since the winter storms"
+    query = "harbour bell rung nobody since winter storms"
+    search = FakeSearch({query: [
+        {"url": "https://narrative.armands.dev/", "title": "", "description": phrase},
+        {"url": "https://example.org/loose", "title": "Storms", "description": "Winter storms closed the harbour."},
+        {"url": "https://example.org/long", "title": "",
+         "description": "Since the winter storms the harbour bell has rung for nobody, the old keeper told the young "
+                        "reporters from the city newspaper on a grey wet afternoon."},
+        {"url": "https://example.org/reworded", "title": "Poem",
+         "description": "Gulls again. Since the storms of winter the harbour&#39;s bell has rung for nobody at all."},
+    ]})
+    found = similar([phrase, "Short and plain words here"], search)
+    assert search.queries == [query]
+    # 6 shared of 7 content words each: "harbour's" is not stemmed to "harbour"
+    assert [(s.url, round(s.share, 2)) for s in found] == [("https://example.org/reworded", 0.86)]
+    assert found[0].sentence == "Since the storms of winter the harbour's bell has rung for nobody at all."
+
+
+def test_plot_check_reads_named_works_and_rejects_an_unreadable_answer():
+    client = FakeClient(json.dumps({"resembles": [
+        {"work": "The Monkey's Paw", "creator": "W. W. Jacobs", "how": "Three wishes come true at a cost.",
+         "closeness": "plot"},
+        {"work": "Untitled", "how": "x", "closeness": "vibes"},
+        {"title": "no work field"},
+    ]}), "no JSON here")
+    found = plot_resemblances(["The paw grants three wishes."], client)
+    assert [(r.work, r.creator, r.closeness) for r in found] == [("The Monkey's Paw", "W. W. Jacobs", "plot"),
+                                                                ("Untitled", "unknown", "unspecified")]
+    assert "The paw grants three wishes." in client.requests[0][0]["content"]
+    with pytest.raises(ValueError):
+        plot_resemblances(["x"], client)
+
+
+def test_originality_reports_plot_findings_without_a_web_search(tmp_path, capsys):
+    import argparse
+    args = argparse.Namespace(no_cache=True, cache=str(tmp_path), ignore=None, originality_max=15, similarity=0.7)
+    client = FakeClient(json.dumps({"resembles": [{"work": "W", "creator": "C", "how": "H", "closeness": "premise"}]}),
+                        "unreadable")
+    assert cli._originality(ORIGINALITY_INK, "t.ink", args, web=False, client=client) == 1
+    out = capsys.readouterr()
+    assert "plot: 1 resemblance(s) named" in out.out and "the plot may follow W (C), premise: H" in out.err
+    assert cli._originality(ORIGINALITY_INK, "t.ink", args, web=False, client=client) == 0
+    assert "plot check: unreadable answer" in capsys.readouterr().err

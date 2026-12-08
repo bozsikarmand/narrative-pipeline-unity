@@ -117,7 +117,11 @@ ordinary use of Claude Code, and a tool in a public repository has to run on the
 
 `story-gen originality` (and `write --originality-search brave`) searches a story's most distinctive clauses, six or
 more words between punctuation, as exact phrases with the Brave Search API, and reports a page whose title or snippet
-holds the same words in order. A match is a warning, not a gate: the author decides. Brave was chosen because its
+holds the same words in order. Their content words are also searched without quotes, and a snippet sentence that
+shares most of the longer one's content words is reported as a rewording. A third check asks a model whether the plot
+follows a known work in specific details (`--model`, or `write --plot-check`): text search cannot see a retold plot.
+Every finding is a warning, not a gate: the author decides. A control story, a reworded line of Poe and *The Monkey's
+Paw* retold in other words, was caught by both new checks. Brave was chosen because its
 monthly credit covers about 1,000 searches, enough for dozens of stories, and it has its own index. Considered and
 not chosen: Google's Custom Search JSON API (closed to new customers, discontinued on 2027-01-01), Bing's Search API
 (retired), and plagiarism services such as Copyleaks or Winston AI, which also find paraphrases but have only small or

@@ -1,16 +1,23 @@
-"""Originality check: a story's most distinctive clauses searched on the web as exact phrases.
+"""Originality checks: is a story, or part of it, taken from a known text?
 
-A language model rarely copies a known text word for word, but when it does, a clause of six or more uncommon words
-in a row is how it shows. This module picks such clauses from a story, asks a search engine (the Brave Search API)
-for each one in quotes, and reports a page whose title or snippet holds the same words in the same order. Search
-engines treat quotes loosely, so a result that does not show the phrase itself is not counted.
+Three checks, from the word to the plot:
+- exact: a language model rarely copies a known text word for word, but when it does, a clause of six or more
+  uncommon words in a row is how it shows. The most distinctive clauses are searched in quotes (Brave Search API),
+  and a page counts when its title or snippet holds the same words in the same order. Search engines treat quotes
+  loosely, so a result that does not show the phrase itself is not counted.
+- similar: a lightly reworded sentence keeps most of its content words and about its length. The same clauses'
+  content words are searched without quotes, and a sentence of a result's snippets counts when the content words
+  (stemmed) the two share are most of the longer one's.
+- plot: a story can follow a known work without sharing a sentence with it. A language model reads the whole story
+  and names a published work it closely resembles in specific details, if any. The model can be wrong.
 
-A match is a warning for the author, not a failure of the run: a short clause can match by chance.
+Every finding is a warning for the author, not a failure of the run: a clause can match by chance.
 """
 
 from __future__ import annotations
 
 import hashlib
+import html
 import json
 import re
 import sys
@@ -23,13 +30,19 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from . import __version__
-from .ink import _STOP, normalize
-from .llm import Usage
+from .ink import _STOP, normalize, stems
+from .llm import ChatClient, Usage, extract_json
 
 BRAVE_URL = "https://api.search.brave.com/res/v1/web/search"
 BRAVE_KEY_ENV = "BRAVE_API_KEY"
 # A clause shorter than this matches too much by chance to say anything.
 CLAUSE_MIN_WORDS = 6
+# A snippet sentence is similar when the content words (stemmed) it shares with the clause are this share of the
+# longer of the two: a sentence that holds the clause's words among many others is not a rewording of it.
+SIMILARITY = 0.7
+# Fewer content words than this say too little to call two sentences similar ("Water starts to drip through your
+# ceiling" has four, and so has many a page about leaks).
+_SIMILAR_MIN_STEMS = 5
 # Where the demo's own stories are published: a match there is the story itself.
 DEFAULT_IGNORE = ("armands.dev", "narrative-pipeline-unity")
 
@@ -41,6 +54,7 @@ _CHOICE = re.compile(r"^[*+]+\s*(.*)$")
 _CLAUSE_BREAK = re.compile(r"\{[^}]*\}|[.,;:!?…—–()\"“”]|\s-\s|\s'|'\s|‘|’(?=\s|$)")
 _TAG = re.compile(r"\s#.*$")
 _HTML = re.compile(r"<[^>]+>")
+_SENTENCE = re.compile(r"(?<=[.!?…;])\s+|\s+[-–—|]\s+")
 
 
 class SearchError(RuntimeError):
@@ -52,6 +66,22 @@ class Match:
     phrase: str
     url: str
     title: str
+
+
+@dataclass
+class Similar:
+    phrase: str
+    sentence: str
+    url: str
+    share: float
+
+
+@dataclass
+class Resemblance:
+    work: str
+    creator: str
+    how: str
+    closeness: str
 
 
 def ink_texts(ink: str) -> list[str]:
@@ -155,9 +185,17 @@ class BraveSearch:
         raise SearchError("unreachable")
 
 
-def _shown(result: dict) -> str:
+def _parts(result: dict) -> list[str]:
     parts = [result.get("title") or "", result.get("description") or "", *(result.get("extra_snippets") or [])]
-    return normalize(_HTML.sub("", " ".join(parts)))
+    return [html.unescape(_HTML.sub("", p)) for p in parts]
+
+
+def _shown(result: dict) -> str:
+    return normalize(" ".join(_parts(result)))
+
+
+def _ignored(url: str, ignore: Sequence[str]) -> bool:
+    return any(part in url for part in ignore)
 
 
 def check(phrases: Sequence[str], search, ignore: Sequence[str] = DEFAULT_IGNORE) -> list[Match]:
@@ -167,7 +205,7 @@ def check(phrases: Sequence[str], search, ignore: Sequence[str] = DEFAULT_IGNORE
         want = normalize(phrase)
         for result in search.search(f'"{phrase}"'):
             url = result.get("url") or ""
-            if any(part in url for part in ignore):
+            if _ignored(url, ignore):
                 continue
             if want and f" {want} " in f" {_shown(result)} ":
                 matches.append(Match(phrase, url, result.get("title") or ""))
@@ -175,7 +213,77 @@ def check(phrases: Sequence[str], search, ignore: Sequence[str] = DEFAULT_IGNORE
     return matches
 
 
-def report(name: str, phrases: Sequence[str], matches: Sequence[Match]) -> None:
-    print(f"{name}: {len(phrases)} distinctive clause(s) searched on the web, {len(matches)} found elsewhere")
+def similar(phrases: Sequence[str], search, ignore: Sequence[str] = DEFAULT_IGNORE,
+            threshold: float = SIMILARITY) -> list[Similar]:
+    """For each phrase, the snippet sentence most like it, when the content words they share are at least
+    ``threshold`` of the longer one's. The search query is the phrase's content words without quotes."""
+    found = []
+    for phrase in phrases:
+        want = stems(phrase)
+        if len(want) < _SIMILAR_MIN_STEMS:
+            continue
+        query = " ".join(dict.fromkeys(w for w in normalize(phrase).split() if w not in _STOP))
+        best = None
+        for result in search.search(query):
+            url = result.get("url") or ""
+            if _ignored(url, ignore):
+                continue
+            for part in _parts(result):
+                for sentence in _SENTENCE.split(part):
+                    have = stems(sentence)
+                    if len(have) < _SIMILAR_MIN_STEMS:
+                        continue
+                    share = len(want & have) / max(len(want), len(have))
+                    if share >= threshold and (best is None or share > best.share):
+                        best = Similar(phrase, sentence.strip(), url, share)
+        if best:
+            found.append(best)
+    return found
+
+
+def plot_prompt(texts: Sequence[str]) -> str:
+    story = "\n".join(texts)
+    return f"""Below is the text of a short interactive story: its lines and choices in the order of the source, so \
+branches follow each other.
+
+Does it closely follow a specific published work (a story, novel, film, play, game, folk tale or urban legend) in its \
+plot, its premise or a particular scene? Conventions that many works share (a haunted house, a stranded boat, a \
+mysterious phone call, a twist ending) do not count: name a work only when the story resembles it in specific details, \
+and say which.
+
+Answer only with JSON:
+{{"resembles": [{{"work": "title", "creator": "author or studio, or unknown", \
+"how": "one sentence: the specific details both share", "closeness": "plot" or "premise" or "scene"}}]}}
+An empty list when no specific work comes to mind.
+
+The story:
+{story}
+"""
+
+
+def plot_resemblances(texts: Sequence[str], client: ChatClient) -> list[Resemblance]:
+    """Published works a model says the story closely resembles. Raises ValueError on an answer it cannot read."""
+    data = extract_json(client.complete([{"role": "user", "content": plot_prompt(texts)}]))
+    items = data.get("resembles") if isinstance(data, dict) else None
+    if not isinstance(items, list):
+        raise ValueError("the answer has no list of works")  # noqa: TRY004 (an unreadable answer, as in review)
+    found = []
+    for item in items[:5]:
+        if isinstance(item, dict) and isinstance(item.get("work"), str) and isinstance(item.get("how"), str):
+            closeness = item.get("closeness") if item.get("closeness") in ("plot", "premise", "scene") else "unspecified"
+            found.append(Resemblance(item["work"].strip(), str(item.get("creator") or "unknown").strip(),
+                                     item["how"].strip(), closeness))
+    return found
+
+
+def report(name: str, phrases: Sequence[str], matches: Sequence[Match], similars: Sequence[Similar] = (),
+           plot: Sequence[Resemblance] | None = None) -> None:
+    print(f"{name}: {len(phrases)} distinctive clause(s) searched on the web, {len(matches)} found elsewhere, "
+          f"{len(similars)} similar" + ("" if plot is None else f"; plot: {len(plot)} resemblance(s) named"))
     for m in matches:
         print(f'warning: found elsewhere: "{m.phrase}" in {m.url} ({_HTML.sub("", m.title)})', file=sys.stderr)
+    for s in similars:
+        print(f'warning: similar elsewhere ({s.share:.0%} of its words): "{s.phrase}" ~ "{s.sentence}" in {s.url}',
+              file=sys.stderr)
+    for r in plot or ():
+        print(f"warning: the plot may follow {r.work} ({r.creator}), {r.closeness}: {r.how}", file=sys.stderr)

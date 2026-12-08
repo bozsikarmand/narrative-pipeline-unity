@@ -16,12 +16,15 @@ from .llm import FallbackClient, LlmError, OpenAICompatibleClient, usage_of
 from .originality import (
     BRAVE_KEY_ENV,
     DEFAULT_IGNORE,
+    SIMILARITY,
     BraveSearch,
     SearchError,
     check,
     distinctive,
     ink_texts,
+    plot_resemblances,
     report,
+    similar,
 )
 from .outline import parse_outline
 
@@ -58,18 +61,31 @@ def _report_usage(started: float, clients: list, model: str) -> None:
                 print(f"story-gen: {role}{name}: {usage}", file=sys.stderr)
 
 
-def _originality(ink: str, name: str, args) -> int:
-    """Searches the story's most distinctive clauses on the web; returns how many were found elsewhere."""
-    key = os.environ.get(BRAVE_KEY_ENV, "")
-    if not key:
-        raise SearchError(f"{BRAVE_KEY_ENV} is not set")
-    search = BraveSearch(key, None if args.no_cache else args.cache)
-    phrases = distinctive(ink_texts(ink), args.originality_max)
-    matches = check(phrases, search, [*DEFAULT_IGNORE, *(args.ignore or [])])
-    report(name, phrases, matches)
-    if search.usage.requests:
-        print(f"story-gen: {search.describe()}: {search.usage.requests} request(s)", file=sys.stderr)
-    return len(matches)
+def _originality(ink: str, name: str, args, web: bool, client=None) -> int:
+    """The originality checks: on the web (exact and similar clauses) and, with a model client, the plot.
+
+    Returns the number of findings; each is printed as a warning."""
+    texts = ink_texts(ink)
+    phrases, matches, similars, plot = [], [], [], None
+    if web:
+        key = os.environ.get(BRAVE_KEY_ENV, "")
+        if not key:
+            raise SearchError(f"{BRAVE_KEY_ENV} is not set")
+        search = BraveSearch(key, None if args.no_cache else args.cache)
+        ignore = [*DEFAULT_IGNORE, *(args.ignore or [])]
+        phrases = distinctive(texts, args.originality_max)
+        matches = check(phrases, search, ignore)
+        exact = {m.phrase for m in matches}
+        similars = similar([p for p in phrases if p not in exact], search, ignore, args.similarity)
+        if search.usage.requests:
+            print(f"story-gen: {search.describe()}: {search.usage.requests} request(s)", file=sys.stderr)
+    if client is not None:
+        try:
+            plot = plot_resemblances(texts, client)
+        except ValueError as e:
+            print(f"warning: plot check: unreadable answer ({e})", file=sys.stderr)
+    report(name, phrases, matches, similars, plot)
+    return len(matches) + len(similars) + len(plot or [])
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -77,10 +93,16 @@ def main(argv: list[str] | None = None) -> int:
     sub = p.add_subparsers(dest="command", required=True)
     for name, help_text in (("outline", ("plan the scene graph only, as JSON (with the story bible when the "
                                          "brief has a secret)")),
-                            ("write", "write the whole story as Ink")):
+                            ("write", "write the whole story as Ink"),
+                            ("originality", ("check a story for text or a plot taken from elsewhere: its distinctive "
+                                            f"clauses on the web (Brave Search API, key in ${BRAVE_KEY_ENV}) and, "
+                                            "with --model, its plot; exit code 1 on a finding"))):
         s = sub.add_parser(name, help=help_text)
-        s.add_argument("brief", help="brief file (TOML)")
-        s.add_argument("-o", "--out", required=True, help="output file")
+        if name == "originality":
+            s.add_argument("ink", help="Ink file")
+        else:
+            s.add_argument("brief", help="brief file (TOML)")
+            s.add_argument("-o", "--out", required=True, help="output file")
         s.add_argument("--llm", default="ollama",
                        help="server preset: ollama, groq or anthropic (Claude; needs --extra anthropic and "
                             "ANTHROPIC_API_KEY) (default: ollama)")
@@ -89,7 +111,9 @@ def main(argv: list[str] | None = None) -> int:
         s.add_argument("--fallback-model", help="model for --fallback-llm (default for anthropic: claude-opus-5-5)")
         s.add_argument("--base-url", help="any OpenAI-compatible server instead of a preset")
         s.add_argument("--api-key-env", default="OPENAI_API_KEY", help="environment variable with the key for --base-url")
-        s.add_argument("--model", required=True)
+        s.add_argument("--model", required=name != "originality",
+                       help="model for the plot check; without it only the web is searched" if name == "originality"
+                       else None)
         s.add_argument("--temperature", type=float, default=0.7)
         s.add_argument("--seed", type=int, default=1)
         s.add_argument("--reasoning-effort", help="e.g. none, to turn thinking off on reasoning models")
@@ -115,30 +139,38 @@ def main(argv: list[str] | None = None) -> int:
     # minute, which counts the requested limit too (a larger one is refused with HTTP 413).
     sub.choices["write"].add_argument("--review-max-tokens", type=int, default=6000,
                                       help="answer limit for the reviewer call, reasoning included (default 6000)")
-    o = sub.add_parser("originality", help="search a story's most distinctive clauses on the web as exact phrases "
-                                           f"(Brave Search API, key in ${BRAVE_KEY_ENV}); exit code 1 if one is found")
-    o.add_argument("ink", help="Ink file")
-    o.add_argument("--cache", default=str(Path.home() / ".cache" / "story-gen"))
-    o.add_argument("--no-cache", action="store_true")
+    o = sub.choices["originality"]
+    o.add_argument("--no-search", action="store_true", help="skip the web search (only the plot check, with --model)")
     for s in (o, sub.choices["write"]):
         s.add_argument("--originality-max", type=int, default=15,
                        help="clauses to search, the most distinctive first (default 15)")
+        s.add_argument("--similarity", type=float, default=SIMILARITY,
+                       help=f"share of a clause's content words that makes a sentence similar (default {SIMILARITY})")
         s.add_argument("--ignore", action="append", metavar="TEXT",
                        help=f"skip result URLs containing TEXT (repeatable; always skipped: {', '.join(DEFAULT_IGNORE)})")
     sub.choices["write"].add_argument("--originality-search", choices=["brave"],
-                                      help="after writing, search the story's distinctive clauses on the web; a match "
-                                           "is a warning")
+                                      help="after writing, search the story's distinctive clauses on the web, word for "
+                                           "word and reworded; a finding is a warning")
+    sub.choices["write"].add_argument("--plot-check", action="store_true",
+                                      help="after writing, ask the reviewer model whether the plot follows a known "
+                                           "work; a finding is a warning")
     args = p.parse_args(argv)
     if args.command == "compile":
         return _compile_file(args)
     if args.command == "originality":
+        started = time.monotonic()
         try:
             path = Path(args.ink)
-            return 1 if _originality(path.read_text(encoding="utf-8"), path.name, args) else 0
-        except OSError as e:
+            ink = path.read_text(encoding="utf-8")
+            client = _client(args) if args.model else None
+            found = _originality(ink, path.name, args, web=not args.no_search, client=client)
+            if client is not None:
+                _report_usage(started, [("plot check ", client)], args.model)
+            return 1 if found else 0
+        except (OSError, ValueError) as e:
             print(f"story-gen: {e}", file=sys.stderr)
             return 2
-        except SearchError as e:
+        except (SearchError, LlmError) as e:
             print(f"story-gen: {e}", file=sys.stderr)
             return 1
 
@@ -174,8 +206,9 @@ def main(argv: list[str] | None = None) -> int:
             for p in problems:
                 print(f"warning: {p}", file=sys.stderr)
         _report_usage(started, [("writer ", client), ("reviewer ", review_client)], args.model)
-        if args.originality_search:
-            _originality(run.ink, out.name, args)
+        if args.originality_search or args.plot_check:
+            _originality(run.ink, out.name, args, web=bool(args.originality_search),
+                         client=(review_client or client) if args.plot_check else None)
         return _compile_check(run.ink, out.name, args.inklecate)
     except (BriefError, OSError, ValueError) as e:
         print(f"story-gen: {e}", file=sys.stderr)

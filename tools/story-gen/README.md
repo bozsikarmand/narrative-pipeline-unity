@@ -101,27 +101,44 @@ compile, 2 on bad input.
 ```bash
 # A line BRAVE_API_KEY=... in a file outside the repository, as for the model keys
 set -a; . ~/.config/story-gen/brave.env; set +a
-uv run story-gen originality ../../Assets/Demo/Story/night_ferry.ink   # any Ink story
-uv run story-gen write briefs/sample.toml -o story.ink ... --originality-search brave   # after writing
+uv run story-gen originality ../../Assets/Demo/Story/night_ferry.ink                 # on the web only
+uv run --extra anthropic story-gen originality story.ink --llm anthropic --model claude-opus-5-5   # and the plot
+uv run story-gen write briefs/sample.toml -o story.ink ... --originality-search brave --plot-check  # after writing
 ```
 
-A model rarely copies a known text word for word, but when it does, a run of uncommon words shows it. Code splits
-every line and choice into clauses at punctuation and Ink variables, keeps those of six or more words, and searches
-the `--originality-max` most distinctive (default 15; long, uncommon words first) as exact phrases with the
-[Brave Search API](https://brave.com/search/api/). Search engines treat quotes loosely, so a result counts only when
-its title or snippet holds the same words in the same order. Results from the demo's own site and repository are
-skipped (`--ignore` adds more). A match is a warning with the page's address: a short clause can match by chance, so
-the author decides. `originality` exits with 1 when a clause is found elsewhere; in `write` it does not change the exit
-code. Answers are cached like the model's, and the run prints the number of requests.
+Three checks, from the word to the plot. Each finding is a warning with its evidence; the author decides.
+`originality` exits with 1 on a finding; in `write` the checks do not change the exit code.
 
-Brave's Search plan comes with USD 5 of credit a month, about 1,000 searches; with the spending limit set to that
-amount it costs nothing. A plagiarism service would also find paraphrases, but none has a lasting free API, and it
-would keep the text; it can be used once by hand instead.
+1. **Word for word.** A model rarely copies a known text, but when it does, a run of uncommon words shows it. Code
+   splits every line and choice into clauses at punctuation and Ink variables, keeps those of six or more words, and
+   searches the `--originality-max` most distinctive (default 15; long, uncommon words first) as exact phrases with
+   the [Brave Search API](https://brave.com/search/api/). Search engines treat quotes loosely, so a result counts only
+   when its title or snippet holds the same words in the same order.
+2. **Reworded.** The same clauses' content words are searched without quotes. A sentence of a result's snippets
+   counts when the content words (stemmed) it shares with the clause are at least `--similarity` (default 0.7) of the
+   longer one's, and both have five or more: a rewording keeps most of the words and about the length, while a long
+   sentence that holds the clause's words among many others, or a short everyday one, is not a rewording.
+3. **Plot.** A story can follow a known work without sharing a sentence with it. With `--model` (in `write`:
+   `--plot-check`, on the reviewer's model), the model reads the whole story and names a published work it resembles
+   in specific details, if any, with what both share. Genre conventions do not count. The model can be wrong in both
+   directions, so this is a pointer, not proof.
 
-First check of the two demo stories (2026-12-08, 15 clauses each, 30 requests): *Night Ferry* (generated) had no
-clause found elsewhere. *The Sunday Caller* (written by the author) had one: "something heavy is dragged across the
-floor" in an article about floor scratches, a chance match of an everyday description, which is why a match is a
-warning. A control query, a line of Dickens, was found as expected.
+Results from the demo's own site and repository are skipped (`--ignore` adds more). Answers are cached like the
+model's, and the run prints the number of requests. Brave's Search plan comes with USD 5 of credit a month, about
+1,000 searches, and a story takes about 30; with the spending limit set to that amount it costs nothing. A plagiarism
+service would compare whole documents, but none has a lasting free API, and it would keep the text.
+
+Checks of 2026-12-08:
+
+| Story | Word for word | Reworded | Plot (`claude-opus-5-5`) |
+|---|---|---|---|
+| *Night Ferry* (generated) | none | none | none named |
+| *The Sunday Caller* (the author's) | "something heavy is dragged across the floor", in an article about floor scratches: chance | none | none named |
+| Control: a line of Poe reworded, and *The Monkey's Paw* retold in other words | (a short clause, by chance) | the Poe line (83%), on a quotation site | *The Monkey's Paw* (plot) and *The Tell-Tale Heart* (scene) |
+
+A first measure of rewording, the share of the clause's words alone, flagged four everyday sentences in long
+snippets (a stock-video description, a forum post about a chemical smell); measuring against the longer sentence and
+asking for five content words removed them and kept the Poe line.
 
 ## Measured runs
 
