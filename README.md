@@ -77,7 +77,7 @@ Every step runs from the command line, and CI runs all of them except the build 
 | `ci/` | Shell scripts the GitLab jobs run; the GitHub QA workflow runs the translation QA and story generator scripts too |
 | `.github/workflows/`, `.gitlab-ci.yml` | CI on GitHub Actions and GitLab CI |
 | `deploy/web/` | Cloudflare Worker configuration for the WebGL demo |
-| `docs/` | Design, decision records, plan, writing workflow, CI setup, images |
+| `docs/` | Design, decision records, plan, writing workflow, CI setup, images (English and Hungarian) |
 
 ## Installing the package
 

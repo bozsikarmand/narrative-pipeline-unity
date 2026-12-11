@@ -7,9 +7,9 @@ Ink-párbeszéd stabil sorkulcsokkal, PO/XLIFF lokalizációs oda-vissza út, Te
 minden elágazást lefedő automatikus végigjátszási tesztek és egy offline, MI-alapú fordításellenőrző eszköz.
 
 **Állapot:** aktív (2026); a pipeline kész, a történet készül. A tervezést és a
-[döntési jegyzőkönyveket](docs/adr/README.md) a [docs/DESIGN.md](docs/DESIGN.md), az ütemtervet a
-[docs/PLAN.md](docs/PLAN.md), az írás → fordítás → ellenőrzés munkafolyamatot a [docs/WRITING.md](docs/WRITING.md)
-írja le. Ezek a dokumentumok angolul vannak.
+[döntési jegyzőkönyveket](docs/adr/README.hu.md) a [docs/DESIGN.hu.md](docs/DESIGN.hu.md), az ütemtervet a
+[docs/PLAN.hu.md](docs/PLAN.hu.md), az írás → fordítás → ellenőrzés munkafolyamatot a [docs/WRITING.hu.md](docs/WRITING.hu.md)
+írja le. A dokumentumok angolul és magyarul is elérhetők (`*.md`, `*.hu.md`).
 
 **Átnézőknek:** a Python-rész Unity nélkül, egy perc alatt lefut – lásd [Tesztek futtatása helyben](#tesztek-futtatása-helyben).
 
@@ -67,7 +67,7 @@ flowchart LR
 ```
 
 Minden lépés parancssorból fut, és a CI a build kivételével mindet lefuttatja minden push után
-(GitHub Actions és GitLab CI; beállítás: [docs/CI.md](docs/CI.md)).
+(GitHub Actions és GitLab CI; beállítás: [docs/CI.hu.md](docs/CI.hu.md)).
 
 ## Könyvtárszerkezet
 
@@ -81,7 +81,7 @@ Minden lépés parancssorból fut, és a CI a build kivételével mindet lefutta
 | `ci/` | A GitLab-jobok által futtatott shell-szkriptek; a GitHub QA-workflow is ezekkel futtatja a fordításellenőrzést és a történetgenerátort |
 | `.github/workflows/`, `.gitlab-ci.yml` | CI GitHub Actionsön és GitLab CI-on |
 | `deploy/web/` | A WebGL-demó Cloudflare Worker-beállításai |
-| `docs/` | Tervezés, döntési jegyzőkönyvek, ütemterv, írási munkafolyamat, CI-beállítás, képek |
+| `docs/` | Tervezés, döntési jegyzőkönyvek, ütemterv, írási munkafolyamat, CI-beállítás, képek (angolul és magyarul) |
 
 ## A csomag telepítése
 
@@ -153,7 +153,7 @@ A 0-s kilépési kód sikert jelent, a 2-es hibás teszteket, a 3-as futási hib
 `artifacts/` mappába kerülnek. `-nographics` nélkül (vagy fej nélküli Linuxon `xvfb-run` alatt) a képernyőképes tesztek
 is lefutnak; vele kihagyják magukat. A CI ugyanezt a parancsot futtatja a [`ci/unity-test.sh`](ci/unity-test.sh)
 szkripten keresztül a GameCI image-ben, amely a `unity-editor` binárist és a `CI_PROJECT_DIR` változót adja; a CI
-licencbeállítása a [docs/CI.md](docs/CI.md)-ben van. A [Parancssor](#parancssor) részben leírt pipeline-lépések
+licencbeállítása a [docs/CI.hu.md](docs/CI.hu.md)-ben van. A [Parancssor](#parancssor) részben leírt pipeline-lépések
 ugyanezt a binárist használják `-quit -executeMethod <metódus>` kapcsolókkal.
 
 ## A demó buildelése
@@ -221,7 +221,7 @@ Környezeti változók, csak a nevük; a kulcsok a tárolón kívül vannak.
 
 | Változó | Ki használja |
 |---|---|
-| `UNITY_LICENSE`, `UNITY_EMAIL`, `UNITY_PASSWORD`, `UNITY_SERIAL` | CI: a Unity-licenc aktiválása (lásd [docs/CI.md](docs/CI.md)) |
+| `UNITY_LICENSE`, `UNITY_EMAIL`, `UNITY_PASSWORD`, `UNITY_SERIAL` | CI: a Unity-licenc aktiválása (lásd [docs/CI.hu.md](docs/CI.hu.md)) |
 | `CLOUDFLARE_API_TOKEN` | `ci/deploy-web.sh`, ha nincs wrangler-bejelentkezés |
 | `OLLAMA_HOST` | translation-qa és story-gen: az Ollama-szerver címe |
 | `GROQ_API_KEY` | translation-qa és story-gen: kulcs a Groq által futtatott modellekhez (opcionális) |
@@ -240,7 +240,7 @@ teszteket és dokumentációt; a döntéseket a szerző hozta, és ő nézte át
 A demótörténet, a *The Sunday Caller* első változata szintén az asszisztenssel készült a szerző irányításával, majd a
 szerző szerkesztette. A fordításellenőrző eszköz modellje csak hibákat jelez; fordítást soha nem ír. A
 történetgenerátor ([tools/story-gen](tools/story-gen)) kifejezetté teszi a modell szerepét: a generált történet a
-fejlécében rögzíti a modellt, a briefet és a dátumot ([ADR 0010](docs/adr/0010-story-generator-gated-by-the-pipeline.md)). A
+fejlécében rögzíti a modellt, a briefet és a dátumot ([ADR 0010](docs/adr/0010-story-generator-gated-by-the-pipeline.hu.md)). A
 demó második története, a *Night Ferry* ilyen generált történet (`claude-opus-5-5` az Anthropic API-n keresztül, a
 [briefs/night-ferry.toml](tools/story-gen/briefs/night-ferry.toml) alapján, amelyet az MI-asszisztens fogalmazott meg,
 és a szerző nézett át). Utólag négy sort az asszisztens kézzel szerkesztett a szerző kérésére; a fejléc ezt jelzi.
