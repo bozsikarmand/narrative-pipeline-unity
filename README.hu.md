@@ -134,6 +134,9 @@ függőségeket, hálózat sem.
 cd tools/translation-qa
 uv run pytest                                                                         # a QA-eszköz tesztjei
 uv run translation-qa check ../../localization/story/hu.po --config ../../localization/qa/hu.toml   # szabályellenőrzés a valódi PO-n
+cd ../story-gen
+uv run pytest                                                                         # a történetgenerátor tesztjei
+cd ../.. && bash ci/story-gen.sh                                                      # mint a CI-ban: a generált történetet is lefordítja (letölti az inklecate-et, sha256-tal ellenőrzi)
 ```
 
 ### Unityvel

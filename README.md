@@ -130,6 +130,9 @@ dependencies.
 cd tools/translation-qa
 uv run pytest                                                                         # QA tool tests
 uv run translation-qa check ../../localization/story/hu.po --config ../../localization/qa/hu.toml   # rule checks on the real PO
+cd ../story-gen
+uv run pytest                                                                         # story generator tests
+cd ../.. && bash ci/story-gen.sh                                                      # as CI: also compiles the generated story (downloads inklecate, sha256-checked)
 ```
 
 ### With Unity
