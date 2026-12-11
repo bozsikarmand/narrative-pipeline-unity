@@ -1,3 +1,5 @@
+**English** · [Magyar](README.hu.md)
+
 # Architecture decision records
 
 One file per decision that shaped the pipeline: the context, the options considered, what was decided and what

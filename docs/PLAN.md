@@ -1,3 +1,5 @@
+**English** · [Magyar](PLAN.hu.md)
+
 # narrative-pipeline-unity: implementation plan
 
 Status: 2026-12-03. Editor: **Unity 6.6.11f1** (not LTS). The project moves to **6.7 LTS** when it is released

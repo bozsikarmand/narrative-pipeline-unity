@@ -1,3 +1,5 @@
+**English** · [Magyar](0009-ci-on-two-hosts-with-one-licence.hu.md)
+
 # 0009. CI on GitHub and GitLab with one Unity licence seat
 
 - **Status:** Accepted

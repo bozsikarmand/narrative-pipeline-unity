@@ -1,3 +1,5 @@
+**English** · [Magyar](0002-stable-line-keys-in-source.hu.md)
+
 # 0002. Stable line keys written into the Ink source
 
 - **Status:** Accepted

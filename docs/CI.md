@@ -1,3 +1,5 @@
+**English** · [Magyar](CI.hu.md)
+
 # CI setup (GitHub Actions + GitLab CI)
 
 Both pipelines run the Unity tests in GameCI Docker images (`unityci/editor:ubuntu-<version>-base-4`).

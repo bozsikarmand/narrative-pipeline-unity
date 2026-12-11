@@ -1,3 +1,5 @@
+**English** · [Magyar](0001-ink-as-script-format.hu.md)
+
 # 0001. Ink as the script format
 
 - **Status:** Accepted

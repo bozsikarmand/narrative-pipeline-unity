@@ -1,3 +1,5 @@
+**English** · [Magyar](0008-localizer-tolerates-unloaded-tables.hu.md)
+
 # 0008. Localization survives unloaded String Tables in player builds
 
 - **Status:** Accepted

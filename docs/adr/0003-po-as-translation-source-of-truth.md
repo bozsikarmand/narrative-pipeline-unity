@@ -1,3 +1,5 @@
+**English** · [Magyar](0003-po-as-translation-source-of-truth.hu.md)
+
 # 0003. PO files as the source of truth for translation
 
 - **Status:** Accepted

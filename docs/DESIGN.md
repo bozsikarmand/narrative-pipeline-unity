@@ -1,3 +1,5 @@
+**English** · [Magyar](DESIGN.hu.md)
+
 # Design overview
 
 High-level design of the pipeline: the problem, the goals, the architecture and the rules that hold it together.

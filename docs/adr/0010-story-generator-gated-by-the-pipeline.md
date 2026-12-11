@@ -1,3 +1,5 @@
+**English** · [Magyar](0010-story-generator-gated-by-the-pipeline.hu.md)
+
 # 0010. A story generator whose output is gated by the pipeline
 
 - **Status:** Accepted

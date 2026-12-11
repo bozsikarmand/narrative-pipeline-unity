@@ -1,3 +1,5 @@
+**English** · [Magyar](0005-separate-keys-per-form-of-address.hu.md)
+
 # 0005. Separate keys when a line needs two forms of address
 
 - **Status:** Accepted

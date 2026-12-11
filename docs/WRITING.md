@@ -1,3 +1,5 @@
+**English** · [Magyar](WRITING.hu.md)
+
 # Writing and translating the demo story
 
 The steps from an empty `.ink` file to a story that plays in every language. Each step has a menu

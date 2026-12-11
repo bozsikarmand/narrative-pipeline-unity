@@ -1,3 +1,5 @@
+**English** · [Magyar](0007-ai-translation-qa-reports-only.hu.md)
+
 # 0007. AI translation QA that only reports, runs offline and is measured
 
 - **Status:** Accepted

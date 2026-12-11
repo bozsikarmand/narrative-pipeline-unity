@@ -1,3 +1,5 @@
+**English** · [Magyar](0004-render-check-with-real-ui.hu.md)
+
 # 0004. Render check with the real UI prefab at every text size
 
 - **Status:** Accepted

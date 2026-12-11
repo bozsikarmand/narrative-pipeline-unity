@@ -1,3 +1,5 @@
+**English** · [Magyar](0006-exhaustive-branch-exploration.hu.md)
+
 # 0006. Exhaustive branch exploration instead of scripted playthroughs
 
 - **Status:** Accepted
